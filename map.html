@@ -124,6 +124,17 @@
     </div>
   </div>
 
+  <!-- Instant Click Popup Sheet (Mobile Bottom Sheet / Desktop Modal) -->
+  <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closePinModal()">
+    <div class="w-full sm:max-w-md max-h-[86vh] overflow-y-auto bg-[var(--card)] border border-[var(--border)] rounded-t-2xl sm:rounded-2xl shadow-2xl p-4 space-y-2">
+      <div class="flex items-center justify-between gap-2 pb-1">
+        <span class="text-xs font-bold text-[var(--muted-foreground)]">📍 선택한 장소 상세 정보</span>
+        <button onclick="closePinModal()" aria-label="닫기" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[var(--background)] border border-[var(--border)] hover:bg-[var(--accent)]">✕ 닫기</button>
+      </div>
+      <div id="pin-modal-body"></div>
+    </div>
+  </div>
+
   <script>
     const DATA = {
       huahin: {
@@ -592,7 +603,22 @@
       return r.hotels.find(x => x.id === state.selected.id) || vis[0];
     }
 
+    function openPinModal() {
+      const modal = document.getElementById('pin-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closePinModal() {
+      const modal = document.getElementById('pin-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closePinModal();
+    });
+
     function focusSelectedOnMap() {
+      closePinModal();
       const item = getSelectedItem();
       if (!item) return;
       const hLat = state.region === 'huahin' ? 0.026 : 0.018;
@@ -605,7 +631,7 @@
       }
     }
 
-    function selectItem(type, id, panIfOutside = false) {
+    function selectItem(type, id, panIfOutside = false, openModal = false) {
       state.selected = { type, id };
       const item = getSelectedItem();
       if (item && panIfOutside) {
@@ -618,6 +644,7 @@
         }
       }
       renderAll();
+      if (openModal) openPinModal();
     }
 
     function stepSelected(delta) {
@@ -863,10 +890,10 @@
           if (box) {
             lbl = isSel
               ? `<rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="6" fill="${theme.labelBg}" stroke="#1d4ed8" stroke-width="2" /><text x="${box.x + box.w / 2}" y="${box.y + 15}" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">${st.short}</text>`
-              : `<text x="${box.x + 5}" y="${box.y + 15}" font-size="11" font-weight="700" fill="#1d4ed8" stroke="${theme.land}" stroke-width="3.2" paint-order="stroke">${st.short}</text>`;
+              : `<rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="4" fill="transparent" /><text x="${box.x + 5}" y="${box.y + 15}" font-size="11" font-weight="700" fill="#1d4ed8" stroke="${theme.land}" stroke-width="3.2" paint-order="stroke">${st.short}</text>`;
           }
           mrtLayer.push(`
-            <g class="pin-group" onclick="selectItem('mrt','${st.code}',false)">
+            <g class="pin-group" data-pin-type="mrt" data-pin-id="${st.code}">
               <circle cx="${p.x}" cy="${p.y}" r="16" fill="transparent" />
               ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="14" fill="#1d4ed8" opacity="0.25" />` : ''}
               <rect x="${p.x - 7.5}" y="${p.y - 7.5}" width="15" height="15" rx="3.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="${isSel ? 2.4 : 1.6}" />
@@ -889,11 +916,11 @@
           if (box) {
             lbl = isSel
               ? `<rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="6" fill="${theme.labelBg}" stroke="#0284c7" stroke-width="2" /><text x="${box.x + box.w / 2}" y="${box.y + 15}" font-size="11.5" font-weight="700" fill="#0284c7" text-anchor="middle">${lm.name}</text>`
-              : `<text x="${box.x + 6}" y="${box.y + 15}" font-size="11" font-weight="600" fill="#0284c7" stroke="${theme.land}" stroke-width="3" paint-order="stroke">${lm.name}</text>`;
+              : `<rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="4" fill="transparent" /><text x="${box.x + 6}" y="${box.y + 15}" font-size="11" font-weight="600" fill="#0284c7" stroke="${theme.land}" stroke-width="3" paint-order="stroke">${lm.name}</text>`;
           }
           const sz = isSel ? 12 : 9;
           spotLayer.push(`
-            <g class="pin-group" onclick="selectItem('spot','${lm.id}',false)">
+            <g class="pin-group" data-pin-type="spot" data-pin-id="${lm.id}">
               <circle cx="${p.x}" cy="${p.y}" r="16" fill="transparent" />
               ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="14" fill="#0284c7" opacity="0.25" />` : ''}
               <rect x="${p.x - sz/2}" y="${p.y - sz/2}" width="${sz}" height="${sz}" transform="rotate(45 ${p.x} ${p.y})" fill="#0284c7" stroke="#ffffff" stroke-width="${isSel ? 2.2 : 1.5}" />
@@ -928,7 +955,7 @@
         const r = isSel ? (isMobile ? 14 : 13) : (h.status === 'pick' ? (isMobile ? 11.5 : 10.5) : (isMobile ? 9.5 : 9));
 
         pinLayer.push(`
-          <g class="pin-group" onclick="selectItem('hotel',${h.id},false)">
+          <g class="pin-group" data-pin-type="hotel" data-pin-id="${h.id}">
             <circle cx="${p.x}" cy="${p.y}" r="${r + 8}" fill="transparent" />
             ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="${r + 6}" fill="${meta.color}" opacity="0.26" />` : ''}
             <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${meta.color}" stroke="#ffffff" stroke-width="${isSel ? 2.5 : 1.8}" />
@@ -939,7 +966,7 @@
         const box = hotelLabelMap.get(h.id);
         if (box) {
           labelLayer.push(`
-            <g class="pin-group" onclick="selectItem('hotel',${h.id},false)">
+            <g class="pin-group" data-pin-type="hotel" data-pin-id="${h.id}">
               <rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="6"
                 fill="${theme.labelBg}" stroke="${isSel ? meta.color : theme.labelBorder}" stroke-width="${isSel ? 2 : 1}" />
               <text x="${box.x + box.w / 2}" y="${box.y + 15}" font-size="${isSel ? 12 : 11.5}" font-weight="${isSel || h.status === 'pick' ? 700 : 500}" fill="${theme.labelText}" text-anchor="middle">${h.short}</text>
@@ -1040,6 +1067,8 @@
             </div>
           </div>
         `;
+        const mb = document.getElementById('pin-modal-body');
+        if (mb) mb.innerHTML = card.innerHTML;
         return;
       }
 
@@ -1092,6 +1121,8 @@
           </div>
         </div>
       `;
+      const mb2 = document.getElementById('pin-modal-body');
+      if (mb2) mb2.innerHTML = card.innerHTML;
     }
 
     function renderList() {
@@ -1110,7 +1141,7 @@
         listEl.innerHTML = r.landmarks.map(s => {
           const isSel = state.selected.type === 'spot' && state.selected.id === s.id;
           return `
-            <button onclick="selectItem('spot','${s.id}',true)"
+            <button onclick="selectItem('spot','${s.id}',true,true)"
               class="w-full text-left px-3.5 py-2.5 transition-colors flex items-center justify-between gap-2 ${isSel ? 'bg-[var(--accent)]' : 'hover:bg-[var(--accent)]/50'}">
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
@@ -1131,7 +1162,7 @@
         listEl.innerHTML = r.mrtStations.map(m => {
           const isSel = state.selected.type === 'mrt' && state.selected.id === m.code;
           return `
-            <button onclick="selectItem('mrt','${m.code}',true)"
+            <button onclick="selectItem('mrt','${m.code}',true,true)"
               class="w-full text-left px-3.5 py-2.5 transition-colors flex items-center justify-between gap-2 ${isSel ? 'bg-[var(--accent)]' : 'hover:bg-[var(--accent)]/50'}">
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
@@ -1153,7 +1184,7 @@
         const meta = STATUS_META[h.status];
         const isSel = state.selected.type === 'hotel' && h.id === state.selected.id;
         return `
-          <button onclick="selectItem('hotel',${h.id},true)"
+          <button onclick="selectItem('hotel',${h.id},true,true)"
             class="w-full text-left px-3.5 py-2.5 transition-colors flex items-center justify-between gap-2 ${isSel ? 'bg-[var(--accent)]' : 'hover:bg-[var(--accent)]/50'}">
             <div class="min-w-0">
               <div class="flex items-center gap-2">
@@ -1175,10 +1206,29 @@
       renderList();
     }
 
-    // Pinch-to-zoom & 1-finger pan
+    // Unified Tap (for Pins/Spots/MRT) + 1-finger Pan + 2-finger Pinch-to-Zoom
+    let tapCandidate = null;
+    let lastPinOpenTs = 0;
+
+    function triggerPinElement(pinEl) {
+      if (!pinEl) return;
+      const now = Date.now();
+      if (now - lastPinOpenTs < 250) return;
+      const type = pinEl.getAttribute('data-pin-type');
+      const rawId = pinEl.getAttribute('data-pin-id');
+      if (!type || rawId === null) return;
+      lastPinOpenTs = now;
+      const id = type === 'hotel' ? Number(rawId) : rawId;
+      selectItem(type, id, false, true);
+    }
+
     svgEl.addEventListener('pointerdown', e => {
-      if (e.target.closest('.pin-group')) return;
-      svgEl.setPointerCapture(e.pointerId);
+      const pinEl = e.target.closest ? e.target.closest('.pin-group') : null;
+      if (state.pointers.size === 0 && pinEl) {
+        tapCandidate = { pointerId: e.pointerId, x: e.clientX, y: e.clientY, pinEl, moved: false };
+      } else {
+        tapCandidate = null;
+      }
       state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       captureGestureStart();
     });
@@ -1188,6 +1238,7 @@
       if (pts.length === 1) {
         state.gestureStart = { mode: 'pan', x: pts[0].x, y: pts[0].y, bounds: { ...state.bounds } };
       } else if (pts.length >= 2) {
+        tapCandidate = null;
         const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
         state.gestureStart = {
           mode: 'pinch',
@@ -1201,6 +1252,13 @@
       if (!state.pointers.has(e.pointerId) || !state.gestureStart) return;
       state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       const pts = Array.from(state.pointers.values());
+
+      if (tapCandidate && tapCandidate.pointerId === e.pointerId) {
+        const distMoved = Math.hypot(e.clientX - tapCandidate.x, e.clientY - tapCandidate.y);
+        if (distMoved < 10) return; // Small finger jitter on tap: do not start panning!
+        tapCandidate.moved = true;
+      }
+
       const b0 = state.gestureStart.bounds;
       const midLat = (b0.minLat + b0.maxLat) / 2;
       const cosLat = Math.cos(midLat * Math.PI / 180);
@@ -1232,12 +1290,23 @@
     });
 
     function releasePointer(e) {
+      const firedTap = tapCandidate && tapCandidate.pointerId === e.pointerId && !tapCandidate.moved ? tapCandidate.pinEl : null;
+      if (tapCandidate && tapCandidate.pointerId === e.pointerId) tapCandidate = null;
       state.pointers.delete(e.pointerId);
       if (state.pointers.size > 0) captureGestureStart();
       else state.gestureStart = null;
+      if (firedTap && e.type === 'pointerup') {
+        triggerPinElement(firedTap);
+      }
     }
     svgEl.addEventListener('pointerup', releasePointer);
     svgEl.addEventListener('pointercancel', releasePointer);
+
+    // Click fallback for mouse/keyboard/accessibility/legacy browsers
+    svgEl.addEventListener('click', e => {
+      const pinEl = e.target.closest ? e.target.closest('.pin-group') : null;
+      if (pinEl) triggerPinElement(pinEl);
+    });
 
     svgEl.addEventListener('wheel', e => {
       e.preventDefault();
