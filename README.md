@@ -1,2 +1,12 @@
-# huahin-trip-2027-map
-Hua Hin &amp; Bangkok 2027 Interactive Hotel/Spot Map &amp; Visual Travel Guide (GitHub Pages)
+# 🌴 후아힌 · 방콕 2027 여행 지도 & 비주얼 가이드 (Public Web)
+
+2027년 1월 29일(금) ~ 2월 2일(화) 4박 5일 태국 후아힌·방콕 여행을 위한 **공개 웹 가이드(GitHub Pages)**입니다.
+
+- **🌐 웹 사이트 바로가기**: https://chch421-hub.github.io/huahin-trip-2027-map/
+- **🗺️ 지도 단독 버전**: https://chch421-hub.github.io/huahin-trip-2027-map/map.html
+
+## 주요 기능
+1. **🗺️ 인터랙티브 호텔·스팟·MRT 지도**: 후아힌 호텔 14곳·스팟 7곳, 방콕 호텔 10곳·스팟 7곳·MRT 블루라인 9개역 클릭 시 간단 설명, 선정 이유, 실사 사진, **Hotels.com / Booking.com / Agoda** 및 **구글맵** 원클릭 연결
+2. **📸 비주얼 가이드 (실사 19장)**: 추천 호텔 Top 5, 핵심 관광 스팟 6곳, 검증 맛집·카페 8곳 (유튜브 리뷰 링크 + `📍 지도에서 보기` 연동)
+3. **📅 4박 5일 마스터 일정표 & 인터랙티브 체크리스트**: 항공편(`KE657`/`KE658`), 72시간 SUV 편도 렌터카 전략, `2/1(월)` 탐 카오 루앙 빛 기둥 복귀 경유 동선, 브라우저 저장 D-Day 체크리스트
+4. **🍽️ 맛집·소음 감사·예산 요약**: 8끼 식사 조합 플랜, 소음 민감 기준 호텔 최종 비교 및 4인 총 예상 예산
