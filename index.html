@@ -68,11 +68,11 @@
       <div class="grid grid-cols-2 sm:inline-flex rounded-lg p-1 bg-[var(--card)] border border-[var(--border)] w-full sm:w-auto shrink-0">
         <button id="tab-huahin" onclick="switchRegion('huahin')"
           class="px-3 py-2 sm:py-1.5 rounded-md text-xs font-semibold transition-colors text-center">
-          🏖️ 후아힌 (14)
+          🏖️ 후아힌 (17)
         </button>
         <button id="tab-bangkok" onclick="switchRegion('bangkok')"
           class="px-3 py-2 sm:py-1.5 rounded-md text-xs font-semibold transition-colors text-center">
-          🏙️ 방콕 (10)
+          🏙️ 방콕 (13)
         </button>
       </div>
     </header>
@@ -82,6 +82,7 @@
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 min-w-0">
         <button data-filter="all" onclick="setFilter('all')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">전체</button>
         <button data-filter="pick" onclick="setFilter('pick')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">🟢 추천</button>
+        <button data-filter="budget10" onclick="setFilter('budget10')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">💸 10만원대</button>
         <button data-filter="caution" onclick="setFilter('caution')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">🟡 주의</button>
         <button data-filter="reject" onclick="setFilter('reject')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">🔴 탈락</button>
         <button id="btn-spots" onclick="toggleSpots()" class="px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0 transition-colors">
@@ -258,24 +259,49 @@
         </div>
       </div>
 
+      <!-- 100k-KRW 2-Room Budget Quiet Hotels -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">💸 10만 원대 2실(따로 예약) 정숙·무료주차 가성비 숙소</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">성수기 기준 1실 5.5~9.8만 원 × 2실(총 11~20만 원/박) · 동일 소음·주차·평점 기준 통과 후보</p>
+          </div>
+          <button onclick="switchMainTab('map'); setFilter('budget10');" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 whitespace-nowrap">🗺️ 지도에서 10만원대만 보기</button>
+        </div>
+        <div id="budget10-cards" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Taesarang Cafe & Korean Community Hidden Spots -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">📌 태사랑 · 한국인 여행자 추천 숨은 스팟 &amp; 꿀팁</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">2025~2026 최신 인기 오션뷰 카페·숨은 해변 + 태사랑 필수 입국 팁(TDAC)</p>
+        </div>
+        <div id="taesarang-spots-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        <div class="p-3 rounded-lg bg-sky-50 border border-sky-200 text-xs text-sky-900 space-y-1">
+          <div class="font-bold">✈️ 태사랑 필수 입국 팁: 태국 전자입국카드 (TDAC)</div>
+          <div>2025년 5월부터 입국 <b>72시간(3일) 전</b>부터 온라인 작성 필수! 첫 숙소가 후아힌일 경우 지방명은 <b>Prachuap Khiri Khan</b>으로 선택해야 합니다. (일정 탭 체크리스트에 자동 반영됨)</div>
+        </div>
+      </div>
+
       <!-- Budget Summary -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-3">
-        <h2 class="text-base sm:text-lg font-bold">💰 4인 총 예상 예산 (항공·식비 제외)</h2>
+        <h2 class="text-base sm:text-lg font-bold">💰 4인 총 예상 예산 비교 (항공·식비 제외)</h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
           <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-[var(--muted-foreground)]">🏨 숙박 (4박 · 2실/2BR 세후)</div>
+            <div class="text-[var(--muted-foreground)]">🏨 메인 추천 (20~30만 원대 · 4박)</div>
             <div class="text-base font-bold text-slate-900 mt-1">약 90~125만 원</div>
             <div class="text-emerald-700 mt-0.5">NH Stay 3, Pay 2 적용 시 최저 75~95만 원대!</div>
           </div>
-          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-[var(--muted-foreground)]">🚗 교통 (3일 SUV 풀커버 + 유류·톨 + 공항 밴)</div>
-            <div class="text-base font-bold text-slate-900 mt-1">약 40~57만 원</div>
-            <div class="text-[var(--muted-foreground)] mt-0.5">SIXT Rama 4 편도비 0 THB 기준</div>
+          <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200">
+            <div class="text-emerald-800 font-semibold">💸 실속 10만 원대 2실 조합 (4박)</div>
+            <div class="text-base font-bold text-emerald-900 mt-1">약 55~75만 원</div>
+            <div class="text-emerald-700 mt-0.5">후아힌 KASET/Ayrest + 방콕 쿼터살라댕 조합 시 약 35~50만 원 절감!</div>
           </div>
           <div class="p-3 rounded-lg bg-sky-50 border border-sky-200">
-            <div class="text-sky-800 font-semibold">✨ 합계 (숙박 + 교통)</div>
-            <div class="text-base font-bold text-sky-900 mt-1">4인 총 130~180만 원</div>
-            <div class="text-sky-700 mt-0.5">1인당 약 33~45만 원 (4박 5일 전체)</div>
+            <div class="text-sky-800 font-semibold">🚗 숙박 + 교통 4인 총액 (1인당)</div>
+            <div class="text-base font-bold text-sky-900 mt-1">실속 95~132만 (1인 24~33만)</div>
+            <div class="text-sky-700 mt-0.5">메인 플랜 시 130~180만 (1인 33~45만)</div>
           </div>
         </div>
       </div>
@@ -347,8 +373,8 @@
             noise: '✅ Soi 51 골목 안쪽 정숙',
             desc: '후아힌 시내 Soi 51 안쪽에 숨은 에메랄드 해수풀 부티크 호텔(아고다 9.0). 야시장·편의점·해변 모두 근접.',
             reason: '시내 접근성과 정숙성을 동시에 챙기는 1일 차 실속 숙박 대안. 1박+2박(Loligo) 조합 시 가장 깔끔한 첫날 베이스.' },
-          { id: 5, name: 'iSanook Resort & Suites', query: 'iSanook Resort & Suites Hua Hin', short: 'iSanook', lat: 12.5148, lng: 99.9747, status: 'pick', rank: '2BR 가성비 픽',
-            price: '18~25만 원/박 (2BR 80㎡)', room: '2BR 스위트 80㎡ / 디럭스×2', parking: '★★★★★ 무료 주차 넉넉',
+          { id: 5, name: 'iSanook Resort & Suites', query: 'iSanook Resort & Suites Hua Hin', short: 'iSanook', lat: 12.5148, lng: 99.9747, status: 'pick', budget10: true, rank: '10만원대 2실/2BR',
+            price: '13~17만 원(2실) / 18~25만(2BR)', room: '디럭스×2 따로예약 / 2BR 80㎡', parking: '★★★★★ 무료 주차 넉넉',
             noise: '🟡 외부 극정숙 / 내부 복도 방음 유의',
             desc: '카오타키압 안쪽 주택가에 자리한 2019년 모던 리조트(아고다 청결 9.3). 54m 대형 해수 수영장과 넓은 80㎡ 2BR 스위트 강점.',
             reason: '성수기에도 4인 2BR 총액 20만 원대 초중반으로 예산 효율 1위. 외부 환경은 극도로 조용하나 내부 방음 리뷰가 있어 고층 코너룸 요청 필수.' },
@@ -396,7 +422,22 @@
             price: '45~60만 원/박 (커넥팅)', room: 'Sansky 커넥팅 96㎡', parking: '★★★★☆ 무료 주차',
             noise: '✅ 감성 5성·조용함',
             desc: '화이트&우드 감성 5성급 부티크 리조트(Oceanside 비치클럽·Ob-Oon 베이커리 유명).',
-            reason: '[탈락] 2실/커넥팅 기준 45~60만 원대 예산 초과 + 도로를 사이에 두고 내륙(Sand)과 해변(Beach) 윙이 분리돼 이동 불편. 식사/선셋만 Oceanside 방문 추천!' }
+            reason: '[탈락] 2실/커넥팅 기준 45~60만 원대 예산 초과 + 도로를 사이에 두고 내륙(Sand)과 해변(Beach) 윙이 분리돼 이동 불편. 식사/선셋만 Oceanside 방문 추천!' },
+          { id: 15, name: 'THE KASET, HUA HIN', query: 'THE KASET HUA HIN', short: 'KASET(10만대)', lat: 12.5020, lng: 99.9722, status: 'pick', budget10: true, rank: '10만원대 ★1위',
+            price: '15~18만 원/박 (2실 · $59×2)', room: '넓은 디럭스 × 2실 따로예약', parking: '★★★★★ 무료 대형 셀프주차',
+            noise: '✅ 수안손 주택가 극정숙 (비반려동물 층 요청)',
+            desc: '2024년 전면 리모델링한 카오타키압 남쪽 신축급 리조트(구글 ★4.8, 청결 9.6·직원 9.8). 넓은 부지·산책로·수영장·조식 호평.',
+            reason: '성수기에도 1실 $59(약 8만 원대)로 2실 15~18만 원! 해변은 차 3~5분이라 렌터카 여행에 완벽. 단 Pet-friendly이므로 비반려동물 층 요청 필수.' },
+          { id: 16, name: 'Maven Stylish Hotel Hua Hin', query: 'Maven Stylish Hotel Hua Hin', short: 'Maven(10만대)', lat: 12.5655, lng: 99.9574, status: 'pick', budget10: true, rank: '10만원대 시내',
+            price: '15~19만 원/박 (2실 · 7.5~9.5만×2)', room: '디럭스 30㎡ × 2실 따로예약', parking: '★★★★★ 무료 주차 + 전담 보안',
+            noise: '✅ 시내 중심 정숙 (도로 반대편 고층 요청)',
+            desc: '후아힌 시내 중심 4성급 모던 부티크(구글 ★4.6, 트리바고 9.1). 마켓빌리지·야시장·해변 모두 근접, 주차 안내 직원 친절도 극찬.',
+            reason: '시내 접근성+깔끔한 4성급+전용 주차장까지 2실 10만 원대 후반! 펫카셈 로드 인근이므로 반드시 도로 반대편(풀뷰·고층) 요청 권장.' },
+          { id: 17, name: 'Ayrest Hotel Hua Hin', query: 'Ayrest Hotel Hua Hin', short: 'Ayrest(10만대)', lat: 12.6165, lng: 99.9502, status: 'pick', budget10: true, rank: '10만원 초가성비',
+            price: '11~15만 원/박 (2실 · 5.5~7.5만×2)', room: '디럭스 × 2실 따로예약', parking: '★★★★★ 무료 셀프 주차장',
+            noise: '✅ 소이10 한적한 주택가 · 평온',
+            desc: '후아힌 북부 Soi 10 주택가에 자리한 56실 조용한 부티크(익스피디아 8.6). 야외 수영장·스파·조식 뷔페·무료 주차장 완비.',
+            reason: '방콕에서 내려오는 첫날(1/29) 2실 총 11~15만 원대로 가성비+정숙+주차를 한 번에 해결하는 실속 1박 대안(야시장 차 8분).' }
         ],
         landmarks: [
           { id: 's1', name: '크루아 후아이 사이', query: 'Khrua Huai Sai Cha-am Hua Hin', badge: 'Day 1 저녁 맛집', lat: 12.6723, lng: 99.9473,
@@ -426,7 +467,23 @@
           { id: 's7', name: '아오타끼압(맛집)', query: 'Aowtakiab Seafood Hua Hin', badge: 'Day 2 점심 추천', lat: 12.5111, lng: 99.9773,
             meta: '월~목 10:30–21, 금~일 ~22시 · 전용 주차 35~40대',
             desc: '카오타끼압 해변이 바로 펼쳐지는 대형 오션프런트 해산물 맛집(구글 ★4.5, 리뷰 1만+). 왕새우 숯불구이·순살 푸팟퐁커리·게살 오믈렛.',
-            reason: '렌터카 35~40대 전용 주차장 완비 + 낮 바다 뷰가 가장 예쁜 점심 최적 스팟.' }
+            reason: '렌터카 35~40대 전용 주차장 완비 + 낮 바다 뷰가 가장 예쁜 점심 최적 스팟.' },
+          { id: 's8', name: '차플루 카페', query: 'Chaplu Cafe Restaurant Hua Hin', badge: '태사랑·한국인 핫플', lat: 12.5258, lng: 99.9748,
+            meta: '매일 11:30–19:30 · 호텔 무료 대형 주차 · 음료 60~90 THB',
+            desc: '2025~2026 후아힌 최고 인기 해변 오션뷰 카페(라차망칼라 촘클른 호텔 내). 지중해풍 화이트 창문 포토존·바다 직면 테라스·가성비 음료.',
+            reason: '태사랑·한국인 여행자 최신 1픽 오션뷰 카페! 시카다 마켓 인근 + 넓은 호텔 주차장 무료 이용 가능해 렌터카로 들르기 최상.' },
+          { id: 's9', name: '마타피타 티', query: 'MATAPITA.TEA Hua Hin', badge: '태사랑 감성 카페', lat: 12.5808, lng: 99.9562,
+            meta: '수~월 08:00–19:00 (화 휴무) · 야외 중심 · 주차 협소',
+            desc: '푸타락사 옆(Naebkehardt Rd) 해변 직면 빈티지 화이트 티·디저트 카페(구글 ★4.5, 리뷰 990+). 파도 소리 들으며 즐기는 과일차·케이크.',
+            reason: '어른 취향의 고요한 프라이빗 해변 감성! 야외 좌석·주차 협소하므로 한낮보다 오전이나 17시 선셋 타임 방문 추천.' },
+          { id: 's10', name: '메모리 하우스', query: 'Memory House Cafe Hua Hin', badge: '태사랑 포토 성지', lat: 12.4638, lng: 99.9692,
+            meta: '매일 10:00–19:00 · 입장권 50 THB(음료 할인) · 전용 주차',
+            desc: '카오따오 저수지 옆 유럽 시골풍 하얀 헛간과 갈대밭이 펼쳐진 후아힌 대표 포토존 카페(구글 ★4.2, 리뷰 2,600+).',
+            reason: '태사랑·네이버 블로그 후아힌 인생샷 부동의 인기 스팟! Day 3 프란부리·카오따오 남부 드라이브 코스와 함께 묶기 좋음.' },
+          { id: 's11', name: '사이노이 비치', query: 'Sai Noi Beach Khao Tao Hua Hin', badge: '태사랑 숨은 해변', lat: 12.4565, lng: 99.9815,
+            meta: '상시 개방(무료) · 카오따오 절벽사원·저수지 인접 · 무료 주차',
+            desc: '후아힌 남부 카오따오 만의 아담하고 물 맑은 숨은 해변. 바로 옆 바다 절벽 위 왓 탐 카오따오 사원과 저수지 산책로 연계.',
+            reason: '태사랑 고수들이 꼽는 "시내 해변보다 훨씬 한적하고 예쁜" 렌터카 전용 힐링 스팟! 소음 없이 바다 감상하기 최고.' }
         ]
       },
       bangkok: {
@@ -567,7 +624,25 @@
             nearestMrt: '공항권 (MRT 미연결 · 무료 공항 셔틀)',
             noise: '🟡 공항 인근(할 거리 부족)',
             desc: '수완나품 공항 10~15분 거리 24시간 무료 셔틀 제공 2BR 가성비 호텔.',
-            reason: '[탈락] 환승·초저녁 휴식용으론 가성비 좋으나 2/2 시내 관광·마사지 일정에 부적합.' }
+            reason: '[탈락] 환승·초저녁 휴식용으론 가성비 좋으나 2/2 시내 관광·마사지 일정에 부적합.' },
+          { id: 11, name: 'The Quarter Saladaeng by UHG', query: 'The Quarter Saladaeng by UHG Bangkok', short: '쿼터살라댕(10만대)', lat: 13.7254, lng: 100.5416, status: 'pick', budget10: true, rank: '10만원대 ★1위',
+            price: '16~20만 원/박 (2실 · $58~71×2)', room: '넓은 객실/스위트 × 2실 따로예약', parking: '★★★★★ 무료 셀프 주차장',
+            nearestMrt: 'MRT 실롬(BL26) 도보 9분 · 무료 툭툭 셔틀',
+            noise: '✅ 공식 방음(99% soundproof 후기) · 비반려동물',
+            desc: '살라댕 소이1 조용한 주거 골목의 4성급 레지던스(아고다 8.4, 룸피니 공원 도보 10분). 무료 툭툭·수영장·풍성한 조식 호평.',
+            reason: '방콕 10만 원대 2실 중 정숙성·주차·MRT 3박자 최강! 익스피디아 공식 방음 객실 + 비반려동물 + 사톤·실롬 고속도로 인접.' },
+          { id: 12, name: 'Cassia Rama 9 Bangkok', query: 'Cassia Rama 9 Bangkok', short: '카시아라마9(10만대)', lat: 13.7540, lng: 100.5762, status: 'pick', budget10: true, rank: '10만원대 2BR',
+            price: '15~20만 원/박 (2실 또는 2BR 74㎡)', room: '스튜디오×2 / 2BR 로프트 74㎡', parking: '★★★★★ 무료 주차장',
+            nearestMrt: 'MRT 팔람까오(BL20) 차 5분 (도보 13분)',
+            noise: '✅ 반얀트리 그룹 신축 (고층·도로 반대 요청)',
+            desc: '반얀트리(Banyan Group)가 운영하는 라마9 신축 레지던스(구글 ★4.6, 리뷰 1,200+). 주방·루프탑 풀·고속도로 진입 직결(BKK 30~40분).',
+            reason: '10만 원대 중후반으로 2실 따로 또는 74㎡ 2BR 스위트까지 가능한 반얀트리 계열 가성비 신축! 출국일 공항 이동 동선도 우수.' },
+          { id: 13, name: 'Bangkok City Rama 9 Hotel', query: 'Bangkok City Rama 9 Hotel', short: '시티라마9(주의)', lat: 13.7564, lng: 100.5618, status: 'caution', budget10: true, rank: '10만원대 초역세권(주의)',
+            price: '15~17만 원/박 (2실 · $57×2)', room: '디럭스 × 2실 따로예약 (26층 신축)', parking: '★★★★☆ 무료 셀프 주차',
+            nearestMrt: 'MRT 팔람까오(BL20) 도보 3~5분',
+            noise: '⚠️ 대로변 오토바이 소음 후기 (18층+ 반대편 필수)',
+            desc: '포춘타운·MRT 팔람까오 도보 5분 거리의 26층 신축 4성급 호텔(부킹 청결 9.1·가성비 9.0, 비반려동물).',
+            reason: '[주의] 2실 15~17만 원+초역세권+무료주차 가성비는 최고이나 아속-딘댕 대로변 오토바이 소음 리뷰가 있어 18층+ 도로 반대편 확답 조건부!' }
         ],
         landmarks: [
           { id: 'b1', name: '✈️ BKK 공항', query: 'Suvarnabhumi Airport Bangkok', badge: '출입국 공항', lat: 13.6900, lng: 100.7501,
@@ -682,7 +757,11 @@
     }
 
     function visibleHotels() {
-      return DATA[state.region].hotels.filter(h => state.filter === 'all' || h.status === state.filter);
+      return DATA[state.region].hotels.filter(h => {
+        if (state.filter === 'all') return true;
+        if (state.filter === 'budget10') return !!h.budget10;
+        return h.status === state.filter;
+      });
     }
 
     function switchRegion(region) {
@@ -1753,6 +1832,7 @@
       { id: 'c5', when: 'D-28~14', text: '국제운전면허증(IDP) 발급 (여권·국내 면허증·IDP 3종 필수) · 태국 eSIM · 여행자보험' },
       { id: 'c6', when: 'D-14~7', text: '마사지 4인 동시 예약: Day 3 후아힌(15:00) & Day 5 방콕(14:30 Health Land/Let\'s Relax)' },
       { id: 'c7', when: 'D-14~7', text: 'Day 5(2/2) 17:45 방콕 호텔→BKK 공항 샌딩 대형 밴 사전 예약' },
+      { id: 'c10', when: 'D-3 (72h전)', text: '태사랑 필수 팁: 태국 전자입국카드(TDAC) 온라인 작성 (후아힌 지방명: Prachuap Khiri Khan 선택!)' },
       { id: 'c8', when: 'D-3~1', text: '소액 현금(20·50·100 THB) 준비 — 톨비·송태우 15 THB×4·시카다 주차 50 THB·마사지 팁' },
       { id: 'c9', when: 'D-3~1', text: '운전자 명의 해외결제 신용카드(보증금) · QueQ 앱(능놈누아) · Grab/Bolt · 구글맵 오프라인 저장' }
     ];
@@ -1975,6 +2055,66 @@
                 <a href="${l.agoda}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded text-[11px] font-bold text-white" style="background:#0284c7">Agoda ↗</a>
                 ${(h.yt || []).map(y => `<a href="${y.url}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">▶ ${y.label}</a>`).join('')}
               </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const b10Wrap = document.getElementById('budget10-cards');
+      if (b10Wrap) {
+        const b10Items = [
+          ...DATA.huahin.hotels.filter(h => h.budget10).map(h => ({ ...h, region: 'huahin', regionLabel: '🏖️ 후아힌' })),
+          ...DATA.bangkok.hotels.filter(h => h.budget10).map(h => ({ ...h, region: 'bangkok', regionLabel: '🏙️ 방콕' }))
+        ];
+        b10Wrap.innerHTML = b10Items.map(h => {
+          const l = buildOtaLinks(h.query, h.region);
+          const isCaution = h.status === 'caution';
+          const badgeCls = isCaution
+            ? 'bg-amber-500/15 text-amber-800 border-amber-500/30'
+            : 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30';
+          return `
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${badgeCls}">${h.regionLabel} · ${h.rank}</span>
+                <button onclick="jumpToMap('${h.region}','hotel',${h.id})" class="text-xs font-semibold text-sky-700 hover:underline">📍 지도 보기</button>
+              </div>
+              <div class="font-bold text-sm">${h.name}</div>
+              <div class="text-xs font-semibold text-sky-700">💰 ${h.price} · ${h.room}</div>
+              <div class="text-xs text-[var(--foreground)] leading-relaxed">${h.reason}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)] space-y-0.5 bg-[var(--card)] border border-[var(--border)] rounded-md px-2.5 py-1.5">
+                <div>🚗 ${h.parking}${h.nearestMrt ? ` · 🚇 ${h.nearestMrt}` : ''}</div>
+                <div>🔇 ${h.noise}</div>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 pt-1">
+                <a href="${l.hotels}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-1.5 rounded text-[11px] font-bold text-center text-white whitespace-nowrap" style="background:#d32f2f">Hotels.com ↗</a>
+                <a href="${l.booking}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-1.5 rounded text-[11px] font-bold text-center text-white whitespace-nowrap" style="background:#003580">Booking ↗</a>
+                <a href="${l.agoda}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-1.5 rounded text-[11px] font-bold text-center text-white whitespace-nowrap" style="background:#0284c7">Agoda ↗</a>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const tsWrap = document.getElementById('taesarang-spots-grid');
+      if (tsWrap) {
+        const tsSpots = DATA.huahin.landmarks.filter(s => ['s8','s9','s10','s11'].includes(s.id));
+        tsWrap.innerHTML = tsSpots.map(s => {
+          const gmap = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.query)}+${s.lat},${s.lng}`;
+          return `
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-700 border border-sky-500/30">${s.badge}</span>
+                  <div class="text-xs sm:text-sm font-bold text-[var(--foreground)] mt-1">${s.name}</div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button onclick="jumpToMap('huahin','spot','${s.id}')" class="px-2 py-1 rounded text-[11px] font-semibold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100">📍 지도</button>
+                  <a href="${gmap}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded text-[11px] font-semibold bg-[var(--card)] border border-[var(--border)]">🗺️</a>
+                </div>
+              </div>
+              <div class="text-[11px] font-medium text-sky-700">🕒 ${s.meta}</div>
+              <div class="text-xs text-[var(--foreground)] leading-relaxed">${s.desc}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">💡 ${s.reason}</div>
             </div>
           `;
         }).join('');
