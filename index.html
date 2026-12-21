@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>🌴 후아힌 · 방콕 2027 여행 지도 &amp; 비주얼 가이드</title>
-  <meta name="description" content="2027년 1월 후아힌·방콕 4박 5일 인터랙티브 호텔·스팟·MRT 지도, 비주얼 가이드(실사 20장), NH 3박(A안)·삼로이욧 1박(B안) 원클릭 전환 일정표" />
+  <meta name="description" content="2027년 1월 후아힌·방콕 4박 5일 후아힌·방콕 숙소·관광지·지하철 지도, 비주얼 가이드(실사 20장), NH 3박(A안)·삼로이욧 1박(B안) 원클릭 전환 일정표" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -34,11 +34,11 @@
         <div class="flex items-center gap-2 min-w-0">
           <span class="text-lg">🌴</span>
           <div class="min-w-0">
-            <div class="text-sm sm:text-base font-extrabold tracking-tight truncate">후아힌 · 방콕 2027 트립 가이드</div>
-            <div class="text-[11px] text-[var(--muted-foreground)] truncate">1/29(금)~2/2(화) · KE657/658 · 4인 렌터카 · 소음 감사 완료</div>
+            <div class="text-sm sm:text-base font-extrabold tracking-tight truncate">후아힌 · 방콕 2027 여행 가이드</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">1/29(금)~2/2(화) · 대한항공 직항 · 4인 렌터카 · 조용한 숙소 위주</div>
           </div>
         </div>
-        <a href="./map.html" title="지도만 단독 열기" class="sm:hidden px-2 py-1 rounded text-[11px] font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">단독지도</a>
+        <a href="./map.html" title="지도만 단독 열기" class="sm:hidden px-2 py-1 rounded text-[11px] font-semibold bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">지도만 보기</a>
       </div>
       <div class="grid grid-cols-4 sm:flex items-center gap-1">
         <button id="nav-map" onclick="switchMainTab('map')">🗺️ 지도</button>
@@ -59,10 +59,10 @@
     <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b border-[var(--border)]">
       <div class="min-w-0">
         <h1 class="text-base sm:text-xl font-bold tracking-tight text-[var(--foreground)] truncate">
-          🗺️ 후아힌 · 방콕 호텔 &amp; 스팟 지도
+          🗺️ 후아힌 · 방콕 숙소 &amp; 가볼 곳 지도
         </h1>
         <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-          호텔·스팟·MRT역 클릭 시 간단설명 · 선정이유 · OTA(Hotels/Booking/Agoda) 바로가기
+          호텔·관광지·지하철역을 누르면 간단한 설명, 고른 이유, 예약 사이트 바로가기가 열립니다
         </p>
       </div>
       <div class="grid grid-cols-2 sm:inline-flex rounded-lg p-1 bg-[var(--card)] border border-[var(--border)] w-full sm:w-auto shrink-0">
@@ -86,10 +86,10 @@
         <button data-filter="caution" onclick="setFilter('caution')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">🟡 주의</button>
         <button data-filter="reject" onclick="setFilter('reject')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">🔴 탈락</button>
         <button id="btn-spots" onclick="toggleSpots()" class="px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0 transition-colors">
-          ⭐ 스팟 ON
+          ⭐ 관광지·맛집 ON
         </button>
         <button id="btn-mrt" onclick="toggleMrt()" class="hidden px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0 transition-colors">
-          🚇 MRT ON
+          🚇 지하철 ON
         </button>
       </div>
     </div>
@@ -122,10 +122,10 @@
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#10b981"></span>추천</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#f59e0b"></span>주의</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#ef4444"></span>탈락</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rotate-45 inline-block" style="background:#0284c7"></span>스팟(클릭)</span>
-            <span id="legend-mrt" class="hidden inline-flex items-center gap-1"><span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded text-[9px] font-bold text-white" style="background:#1d4ed8">M</span>MRT역(클릭)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rotate-45 inline-block" style="background:#0284c7"></span>관광지·맛집</span>
+            <span id="legend-mrt" class="hidden inline-flex items-center gap-1"><span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded text-[9px] font-bold text-white" style="background:#1d4ed8">M</span>방콕 지하철(MRT)</span>
           </div>
-          <span class="hidden sm:inline text-xs">핀/스팟 탭 · 드래그 · 핀치 줌</span>
+          <span class="hidden sm:inline text-xs">장소 누르기 · 끌어서 이동 · 확대/축소</span>
         </div>
       </div>
 
@@ -140,8 +140,8 @@
           <div class="px-2.5 py-2 border-b border-[var(--border)] flex items-center justify-between gap-2">
             <div class="inline-flex rounded-md p-0.5 bg-[var(--background)] border border-[var(--border)]">
               <button id="list-tab-hotel" onclick="setListTab('hotel')" class="px-2.5 py-1 rounded text-xs font-semibold transition-colors">🏨 호텔</button>
-              <button id="list-tab-spot" onclick="setListTab('spot')" class="px-2.5 py-1 rounded text-xs font-semibold transition-colors">⭐ 스팟</button>
-              <button id="list-tab-mrt" onclick="setListTab('mrt')" class="hidden px-2.5 py-1 rounded text-xs font-semibold transition-colors">🚇 MRT</button>
+              <button id="list-tab-spot" onclick="setListTab('spot')" class="px-2.5 py-1 rounded text-xs font-semibold transition-colors">⭐ 관광지·맛집</button>
+              <button id="list-tab-mrt" onclick="setListTab('mrt')" class="hidden px-2.5 py-1 rounded text-xs font-semibold transition-colors">🚇 지하철</button>
             </div>
             <span id="list-count" class="text-xs text-[var(--muted-foreground)]"></span>
           </div>
@@ -169,15 +169,15 @@
     <section id="panel-visual" class="hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-base sm:text-lg font-bold">📸 비주얼 가이드 (실사 20장 검증 완료)</h2>
+          <h2 class="text-base sm:text-lg font-bold">📸 사진으로 보는 여행 가이드 (20곳)</h2>
           <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-            호텔 Top 5 · 핵심 스팟 7곳(프라야 나콘 동굴 포함) · 찐맛집/카페 8곳 — 카드에서 <b>지도 위치 확인</b> 및 <b>OTA/구글맵 바로가기</b>
+            추천 숙소 5곳 · 주요 관광지 7곳 · 맛집·카페 8곳 — 카드에서 <b>지도 위치</b>와 <b>예약 사이트·구글맵</b>을 바로 열 수 있어요
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 shrink-0">
           <button onclick="setVisualFilter('all')" data-vfilter="all" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">전체(20)</button>
           <button onclick="setVisualFilter('hotel')" data-vfilter="hotel" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">🏨 호텔(5)</button>
-          <button onclick="setVisualFilter('spot')" data-vfilter="spot" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">⭐ 스팟(7)</button>
+          <button onclick="setVisualFilter('spot')" data-vfilter="spot" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">⭐ 관광지(7)</button>
           <button onclick="setVisualFilter('food')" data-vfilter="food" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">🍽️ 맛집(8)</button>
         </div>
       </div>
@@ -189,7 +189,7 @@
       <!-- Flight & Rental Hero Summary + A/B Plan Switcher -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base sm:text-lg font-bold">📅 2027.1.29(금) ~ 2.2(화) 4박 5일 마스터 일정표</h2>
+          <h2 class="text-base sm:text-lg font-bold">📅 2027.1.29(금) ~ 2.2(화) 4박 5일 일정표</h2>
           <span id="plan-active-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 border border-emerald-500/30">🏨 A안 선택됨: NH 3박 연박</span>
         </div>
 
@@ -198,14 +198,14 @@
           <button id="plan-btn-A" onclick="setTripPlan('A')" class="p-2.5 rounded-lg text-left transition-all border">
             <div class="flex items-center justify-between gap-1">
               <span class="text-xs sm:text-sm font-extrabold">🏨 A안 (기본): NH Hua Hin 3박 연박</span>
-              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-700">짐 이동 0</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-700">짐 이동 없음</span>
             </div>
             <div class="text-[11px] opacity-80 mt-0.5">1일차 후아힌 3h15m · Day 2 아침 50분 남하 → 프라야 나콘 동굴</div>
           </button>
           <button id="plan-btn-B" onclick="setTripPlan('B')" class="p-2.5 rounded-lg text-left transition-all border">
             <div class="flex items-center justify-between gap-1">
               <span class="text-xs sm:text-sm font-extrabold">🏝️ B안 (대안): 삼로이욧 1박 + NH 2박</span>
-              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-800">동굴 15분</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-800">동굴 차 15분</span>
             </div>
             <div class="text-[11px] opacity-80 mt-0.5">1일차 삼로이욧 4h15m · Day 2 아침 5~15분 → 프라야 나콘 동굴</div>
           </button>
@@ -218,9 +218,9 @@
             <div><b>오는 편 KE658</b>: 2/2(화) BKK 21:40 → 2/3(수) 인천T2 04:45</div>
           </div>
           <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
-            <div class="font-bold text-emerald-700">🚗 7인승 SUV 3일 편도 (딱 72시간)</div>
+            <div class="font-bold text-emerald-700">🚗 7인승 SUV 렌터카 (3일 편도 · 72시간)</div>
             <div><b>픽업</b>: 1/29(금) 15:00 BKK 공항 (Fortuner/MU-X/Zenix)</div>
-            <div><b>반납</b>: 2/1(월) 15:00 전 시내 (SIXT Rama 4 편도무료 / Budget RCA)</div>
+            <div><b>반납</b>: 2/1(월) 오후 3시 전 방콕 시내 반납 (SIXT Rama 4 편도비 무료)</div>
           </div>
           <div id="plan-summary-box" class="p-3 rounded-lg bg-amber-50/70 border border-amber-200 space-y-1"></div>
         </div>
@@ -240,7 +240,7 @@
       <div id="checklist-box" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h3 class="text-sm sm:text-base font-bold">✅ D-Day 핵심 예약 &amp; 준비 체크리스트</h3>
+            <h3 class="text-sm sm:text-base font-bold">✅ ✅ 출발 전 예약 &amp; 준비물 체크리스트</h3>
             <p class="text-xs text-[var(--muted-foreground)]">항목을 터치해 체크할 수 있으며 이 기기 브라우저에 자동 저장됩니다.</p>
           </div>
           <span id="checklist-progress" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 border border-emerald-500/30">0/9</span>
@@ -254,8 +254,8 @@
       <!-- 8-Meal Plan -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-3">
         <div>
-          <h2 class="text-base sm:text-lg font-bold">🍽️ 4박 5일 8끼 식사 조합 플랜 (한국인 취향 + 외국 감성)</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">주차 편리 · 에어컨/쾌적함 · 영업요일(월요일 휴무) 팩트체크 완료</p>
+          <h2 class="text-base sm:text-lg font-bold">🍽️ 4박 5일 식사 추천 (한국인 입맛 + 현지 분위기)</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">주차 편하고 쾌적한 곳 위주로 영업 요일(월요일 휴무 등)까지 미리 확인했어요</p>
         </div>
         <div id="meal-plan-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
       </div>
@@ -263,12 +263,12 @@
       <!-- Hotel Noise Audit & YouTube Reviews -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-3">
         <div>
-          <h2 class="text-base sm:text-lg font-bold">🔇 소음 감사 통과 최종 숙소 비교 &amp; 유튜브 실물 리뷰</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">도로·바·기차·방음 불량 후보 전면 제외 · 무료 주차 &amp; 실투숙 영상 교차 검증</p>
+          <h2 class="text-base sm:text-lg font-bold">🔇 조용하고 주차 편한 추천 숙소 비교 &amp; 유튜브 후기</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">도로·술집·기차 소음이나 방음 문제가 있는 곳은 빼고, 무료 주차와 실제 후기를 확인했어요</p>
         </div>
         <div id="hotel-audit-cards" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         <div class="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-1">
-          <div class="font-bold">🚫 소음·주차·컨디션 사유로 최종 탈락한 후보</div>
+          <div class="font-bold">🚫 소음·주차·시설 문제로 제외한 숙소</div>
           <div><b>후아힌</b>: Golden Sea(펍·도로 소음), Amara(노후 방음), Marrakesh(주차·소음), Putahracsa(도로변 동), Mövenpick(노후), The Peri(주차 협소)</div>
           <div><b>방콕</b>: The Sukosol(고가·에어컨 소음), Centre Point 10(진입 정체), Staybridge(복도·혼잡), Oakwood 24(수쿰빗 정체), Mercure Makkasan(철로 소음)</div>
         </div>
@@ -278,8 +278,8 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base sm:text-lg font-bold">💸 10만 원대 2실(따로 예약) 정숙·무료주차 가성비 숙소</h2>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">성수기 기준 1실 5.5~9.8만 원 × 2실(총 11~20만 원/박) · 동일 소음·주차·평점 기준 통과 후보</p>
+            <h2 class="text-base sm:text-lg font-bold">💸 10만 원대 가성비 숙소 (방 2개 따로 예약)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">방 2개 합쳐 1박 11~20만 원대 · 조용하고 무료 주차 가능한 곳만 추렸어요</p>
           </div>
           <button onclick="switchMainTab('map'); setFilter('budget10');" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 whitespace-nowrap">🗺️ 지도에서 10만원대만 보기</button>
         </div>
@@ -289,8 +289,8 @@
       <!-- Taesarang Cafe & Korean Community Hidden Spots -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-3">
         <div>
-          <h2 class="text-base sm:text-lg font-bold">📌 태사랑 · 한국인 여행자 추천 숨은 스팟 &amp; 꿀팁</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">2025~2026 최신 인기 오션뷰 카페·숨은 해변 + 태사랑 필수 입국 팁(TDAC)</p>
+          <h2 class="text-base sm:text-lg font-bold">📌 태사랑 카페 · 한국인 여행자 추천 숨은 명소 &amp; 팁</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">요즘 인기 많은 바다 전망 카페·한적한 해변과 입국 전 꼭 챙길 팁이에요</p>
         </div>
         <div id="taesarang-spots-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
         <div class="p-3 rounded-lg bg-sky-50 border border-sky-200 text-xs text-sky-900 space-y-1">
@@ -304,12 +304,12 @@
         <h2 class="text-base sm:text-lg font-bold">💰 4인 총 예상 예산 비교 (항공·식비 제외)</h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
           <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-[var(--muted-foreground)]">🏨 메인 추천 (20~30만 원대 · 4박)</div>
+            <div class="text-[var(--muted-foreground)]">🏨 기본 추천 숙소 (1박 20~30만 원대 · 총 4박)</div>
             <div class="text-base font-bold text-slate-900 mt-1">약 90~125만 원</div>
-            <div class="text-emerald-700 mt-0.5">NH Stay 3, Pay 2 적용 시 최저 75~95만 원대!</div>
+            <div class="text-emerald-700 mt-0.5">아고다·호텔스닷컴·부킹닷컴 2실 최저가 비교 예약 기준</div>
           </div>
           <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200">
-            <div class="text-emerald-800 font-semibold">💸 실속 10만 원대 2실 조합 (4박)</div>
+            <div class="text-emerald-800 font-semibold">💸 가성비 10만 원대 방 2개 조합 (총 4박)</div>
             <div class="text-base font-bold text-emerald-900 mt-1">약 55~75만 원</div>
             <div class="text-emerald-700 mt-0.5">후아힌 KASET/Ayrest + 방콕 쿼터살라댕 조합 시 약 35~50만 원 절감!</div>
           </div>
@@ -325,8 +325,8 @@
   </main>
 
   <footer class="max-w-7xl mx-auto px-3 sm:px-5 py-6 mt-4 border-t border-[var(--border)] text-center text-xs text-[var(--muted-foreground)]">
-    후아힌 · 방콕 4박 5일 여행 인터랙티브 웹 가이드 (GitHub Pages) ·
-    <a href="./map.html" class="text-sky-700 hover:underline font-medium">지도 단독 버전 열기</a>
+    후아힌 · 방콕 4박 5일 여행 가이드 ·
+    <a href="./map.html" class="text-sky-700 hover:underline font-medium">지도만 크게 보기</a>
   </footer>
 
   <script>
@@ -375,10 +375,10 @@
         ],
         hotels: [
           { id: 1, name: 'NH Hua Hin (구 dusitD2)', query: 'NH Hua Hin', short: 'NH ★1위', lat: 12.5438, lng: 99.9626, status: 'pick', rank: '후아힌 1순위',
-            price: '22~28만 원/박 (Stay3Pay2 특가)', room: '디럭스 37㎡×2실 / 2BR 92㎡', parking: '★★★★★ 무료 실내 주차장',
-            noise: '✅ 공식 방음 (Non-pet·고층 Hillside 필수)',
+            price: '22~28만 원/박 (예약 사이트 2실 기준)', room: '디럭스 37㎡×2실 / 2BR 92㎡', parking: '★★★★★ 무료 실내 주차장',
+            noise: '✅ 방음 우수 (3층 이상·반려동물 없는 층 요청)',
             desc: '2024년 마이너 그룹 NH로 리브랜딩한 신축급 모던 리조트. 루프탑 풀·성인 전용 풀 분리 운영, 블루포트·시카다 중간 요지.',
-            reason: '공식 방음 객실 + 무료 실내 주차장 + 기대 이상의 조식 3박자를 모두 충족. 공홈 Stay 3, Pay 2(~1/15 마감) 적용 시 짐 이동 없이 3박을 2박 가격으로 해결하는 최고 효율 픽!' },
+            reason: '방음 잘 되는 객실 + 무료 실내 주차장 + 맛있는 조식까지 3박자가 고루 좋습니다. 1/29~2/1은 성수기라 공식 홈페이지가 더 비싸니 아고다·호텔스닷컴·부킹닷컴에서 디럭스 2실 최저가를 비교해 예약하세요. (패밀리룸 1실은 성인 3명 정원·1층 소음 때문에 비추)' },
           { id: 2, name: 'Loligo Resort Hua Hin', query: 'Loligo Resort Hua Hin', short: 'Loligo ★2위', lat: 12.5312, lng: 99.9694, status: 'pick', rank: '후아힌 2순위',
             price: '24~30만 원/박 (2실)', room: 'Deluxe Balcony 40㎡×2실', parking: '★★★☆☆ 무료 가라지(주말 확인)',
             noise: '✅ 반려동물 금지 · 극도로 조용',
@@ -446,9 +446,9 @@
             reason: '[탈락] 2실/커넥팅 기준 45~60만 원대 예산 초과 + 도로를 사이에 두고 내륙(Sand)과 해변(Beach) 윙이 분리돼 이동 불편. 식사/선셋만 Oceanside 방문 추천!' },
           { id: 15, name: 'THE KASET, HUA HIN', query: 'THE KASET HUA HIN', short: 'KASET(10만대)', lat: 12.5020, lng: 99.9722, status: 'pick', budget10: true, rank: '10만원대 ★1위',
             price: '15~18만 원/박 (2실 · $59×2)', room: '넓은 디럭스 × 2실 따로예약', parking: '★★★★★ 무료 대형 셀프주차',
-            noise: '✅ 수안손 주택가 극정숙 (비반려동물 층 요청)',
+            noise: '✅ 수안손 주택가 극정숙 (반려동물 없는 층 요청)',
             desc: '2024년 전면 리모델링한 카오타키압 남쪽 신축급 리조트(구글 ★4.8, 청결 9.6·직원 9.8). 넓은 부지·산책로·수영장·조식 호평.',
-            reason: '성수기에도 1실 $59(약 8만 원대)로 2실 15~18만 원! 해변은 차 3~5분이라 렌터카 여행에 완벽. 단 Pet-friendly이므로 비반려동물 층 요청 필수.' },
+            reason: '성수기에도 1실 $59(약 8만 원대)로 2실 15~18만 원! 해변은 차 3~5분이라 렌터카 여행에 완벽. 단 Pet-friendly이므로 반려동물 없는 층 요청 필수.' },
           { id: 16, name: 'Maven Stylish Hotel Hua Hin', query: 'Maven Stylish Hotel Hua Hin', short: 'Maven(10만대)', lat: 12.5655, lng: 99.9574, status: 'pick', budget10: true, rank: '10만원대 시내',
             price: '15~19만 원/박 (2실 · 7.5~9.5만×2)', room: '디럭스 30㎡ × 2실 따로예약', parking: '★★★★★ 무료 주차 + 전담 보안',
             noise: '✅ 시내 중심 정숙 (도로 반대편 고층 요청)',
@@ -463,7 +463,7 @@
             price: '13~18만 원/박 (2실 · 6.5~9만×2)', room: '디럭스 × 2실 (3.5성급)', parking: '★★★★★ 무료 전용 주차',
             noise: '✅ 반려동물 금지 · 삼로이욧 해변 극정숙',
             desc: '프라야 나콘 동굴(방푸 선착장)까지 차 15분(9km) 거리의 삼로이욧 해변 정숙 리조트(구글 ★4.5, 리뷰 530+). 바다 직결·무료 주차·10만 원대 2실.',
-            reason: '[B안 1일차 메인] 다음 날 오전 프라야 나콘 동굴 10:30 빛 기둥을 가장 여유롭게 공략! ⚠️ 체크인 마감 21~22시(1일차 4h+ 운전이므로 20시 전 도착 필수) & 2008년 오픈으로 간혹 노후/습기 냄새 후기 → 신관/고층 요청 또는 4성급 La Isla 대안 검토.' },
+            reason: '[B안 1일차 메인] 다음 날 오전 프라야 나콘 동굴 10:30 빛 기둥을 가장 여유롭게 보기 좋습니다! ⚠️ 체크인 마감 21~22시(1일차 4h+ 운전이므로 20시 전 도착 필수) & 2008년 오픈으로 간혹 노후/습기 냄새 후기 → 신관/고층 요청 또는 4성급 La Isla 대안 검토.' },
           { id: 19, name: 'La Isla Pranburi Beach Resort', query: 'La Isla Pranburi Beach Resort Sam Roi Yot', short: 'La Isla(B안 4성)', lat: 12.2108, lng: 100.0046, status: 'pick', rank: 'B안 1일차 4성 대안',
             price: '22~30만 원/박 (2실)', room: '디럭스/풀뷰 × 2실 (4성급)', parking: '★★★★★ 무료 리조트 주차',
             noise: '✅ 삼로이욧 방푸 비치 극정숙 · 24h 프런트',
@@ -474,7 +474,7 @@
           { id: 's12', name: '프라야 나콘 동굴', query: 'Phraya Nakhon Cave Khao Sam Roi Yot', badge: 'Day 2 오전 ★필수 (B안)', lat: 12.1972, lng: 100.0119,
             meta: '매일 08:00–15:00 · 10:30~11:30 빛 기둥 · 국립공원 200 THB + 보트 왕복 400 THB/대',
             desc: '삼로이욧 국립공원 해안 동굴 천장 구멍 아래 왕실 정자(쿠하 카루핫)에 햇살이 쏟아지는 태국 대표 비경! 1월 30일은 빛 기둥 성수기(11~1월) 끝자락.',
-            reason: 'B안(삼로이욧 1박) 기준 차 5~15분 컷! 방푸 선착장 보트(400 THB/대·4인 분할 100 THB)로 첫 언덕 스킵 후 430m 바위길 등산(25~35분). 운동화·소액 현금·생수 필수!' },
+            reason: 'B안(삼로이욧 1박) 기준 차 5~15분 거리! 방푸 선착장 보트(400 THB/대·4인 분할 100 THB)로 첫 언덕을 건너뛰고 430m 바위길 등산(25~35분). 운동화·소액 현금·생수 필수!' },
           { id: 's1', name: '크루아 후아이 사이', query: 'Khrua Huai Sai Cha-am Hua Hin', badge: 'Day 1 저녁 맛집', lat: 12.6723, lng: 99.9473,
             meta: '목~화 10:30–22:00 (수 휴무) · 초대형 무료 주차장',
             desc: '차암–후아힌 경계의 대형 로컬 해산물 식당(구글 ★4.5, 리뷰 6,400+). 갈릭버터 가리비(250 THB)·순살 푸팟퐁커리 + 공깃밥 무료 무한리필.',
@@ -587,7 +587,7 @@
             reason: '차트리움 사톤(차 8~10분)에서 가장 접근 좋은 MRT 역이며, 2/2 낮 One Bangkok 쇼핑 시 직결!' },
           { code: 'BL26', name: 'MRT 실롬역', query: 'Si Lom MRT Station Bangkok', short: 'MRT 실롬', lat: 13.7292, lng: 100.5375, priority: false,
             desc: 'BTS 살라댕역과 스카이워크 환승되는 실롬 비즈니스·맛집 중심 역.',
-            reason: '사톤·실롬 권역에서 시암/수쿰빗 BTS 환승 시 거치는 핵심 환승역.' },
+            reason: '사톤·실롬 지역에서 시암/수쿰빗 BTS 환승 시 거치는 핵심 환승역.' },
           { code: 'BL27', name: 'MRT 삼얀역', query: 'Sam Yan MRT Station Bangkok', short: 'MRT 삼얀', lat: 13.7328, lng: 100.5294, priority: true,
             desc: '삼얀 밋타운(24시 몰)·출라롱콘 대학 바로 앞 MRT 역.',
             reason: '2/1(월) 밤 반탓텅 거리(능놈누아·준빵·Elvis Suki)에서 가장 가까운 MRT 역(도보 10분/Grab 3분).' }
@@ -605,13 +605,13 @@
             nearestMrt: 'MRT 룸피니·클롱떠이 차 8~10분 (무료 셔틀/Grab 권장)',
             noise: '✅ 사톤 조용한 주거지 · 공식 방음',
             desc: '42평형 초대형 2BR 스위트와 리조트급 라군 수영장을 갖춘 사톤 고급 레지던스(호텔스닷컴 9.2·구글 4.6). 도보권 Arno\'s 스테이크·편의점.',
-            reason: '한국인·해외 유튜버 만장일치 1위! 대로변 이탈 주거지+공식 방음 객실+고속도로 직결(BKK 35~45분)+SIXT Rama 4 반납 10분 거리. (Pool View·고층·공사장 반대 요청 필수)' },
+            reason: '한국인·해외 유튜버 만장일치 1위! 대로변 이탈 주거지+공식 방음 객실+고속도로 진입 편리(BKK 35~45분)+SIXT Rama 4 반납 10분 거리. (Pool View·고층·공사장 반대 요청 필수)' },
           { id: 2, name: 'Somerset Rama 9 Bangkok', query: 'Somerset Rama 9 Bangkok', short: '서머셋 ★2위', lat: 13.7611, lng: 100.5667, status: 'pick', rank: '신축·교통 2순위',
             price: '25~33만 원/박 (2BR 90㎡)', room: '2BR Executive 90㎡ (세탁기·주방)', parking: '★★★★★ 2020 신축 무료 주차',
             nearestMrt: 'MRT 팔람까오(BL20) 도보 4~5분 (350m) ★초역세권',
             noise: '⚠️ 대로변 소음 → 24층+ 뒤쪽 확답 필수',
             desc: '2020년 신축 5성급 레지던스(청결 9.4). 세탁기·주방·인피니티풀·사우나 완비, 센트럴 라마9·MRT 팔람까오 도보 5분.',
-            reason: '신축 청결 + MRT 초역세권 + 시랏 고속도로 직결(BKK 35~50분) + Budget RCA 반납 5~10분. 단, 대로변 소음 리뷰 있어 24층 이상·도로 반대편(Quiet side) 확답 필수!' },
+            reason: '신축 청결 + MRT 초역세권 + 시랏 고속도로 진입 편리(BKK 35~50분) + Budget RCA 반납 5~10분. 단, 대로변 소음 리뷰 있어 24층 이상·도로 반대편(Quiet side) 확답 필수!' },
           { id: 3, name: 'The Park Nine Suvarnabhumi', query: 'The Park Nine Hotel Suvarnabhumi', short: '파크나인', lat: 13.7222, lng: 100.7240, status: 'caution', rank: '공항권 1위(시내 포기 시)',
             price: '20~28만 원/박 (2BR 90㎡)', room: '2BR 스위트 89~90㎡', parking: '★★★★★ 무료 주차·공항 셔틀',
             nearestMrt: '공항권 (MRT 미연결 · ARL 랏끄라방 차 10분)',
@@ -641,12 +641,12 @@
             nearestMrt: 'BTS 프롬퐁 도보 4분 · MRT 퀸시리킷 1.1km',
             noise: '✅ 2020 신축 컨디션 최상',
             desc: '프롬퐁 EmSphere 초인접 2020년 신축 5성급 레지던스.',
-            reason: '[탈락] 2월 성수기 2BR 30~40만 원대로 예산 초과 위험 + 화요일 17:45 출국 시 수쿰빗 소이24 상습 병목(BKK 60~90분+) 리스크.' },
+            reason: '[탈락] 2월 성수기 2BR 30~40만 원대로 예산 초과 위험 + 화요일 17:45 출국 시 수쿰빗 소이24 상습 정체(BKK 60~90분+) 리스크.' },
           { id: 8, name: 'Mercure Bangkok Makkasan', query: 'Mercure Bangkok Makkasan', short: '머큐어', lat: 13.7513, lng: 100.5573, status: 'reject', rank: '2BR 없음/보행함정',
             price: '1실 10만 원대 (2BR 없음)', room: '1BR 스위트만 보유', parking: '★★★☆☆ 주차 가능',
             nearestMrt: 'MRT 펫차부리(BL21) 도보 8분 · ARL 막카산(인도 없음)',
             noise: '❌ 막카산역까지 인도 없음(갓길 보행)',
-            desc: '막카산 권역 4성급 아코르 계열 호텔.',
+            desc: '막카산 지역 4성급 아코르 계열 호텔.',
             reason: '[탈락] 2베드룸 객실 미보유 + 막카산역까지 750m 구간에 인도가 없어 차도 갓길로 캐리어를 끌어야 하는 보행 함정.' },
           { id: 9, name: 'Asoke Residence by UHG', query: 'Asoke Residence Sukhumvit by UHG Bangkok', short: '아속레지던스', lat: 13.7465, lng: 100.5621, status: 'reject', rank: '연식/접근성',
             price: '18~26만 원/박 (2BR 120㎡)', room: '2BR Family Suite 120㎡', parking: '★★★☆☆ 무료 주차',
@@ -663,31 +663,31 @@
           { id: 11, name: 'The Quarter Saladaeng by UHG', query: 'The Quarter Saladaeng by UHG Bangkok', short: '쿼터살라댕(10만대)', lat: 13.7254, lng: 100.5416, status: 'pick', budget10: true, rank: '10만원대 ★1위',
             price: '16~20만 원/박 (2실 · $58~71×2)', room: '넓은 객실/스위트 × 2실 따로예약', parking: '★★★★★ 무료 셀프 주차장',
             nearestMrt: 'MRT 실롬(BL26) 도보 9분 · 무료 툭툭 셔틀',
-            noise: '✅ 공식 방음(99% soundproof 후기) · 비반려동물',
+            noise: '✅ 공식 방음(99% soundproof 후기) · 반려동물 출입 금지',
             desc: '살라댕 소이1 조용한 주거 골목의 4성급 레지던스(아고다 8.4, 룸피니 공원 도보 10분). 무료 툭툭·수영장·풍성한 조식 호평.',
-            reason: '방콕 10만 원대 2실 중 정숙성·주차·MRT 3박자 최강! 익스피디아 공식 방음 객실 + 비반려동물 + 사톤·실롬 고속도로 인접.' },
+            reason: '방콕 10만 원대 2실 중 정숙성·주차·MRT 3박자 최강! 익스피디아 공식 방음 객실 + 반려동물 출입 금지 + 사톤·실롬 고속도로 인접.' },
           { id: 12, name: 'Cassia Rama 9 Bangkok', query: 'Cassia Rama 9 Bangkok', short: '카시아라마9(10만대)', lat: 13.7540, lng: 100.5762, status: 'pick', budget10: true, rank: '10만원대 2BR',
             price: '15~20만 원/박 (2실 또는 2BR 74㎡)', room: '스튜디오×2 / 2BR 로프트 74㎡', parking: '★★★★★ 무료 주차장',
             nearestMrt: 'MRT 팔람까오(BL20) 차 5분 (도보 13분)',
             noise: '✅ 반얀트리 그룹 신축 (고층·도로 반대 요청)',
-            desc: '반얀트리(Banyan Group)가 운영하는 라마9 신축 레지던스(구글 ★4.6, 리뷰 1,200+). 주방·루프탑 풀·고속도로 진입 직결(BKK 30~40분).',
+            desc: '반얀트리(Banyan Group)가 운영하는 라마9 신축 레지던스(구글 ★4.6, 리뷰 1,200+). 주방·루프탑 풀·고속도로 진입 편리(BKK 30~40분).',
             reason: '10만 원대 중후반으로 2실 따로 또는 74㎡ 2BR 스위트까지 가능한 반얀트리 계열 가성비 신축! 출국일 공항 이동 동선도 우수.' },
           { id: 13, name: 'Bangkok City Rama 9 Hotel', query: 'Bangkok City Rama 9 Hotel', short: '시티라마9(주의)', lat: 13.7564, lng: 100.5618, status: 'caution', budget10: true, rank: '10만원대 초역세권(주의)',
             price: '15~17만 원/박 (2실 · $57×2)', room: '디럭스 × 2실 따로예약 (26층 신축)', parking: '★★★★☆ 무료 셀프 주차',
             nearestMrt: 'MRT 팔람까오(BL20) 도보 3~5분',
             noise: '⚠️ 대로변 오토바이 소음 후기 (18층+ 반대편 필수)',
-            desc: '포춘타운·MRT 팔람까오 도보 5분 거리의 26층 신축 4성급 호텔(부킹 청결 9.1·가성비 9.0, 비반려동물).',
+            desc: '포춘타운·MRT 팔람까오 도보 5분 거리의 26층 신축 4성급 호텔(부킹 청결 9.1·가성비 9.0, 반려동물 출입 금지).',
             reason: '[주의] 2실 15~17만 원+초역세권+무료주차 가성비는 최고이나 아속-딘댕 대로변 오토바이 소음 리뷰가 있어 18층+ 도로 반대편 확답 조건부!' },
           { id: 14, name: 'Lancaster Bangkok', query: 'Lancaster Bangkok', short: '랑카스터(5성)', lat: 13.7486, lng: 100.5678, status: 'pick', rank: '신규 5성 만능대안',
             price: '28~31만 원/박 (2실 · £84×2)', room: '디럭스 40㎡ × 2실 (5성급)', parking: '★★★★★ 무료 셀프 주차',
             nearestMrt: 'MRT 펫차부리(BL21) 도보 7분 · ARL 막카산 11분',
-            noise: '✅ 비반려동물 (고층·도로 반대편 요청)',
+            noise: '✅ 반려동물 출입 금지 (고층·도로 반대편 요청)',
             desc: '익스피디아 청결 9.6·직원 9.6·구글 ★4.6의 고평점 5성급 호텔. MRT 펫차부리·ARL 막카산·고속도로 램프·Budget RCA 렌터카 반납처 모두 초근접.',
-            reason: '[신규 추천] 비반려동물 + 40㎡ 넓은 객실 + 아속 1정거장 + 공항 고속도로 진입까지 균형 최강! 펫차부리 대로변이므로 고층·도로 반대편 요청 필수.' },
+            reason: '[신규 추천] 반려동물 출입 금지 + 40㎡ 넓은 객실 + 아속 1정거장 + 공항 고속도로 진입까지 균형 최강! 펫차부리 대로변이므로 고층·도로 반대편 요청 필수.' },
           { id: 15, name: 'Grande Centre Point Surawong', query: 'Grande Centre Point Surawong Bangkok', short: 'GCP수라웡(커넥팅)', lat: 13.7263, lng: 100.5212, status: 'pick', rank: '신축 커넥팅 ★최강',
             price: '24~30만 원/박 (공식 커넥팅 88㎡)', room: 'Premium Connecting 88㎡ (12~28층)', parking: '★★★★★ 무료 주차',
             nearestMrt: 'BTS 수라삭 도보 15분 (무료 셔틀) · 고속도로 초근접',
-            noise: '✅ 비반려동물 · 12~28층 고층 필수(저층 도로소음)',
+            noise: '✅ 반려동물 출입 금지 · 12~28층 고층 필수(저층 도로소음)',
             desc: '2023년 말 오픈 신축 5성급(구글 ★4.8·아고다 9.3). 공식 커넥팅룸(욕조 2개·4인)·무료 미니바·29층 인피니티풀·건물 내 Let\'s Relax 스파 완비.',
             reason: '[신규 추천] 신축 컨디션·평점 최상급 + Si Rat 고속도로 램프 바로 앞! 저층은 밤 도로 소음 후기가 있으므로 반드시 12~28층 Premium Connecting 권장.' },
           { id: 16, name: 'Avani Ratchada Bangkok', query: 'Avani Ratchada Bangkok Hotel', short: '아바니라차다(온센)', lat: 13.7580, lng: 100.5653, status: 'pick', budget10: true, rank: '가성비 5성·온센',
@@ -695,13 +695,13 @@
             nearestMrt: 'MRT 팔람까오(BL20) 출구 바로 앞 (도보 1분)',
             noise: '✅ 공식 방음 객실 (비흡연·고층 요청)',
             desc: '구 그랜드 머큐어 포춘을 리모델링한 5성급 호텔(구글 ★4.4·트립닷컴 9.1). 일본식 핫스프링(온센)·사우나·수영장 보유, MRT 출구 바로 앞.',
-            reason: '[신규 가성비] 스테이브리지 온센이 탐났다면 여기! 2실 17~23만 원 + 공식 방음 + MRT 1분 + 공항 고속도로 직결. 비흡연·고층 요청 필수.' }
+            reason: '[신규 가성비] 스테이브리지 온센이 탐났다면 여기! 2실 17~23만 원 + 공식 방음 + MRT 1분 + 공항 고속도로 진입 편리. 비흡연·고층 요청 필수.' }
         ],
         landmarks: [
-          { id: 'b1', name: '✈️ BKK 공항', query: 'Suvarnabhumi Airport Bangkok', badge: '출입국 공항', lat: 13.6900, lng: 100.7501,
+          { id: 'b1', name: '✈️ 수완나품 공항(BKK)', query: 'Suvarnabhumi Airport Bangkok', badge: '출입국 공항', lat: 13.6900, lng: 100.7501,
             meta: '1/29 KE657 13:25 도착 · 2/2 KE658 21:40 출발',
             desc: '대한항공 취항 수완나품 국제공항. 1/29 15:00 렌터카 픽업, 2/2 17:45 방콕 시내에서 대형 밴 출발 → 19:00 도착 목표.',
-            reason: '화요일 퇴근 피크(60~75분)를 감안해 고속도로 직결 입지 숙소(차트리움 사톤·서머셋 라마9)를 최우선 선정했습니다.' },
+            reason: '화요일 퇴근 피크(60~75분)를 감안해 고속도로 진입 편리 입지 숙소(차트리움 사톤·서머셋 라마9)를 최우선 선정했습니다.' },
           { id: 'b2', name: '🛍️ EmSphere', query: 'EmSphere Bangkok', badge: 'Day 5 점심 · 쇼핑', lat: 13.7322, lng: 100.5661,
             meta: '매일 10:00–22:00 · BTS 프롬퐁 직결',
             desc: '2026 방콕 최고 핫플 몰. G층 버터베어 플래그십, 고메마켓(와규 즉석 그릴 200 THB), 스카이워크 연결 EmQuartier 7층 통스미스 보트누들!',
@@ -725,7 +725,7 @@
           { id: 'b7', name: '🚆 ARL 막카산', query: 'Makkasan Airport Rail Link Bangkok', badge: '공항철도 중간역', lat: 13.7510, lng: 100.5613,
             meta: 'MRT 펫차부리 스카이워크 환승 (도보 7~10분)',
             desc: 'MRT 펫차부리역과 연결되는 공항철도 중간역.',
-            reason: '화요일 퇴근 피크 만원 열차 승차 난이도 및 주변 인도 부재(머큐어 등) 확인용 팩트체크 기준점.' }
+            reason: '화요일 퇴근 피크 만원 열차 승차 난이도 및 주변 인도 부재(머큐어 등) 확인용 참고용으로 표시해 둔 위치입니다.' }
         ]
       }
     };
@@ -972,7 +972,7 @@
       });
 
       const spotBtn = document.getElementById('btn-spots');
-      spotBtn.textContent = state.showSpots ? '⭐ 스팟 ON' : '⭐ 스팟 OFF';
+      spotBtn.textContent = state.showSpots ? '⭐ 관광지·맛집 ON' : '⭐ 관광지·맛집 OFF';
       spotBtn.className = `px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0 transition-colors ${
         state.showSpots
           ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40'
@@ -986,7 +986,7 @@
         mrtBtn.classList.remove('hidden');
         mrtLegend.classList.remove('hidden');
         mrtListTab.classList.remove('hidden');
-        mrtBtn.textContent = state.showMrt ? '🚇 MRT ON' : '🚇 MRT OFF';
+        mrtBtn.textContent = state.showMrt ? '🚇 지하철 ON' : '🚇 지하철 OFF';
         mrtBtn.className = `px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0 transition-colors ${
           state.showMrt
             ? 'bg-blue-600/15 text-blue-700 dark:text-blue-300 border-blue-600/40'
@@ -1352,14 +1352,14 @@
             <div class="space-y-1.5 text-xs">
               <div class="bg-[var(--background)] rounded-lg p-2.5 border border-[var(--border)] space-y-1.5 leading-relaxed">
                 <div><span class="font-bold text-[var(--foreground)]">📝 간단 설명:</span> <span class="text-[var(--muted-foreground)]">${item.desc}</span></div>
-                <div><span class="font-bold text-[var(--foreground)]">💡 선정/판정 이유:</span> <span class="text-[var(--foreground)]">${item.reason}</span></div>
+                <div><span class="font-bold text-[var(--foreground)]">💡 고른 이유:</span> <span class="text-[var(--foreground)]">${item.reason}</span></div>
               </div>
               <div class="space-y-1 pt-1">
                 <div class="flex justify-between gap-3"><span class="text-[var(--muted-foreground)] shrink-0">💰 성수기 예상가</span><span class="font-semibold text-right">${item.price}</span></div>
                 <div class="flex justify-between gap-3"><span class="text-[var(--muted-foreground)] shrink-0">🛏️ 객실 구성</span><span class="text-right">${item.room}</span></div>
                 <div class="flex justify-between gap-3"><span class="text-[var(--muted-foreground)] shrink-0">🚗 주차</span><span class="text-right">${item.parking}</span></div>
                 ${mrtRow}
-                <div class="flex justify-between gap-3"><span class="text-[var(--muted-foreground)] shrink-0">🔇 소음 감사</span><span class="font-medium text-right">${item.noise}</span></div>
+                <div class="flex justify-between gap-3"><span class="text-[var(--muted-foreground)] shrink-0">🔇 소음·조용함</span><span class="font-medium text-right">${item.noise}</span></div>
               </div>
             </div>
 
@@ -1418,7 +1418,7 @@
             <div><span class="font-bold text-[var(--foreground)]">💡 선정 이유:</span> <span class="text-[var(--foreground)]">${item.reason}</span></div>
           </div>
 
-          ${otaButtonsHtml(item.query, state.region, '🏨 이 주변 숙소 OTA 검색')}
+          ${otaButtonsHtml(item.query, state.region, '🏨 이 주변 숙소 예약 사이트 보기')}
 
           <div class="grid grid-cols-2 gap-1.5">
             <button onclick="focusSelectedOnMap()"
@@ -1634,20 +1634,20 @@
     const VISUAL_ITEMS = [
       // HOTELS (5)
       {
-        cat: 'hotel', badge: '후아힌 1순위 · 3박 특가', badgeCls: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30',
+        cat: 'hotel', badge: '후아힌 1순위 · 3박 연박 추천', badgeCls: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30',
         name: 'NH Hua Hin (구 dusitD2)', img: './images/hotel_nh_huahin.jpg',
         meta: '22~28만 원/박 · 디럭스 37㎡×2실 · 무료 실내주차',
-        desc: '공식 방음 객실 + 성인 전용 풀 분리 + 실내 주차장 + 조식 호평. 공홈 Stay 3, Pay 2(~1/15 마감) 적용 시 3박을 2박 가격으로 해결!',
-        tip: '⚠️ 예약 요청: Non-pet floor + 고층 Hillside 뷰 필수',
+        desc: '방음 잘 되는 객실, 성인 전용 수영장, 무료 실내 주차장, 맛있는 조식까지 고루 좋습니다. 1/29~2/1 성수기는 공식 홈페이지가 더 비싸니 예약 사이트(아고다·호텔스닷컴·부킹닷컴)에서 디럭스 2실 가격을 비교해 예약하세요.',
+        tip: '⚠️ 예약 시 요청: 3층 이상(반려동물 없는 층) + 언덕 전망(Hillside) · 패밀리룸 1실은 성인 3명 정원이라 2실 추천',
         mapJump: { region: 'huahin', type: 'hotel', id: 1 },
         ota: { query: 'NH Hua Hin', region: 'huahin' },
         yt: [
-          { label: '실투숙 리뷰', url: 'https://www.youtube.com/watch?v=y5Ru9gXJTB8' },
+          { label: '숙박 후기 영상', url: 'https://www.youtube.com/watch?v=y5Ru9gXJTB8' },
           { label: 'Hillside 룸', url: 'https://www.youtube.com/watch?v=27SprUhq2jQ' }
         ]
       },
       {
-        cat: 'hotel', badge: '후아힌 2순위 · 극강 정숙', badgeCls: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30',
+        cat: 'hotel', badge: '후아힌 2순위 · 아주 조용함', badgeCls: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30',
         name: 'Loligo Resort Hua Hin', img: './images/hotel_loligo.jpg',
         meta: '24~30만 원/박 · 디럭스 40㎡×2실 · 시카다 도보권',
         desc: '반려동물 금지 정책 + 골목 안쪽 입지로 극도로 조용한 부티크 리조트. 구글 평점 4.8, 1박 Asira + 2박 Loligo 조합으로 최적.',
@@ -1657,7 +1657,7 @@
         yt: [{ label: 'Loligo 리뷰', url: 'https://www.youtube.com/watch?v=1I9YGisHADA' }]
       },
       {
-        cat: 'hotel', badge: '후아힌 히든카드 · 비치프런트', badgeCls: 'bg-sky-500/15 text-sky-700 border-sky-500/30',
+        cat: 'hotel', badge: '후아힌 대안 · 해변 바로 앞', badgeCls: 'bg-sky-500/15 text-sky-700 border-sky-500/30',
         name: 'VALA Hua Hin', img: './images/hotel_vala.jpg',
         meta: '30만 원대 초중반/박(특가) · 전용 해변 · 무료주차',
         desc: '2025~2026 한국인 유튜버 만족도 1순위. 한적한 차암 남부 전용 해변, 화이트 신축 인피니티풀, 인파·소음 극소.',
@@ -1695,7 +1695,7 @@
 
       // SPOTS (7)
       {
-        cat: 'spot', badge: 'Day 2 하이라이트 · B안 15분 컷', badgeCls: 'bg-amber-500/15 text-amber-800 border-amber-500/30',
+        cat: 'spot', badge: 'Day 2 핵심 · 프라야 나콘 동굴', badgeCls: 'bg-amber-500/15 text-amber-800 border-amber-500/30',
         name: '프라야 나콘 동굴 (삼로이욧)', img: './images/spot_phraya_nakhon.jpg',
         meta: '1/30(토) 09:10~12:00 · 10:30~11:30 빛 기둥 · 공원 200 THB + 보트 400 THB/대',
         desc: '해안 동굴 천장 구멍 아래 왕실 정자(쿠하 카루핫)에 빛 기둥이 쏟아지는 태국 대표 비경! 1월 말은 빛 기둥 피크 시즌 끝자락.',
@@ -1704,10 +1704,10 @@
         gmap: 'https://www.google.com/maps/search/?api=1&query=Phraya+Nakhon+Cave+Khao+Sam+Roi+Yot'
       },
       {
-        cat: 'spot', badge: 'Day 4 하이라이트 · 빛 기둥', badgeCls: 'bg-amber-500/15 text-amber-800 border-amber-500/30',
+        cat: 'spot', badge: 'Day 4 핵심 · 빛 기둥 동굴', badgeCls: 'bg-amber-500/15 text-amber-800 border-amber-500/30',
         name: '탐 카오 루앙 동굴 (펫차부리)', img: './images/spot_tham_khao_luang.jpg',
         meta: '2/1(월) 09:55~11:15 · 매일 08:00–16:00',
-        desc: '동굴 천장 구멍으로 빛 기둥이 쏟아지는 태국 최고의 신비 스팟. 방콕 복귀길에 경유해 왕복 2시간 이상 절약!',
+        desc: '동굴 천장 구멍으로 빛 기둥이 쏟아지는 태국 최고의 신비 스팟. 방콕으로 돌아오는 길에 들러서 이동 시간을 2시간 넘게 아낄 수 있어요!',
         tip: '⚠️ 산 아래 하단 주차장 + 송태우(15 THB) 필수 (상단 원숭이 파손 주의)',
         gmap: 'https://www.google.com/maps/search/?api=1&query=Tham+Khao+Luang+Phetchaburi'
       },
@@ -1770,7 +1770,7 @@
         name: '아오타끼압 시푸드 (Aowtakiab)', img: './images/food_aowtakiab.jpg',
         meta: '10:30–22:00 · 전용 주차 35~40대 · 해변 직면',
         desc: '카오타끼압 해변 바로 앞 한국인 검증 해산물 맛집. 왕새우 숯불구이·순살 푸팟퐁커리·게살 오믈렛 추천.',
-        tip: '💡 주차 스트레스 Zero · 식사 후 메인 리조트 체크인 동선 완벽',
+        tip: '💡 주차 걱정 없고, 식사 후 숙소로 들어가기 딱 좋은 동선이에요',
         mapJump: { region: 'huahin', type: 'spot', id: 's7' },
         gmap: 'https://www.google.com/maps/search/?api=1&query=Aowtakiab+Seafood+Hua+Hin'
       },
@@ -1831,27 +1831,27 @@
       A: {
         badge: '🏨 A안 선택됨: NH Hua Hin 3박 연박 (기본)',
         summaryHtml: `
-          <div class="font-bold text-amber-800">🌟 A안 핵심: 짐 이동 Zero + Stay 3 Pay 2</div>
+          <div class="font-bold text-amber-800">🌟 A안 핵심: 짐 이동 없이 편하게 3박 연박</div>
           <div><b>Day 1</b>: 후아힌 직행(3h15m) · 크루아 후아이 사이 저녁 · <b>NH 3박 연박</b></div>
           <div><b>Day 2</b>: 08:05 NH 출발(50분) → <b>프라야 나콘 동굴</b> → 14:30 NH 복귀 휴식</div>
         `,
-        c1: '[A안 기본] NH Hua Hin 3박 연박 예약 (공홈 Stay 3, Pay 2 특가 확인 · Non-pet 층 + 고층 Hillside 뷰 영문 요청 필수!)',
+        c1: '[A안 기본] NH Hua Hin 디럭스 2실 · 3박 연박 예약 (성수기 공홈이 더 비쌈 → 아고다·호텔스닷컴·부킹닷컴 비교, 3층 이상·반려동물 없는 층 요청)',
         day1Meal: {
           day: 'Day 1 저녁 (1/29 금 · A안)',
           name: 'Khrua Huai Sai (크루아 후아이 사이)',
           menu: '갈릭버터 가리비 · 순살 푸팟퐁커리 · 공깃밥 무료 무한리필',
-          note: '후아힌 진입 길목 초대형 주차장 → 식사 후 NH Hua Hin 3박 체크인 (재외출 Zero)',
+          note: '후아힌 진입 길목 초대형 주차장 → 식사 후 NH Hua Hin 3박 체크인 (다시 나갈 필요 없음)',
           jump: { region: 'huahin', type: 'spot', id: 's1' }
         }
       },
       B: {
         badge: '🏝️ B안 선택됨: 삼로이욧 1박 + NH 2박',
         summaryHtml: `
-          <div class="font-bold text-amber-800">🌟 B안 핵심: Day 2 동굴 5~15분 컷</div>
+          <div class="font-bold text-amber-800">🌟 B안 핵심: 둘째 날 동굴까지 차로 5~15분</div>
           <div><b>Day 1</b>: 삼로이욧 직행(4h15m) · The Green Beach / La Isla 1박</div>
           <div><b>Day 2</b>: 08:30 출발(5~15분) → <b>프라야 나콘 동굴</b> → 15:00 <b>NH 2박</b> 체크인</div>
         `,
-        c1: '[B안 대안] 1박 삼로이욧(The Green Beach 체크인 마감 확인 / 24h La Isla) + 2박 NH Hua Hin (Non-pet·고층 Hillside 요청)',
+        c1: '[B안 대안] 첫날 삼로이욧 1박(The Green Beach 체크인 마감 확인 / 24시간 프런트 La Isla) + NH Hua Hin 2박 (예약 사이트 비교, 3층 이상·반려동물 없는 층 요청)',
         day1Meal: {
           day: 'Day 1 저녁 (1/29 금 · B안)',
           name: '삼로이욧 해변 리조트·로컬 저녁',
@@ -1878,11 +1878,11 @@
         id: 'day-4', day: 'Day 4', date: '2/1(월)', title: '탐 카오 루앙(빛 기둥) → 펫차부리 점심 → 72h 시내 반납 → 방콕 밤',
         color: 'amber',
         rows: [
-          { t: '07:30~08:25', what: 'NH 조식 · 체크아웃 · 짐 적재 → 후아힌 출발', tip: '08:15~08:30 출발 엄수! (15:00 이전 72시간 반납 버퍼 확보)' },
-          { t: '09:55~11:15', what: '★ 탐 카오 루앙 (Tham Khao Luang) 관람', tip: '빛 기둥 골든타임(09:30~11:00) 정확 적중! 반드시 산 아래 하단 주차장 주차 → 송태우(15 THB) 탑승(원숭이 차량 파손 방지).' },
+          { t: '07:30~08:25', what: 'NH 조식 · 체크아웃 · 짐 적재 → 후아힌 출발', tip: '08:15~08:30 출발 엄수! (오후 3시 전 72시간 내 반납을 위한 여유 시간)' },
+          { t: '09:55~11:15', what: '★ 탐 카오 루앙 (Tham Khao Luang) 관람', tip: '동굴에 빛이 가장 예쁘게 들어오는 시간(09:30~11:00)에 딱 맞습니다! 반드시 산 아래 하단 주차장 주차 → 송태우(15 THB) 탑승(원숭이 차량 파손 방지).' },
           { t: '11:30~12:20', what: '[점심] 펫차부리 Pae Yuan (패 유안)', tip: '탐 카오 루앙 차 12분 국도변, 넓은 주차, 월요일 정상 영업·음식 빠름 (⚠️ Rabieng Rimnam은 월 휴무!). 12:20 출발 엄수.' },
           { t: '14:20~14:55', what: '★ 방콕 호텔 짐 하차 → 15:00 전 시내 렌터카 반납(72h!)', tip: '호텔 입구에서 일행 3인+캐리어 4개 하차 → 운전자 1인만 시내 반납(SIXT Rama 4 편도비 무료 / Budget RCA) · Full 주유 영수증 보관.' },
-          { t: '15:15~17:15', what: '호텔 수영장·객실 휴식', tip: '방콕 퇴근길 운전 스트레스 Zero! 여유롭게 휴식.' },
+          { t: '15:15~17:15', what: '호텔 수영장·객실 휴식', tip: '방콕 퇴근길 운전 부담 없이 편하게 쉬세요.' },
           { t: '17:30~21:00', what: '[저녁 택 1] ★A안: 반탓텅 거리(Elvis Suki·June Pang·능놈누아) / B안: 사톤 정숙 코스', tip: '능놈누아는 QueQ 앱 원격 대기 필수. 야시장 원할 시 MRT 태국문화센터역 조드페어 라차다.' }
         ]
       },
@@ -1908,8 +1908,8 @@
           rows: [
             { t: '13:25~15:00', what: 'BKK 도착(KE657) · 입국 · 환전 · 렌터카 픽업', tip: '7인승 Fortuner/MU-X 또는 Innova Zenix 3열 폴딩(캐리어 4개), 외관·유류 촬영.' },
             { t: '15:00~18:10', what: 'BKK → 차암-후아힌 경계 남하 (약 210km, 3h10m)', tip: '외곽순환 현금 톨비 50~70 THB (파란 M-Flow 절대 진입 금지!) → M82 무료 고가(80km/h) → 35·4번 국도. PTT 휴게소 15분 휴식.' },
-            { t: '18:10~19:15', what: '[저녁 ★1안] Khrua Huai Sai (크루아 후아이 사이)', tip: '진입 길목 초대형 주차장. 갈릭버터 가리비·순살 푸팟퐁커리·공깃밥 무료 무한리필. 체크인 후 재외출 Zero!' },
-            { t: '19:35~', what: '★ NH Hua Hin 체크인 (3박 연박 · 짐 이동 없음!)', tip: '무료 실내 주차장 이용. Non-pet floor + 고층 Hillside 뷰 배정 확인! (출차 지연 시 체크인 후 시내 Sook Sook Pochana 대안)' }
+            { t: '18:10~19:15', what: '[저녁 ★1안] Khrua Huai Sai (크루아 후아이 사이)', tip: '진입 길목 초대형 주차장. 갈릭버터 가리비·순살 푸팟퐁커리·공깃밥 무료 무한리필. 체크인 후 다시 나갈 필요 없이 바로 쉴 수 있어요!' },
+            { t: '19:35~', what: '★ NH Hua Hin 체크인 (3박 연박 · 짐 이동 없음!)', tip: '무료 실내 주차장 이용. 3층 이상(반려동물 없는 층) + 언덕 전망(Hillside) 배정 확인! (출차 지연 시 체크인 후 시내 Sook Sook Pochana 대안)' }
           ]
         },
         {
@@ -1917,7 +1917,7 @@
           color: 'emerald',
           rows: [
             { t: '07:10~08:05', what: 'NH 조식 후 가볍게 출발 (짐은 객실에 그대로!)', tip: '체크아웃·짐 적재 없이 운동화·생수·소액 현금만 챙겨 08:05 출발 → 삼로이욧 방푸 선착장까지 약 50분 남하.' },
-            { t: '09:05~12:00', what: '★ 프라야 나콘 동굴 (Phraya Nakhon Cave · 10:30~11:30 빛 기둥!)', tip: '방푸 선착장 보트 왕복(400 THB/대, 4인 분할 100 THB/인 — 첫 언덕 스킵) → 람살라 해변 하선 → 국립공원 200 THB/인(티켓 보관) → 430m 바위길 등산(25~35분).' },
+            { t: '09:05~12:00', what: '★ 프라야 나콘 동굴 (Phraya Nakhon Cave · 10:30~11:30 빛 기둥!)', tip: '방푸 선착장 보트 왕복(400 THB/대, 4인 분할 100 THB/인 — 첫 언덕 건너뜀) → 람살라 해변 하선 → 국립공원 200 THB/인(티켓 보관) → 430m 바위길 등산(25~35분).' },
             { t: '12:50~14:10', what: '[점심] Aowtakiab Seafood (아오타끼압 시푸드)', tip: '동굴에서 NH로 돌아오는 길목 카오타끼압 해변 앞, 전용 주차 35~40대. 왕새우 숯불구이·순살 푸팟퐁커리·게살 오믈렛.' },
             { t: '14:30~17:30', what: '★ NH Hua Hin 복귀 → 바로 샤워 & 풀장 휴식', tip: '체크인 대기(15시) 없이 객실로 직행! 동굴 등산 땀 식히며 성인 전용 풀·루프탑 풀에서 여유롭게 휴식.' },
             { t: '17:45~19:15', what: '[저녁 ★1안] Trattoria by Andreas (이탈리안)', tip: 'NH에서 차 5분, 타마린드 마켓 바로 옆(주차 편리). 장작 화덕피자·수제 파스타 (+66-99-910-1018 예약 권장).' },
@@ -1928,7 +1928,7 @@
       ],
       B: [
         {
-          id: 'day-1', day: 'Day 1', date: '1/29(금)', title: '[B안 대안] KE657 도착 → 삼로이욧 직행 1박 (다음 날 동굴 15분 컷)',
+          id: 'day-1', day: 'Day 1', date: '1/29(금)', title: '[B안 대안] KE657 도착 → 삼로이욧 직행 1박 (다음 날 동굴 차 15분 컷)',
           color: 'sky',
           rows: [
             { t: '13:25~15:00', what: 'BKK 도착(KE657) · 입국 · 환전 · 렌터카 픽업', tip: '7인승 Fortuner/MU-X 또는 Innova Zenix 3열 폴딩(캐리어 4개), 외관·유류 촬영.' },
@@ -1940,10 +1940,10 @@
           id: 'day-2', day: 'Day 2', date: '1/30(토)', title: '[B안] 삼로이욧 출발(15분) → ★ 프라야 나콘 동굴 → 점심 → NH 2박 체크인 → 시카다',
           color: 'emerald',
           rows: [
-            { t: '08:15~09:00', what: '삼로이욧 조식·체크아웃 → 방푸 선착장 차 5~15분 이동', tip: '차량 짐 적재 시 귀중품 휴대·트렁크 가림막 활용. 아침 운전 피로 거의 Zero!' },
-            { t: '09:10~12:00', what: '★ 프라야 나콘 동굴 (Phraya Nakhon Cave · 10:30~11:30 빛 기둥!)', tip: '방푸 선착장 보트 왕복(400 THB/대, 4인 분할 100 THB/인 — 첫 언덕 스킵) → 람살라 해변 하선 → 국립공원 200 THB/인(티켓 보관) → 430m 바위길 등산(25~35분).' },
+            { t: '08:15~09:00', what: '삼로이욧 조식·체크아웃 → 방푸 선착장 차 5~15분 이동', tip: '차량 짐 적재 시 귀중품 휴대·트렁크 가림막 활용. 아침에 오래 운전하지 않아도 돼서 편합니다!' },
+            { t: '09:10~12:00', what: '★ 프라야 나콘 동굴 (Phraya Nakhon Cave · 10:30~11:30 빛 기둥!)', tip: '방푸 선착장 보트 왕복(400 THB/대, 4인 분할 100 THB/인 — 첫 언덕 건너뜀) → 람살라 해변 하선 → 국립공원 200 THB/인(티켓 보관) → 430m 바위길 등산(25~35분).' },
             { t: '12:50~14:10', what: '[점심] Aowtakiab Seafood (아오타끼압 시푸드)', tip: '동굴에서 후아힌 북상 길목 카오타끼압 해변 앞, 전용 주차 35~40대. 왕새우 숯불구이·순살 푸팟퐁커리·게살 오믈렛.' },
-            { t: '15:00~17:30', what: '★ NH Hua Hin 체크인 (2박) & 샤워·풀장 휴식', tip: '무료 실내 주차장 이용. Non-pet floor + 고층 Hillside 뷰 확인 후 동굴 등산 피로 풀기!' },
+            { t: '15:00~17:30', what: '★ NH Hua Hin 체크인 (2박) & 샤워·풀장 휴식', tip: '무료 실내 주차장 이용. 3층 이상(반려동물 없는 층) + 언덕 전망(Hillside) 확인 후 동굴 등산 피로 풀기!' },
             { t: '17:45~19:15', what: '[저녁 ★1안] Trattoria by Andreas (이탈리안)', tip: 'NH에서 차 5분, 타마린드 마켓 바로 옆(주차 편리). 장작 화덕피자·수제 파스타 (+66-99-910-1018 예약 권장).' },
             { t: '19:15~21:00', what: '타마린드 마켓 & 시카다 마켓 도보 산책', tip: '식사 후 바로 걸어서 연계! 타마린드(현금·꼬치/맥주) → 시카다(쿠폰제·아트마켓/라이브 공연).' }
           ]
@@ -1955,9 +1955,9 @@
     const CHECKLIST_BASE = [
       { id: 'c1', when: '🔥 즉시', text: '' },
       { id: 'c2', when: '🔥 즉시', text: '방콕 1박 예약: Chatrium Sathon 2BR / Somerset Rama 9 / 10만원대 Quarter Saladaeng + 정숙 객실 영문 요청' },
-      { id: 'c3', when: '🔥 즉시', text: '렌터카 3일 편도 예약: 1/29 15:00 BKK → 2/1 15:00 전 SIXT Rama 4(편도무료) · 7인승 + SCDW 풀커버' },
+      { id: 'c3', when: '🔥 즉시', text: '렌터카 3일 편도 예약: 1/29 15:00 BKK → 2/1 15:00 전 SIXT Rama 4(편도무료) · 7인승 SUV + 완전 자차 보험 포함' },
       { id: 'c4', when: 'D-28~14', text: '후아힌 인기 식당 예약: Ko Mark 본점(+66-98-241-6996), McFarland(+66-32-511-234), Andreas(+66-99-910-1018)' },
-      { id: 'c5', when: 'D-28~14', text: '국제운전면허증(IDP) 발급 (여권·국내 면허증·IDP 3종 필수) · 태국 eSIM · 여행자보험' },
+      { id: 'c5', when: 'D-28~14', text: '국제운전면허증 발급 (여권 · 한국 운전면허증 · 국제운전면허증 3가지 모두 지참) · 태국 eSIM · 여행자보험' },
       { id: 'c6', when: 'D-14~7', text: '마사지 4인 동시 예약: Day 3 후아힌(15:00) & Day 5 방콕(14:30 Health Land/Let\'s Relax)' },
       { id: 'c7', when: 'D-14~7', text: 'Day 5(2/2) 17:45 방콕 호텔→BKK 공항 샌딩 대형 밴 사전 예약' },
       { id: 'c10', when: 'D-3 (72h전)', text: '태사랑 필수 팁: 태국 전자입국카드(TDAC) 온라인 작성 (후아힌·삼로이욧 모두 지방명 Prachuap Khiri Khan 선택!)' },
