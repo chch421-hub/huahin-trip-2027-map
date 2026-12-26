@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>🌴 후아힌 · 방콕 2027 여행 지도 &amp; 비주얼 가이드</title>
-  <meta name="description" content="2027년 1월 후아힌·방콕 4박 5일 숙소·관광지·지하철 지도, 사진 가이드(20곳), 예약 일정표 및 현장 여행 기록장" />
+  <meta name="description" content="2027년 1월 후아힌·방콕 4박 5일 예약 숙소(그린비치·더카셋·랭커스터) 지도, 사진 가이드(23곳), 일정표 및 현장 여행 기록장" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -35,7 +35,7 @@
           <span class="text-lg">🌴</span>
           <div class="min-w-0">
             <div class="text-sm sm:text-base font-extrabold tracking-tight truncate">후아힌 · 방콕 2027 여행 가이드</div>
-            <div class="text-[11px] text-[var(--muted-foreground)] truncate">1/29(금)~2/2(화) · 대한항공 직항 · 4인 렌터카 · 조용한 숙소 위주</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate">1/29(금)~2/2(화) · 그린비치 1박 · 더 카셋 2박 · 랭커스터 1박</div>
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
@@ -185,14 +185,15 @@
     <section id="panel-visual" class="hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-base sm:text-lg font-bold">📸 사진으로 보는 여행 가이드 (20곳)</h2>
+          <h2 class="text-base sm:text-lg font-bold">📸 사진으로 보는 여행 가이드 (23곳)</h2>
           <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-            추천 숙소 5곳 · 주요 관광지 7곳 · 맛집·카페 8곳 — 카드에서 <b>지도 위치</b>와 <b>예약 사이트·구글맵</b>을 바로 열 수 있어요
+            <b>예약 숙소 3곳</b> + 대안 숙소 5곳 · 주요 관광지 7곳 · 맛집·카페 8곳 — 카드에서 <b>지도 위치</b>와 <b>구글맵</b>을 바로 열 수 있어요
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-          <button onclick="setVisualFilter('all')" data-vfilter="all" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">전체(20)</button>
-          <button onclick="setVisualFilter('hotel')" data-vfilter="hotel" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">🏨 호텔(5)</button>
+          <button onclick="setVisualFilter('all')" data-vfilter="all" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">전체(23)</button>
+          <button onclick="setVisualFilter('booked')" data-vfilter="booked" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">📌 예약 숙소(3)</button>
+          <button onclick="setVisualFilter('hotel')" data-vfilter="hotel" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">🏨 호텔(8)</button>
           <button onclick="setVisualFilter('spot')" data-vfilter="spot" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">⭐ 관광지(7)</button>
           <button onclick="setVisualFilter('food')" data-vfilter="food" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">🍽️ 맛집(8)</button>
         </div>
@@ -380,20 +381,20 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-3">
         <h2 class="text-base sm:text-lg font-bold">💰 4인 총 예상 예산 비교 (항공·식비 제외)</h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-[var(--muted-foreground)]">🏨 기본 추천 숙소 (1박 20~30만 원대 · 총 4박)</div>
-            <div class="text-base font-bold text-slate-900 mt-1">약 90~125만 원</div>
-            <div class="text-emerald-700 mt-0.5">아고다·호텔스닷컴·부킹닷컴 2실 최저가 비교 예약 기준</div>
+          <div class="p-3 rounded-lg bg-blue-50/80 border border-blue-200">
+            <div class="text-blue-800 font-bold">📌 현재 예약 숙소 조합 (총 4박)</div>
+            <div class="text-base font-bold text-blue-950 mt-1">그린비치 1박 + 더 카셋 2박 + 랭커스터 1박</div>
+            <div class="text-blue-700 mt-0.5">빌라 2BR + 풀억세스룸 + 5성 패밀리룸 2BR (실속+만족도 균형)</div>
           </div>
           <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200">
-            <div class="text-emerald-800 font-semibold">💸 가성비 10만 원대 방 2개 조합 (총 4박)</div>
-            <div class="text-base font-bold text-emerald-900 mt-1">약 55~75만 원</div>
-            <div class="text-emerald-700 mt-0.5">후아힌 KASET/Ayrest + 방콕 쿼터살라댕 조합 시 약 35~50만 원 절감!</div>
+            <div class="text-emerald-800 font-semibold">🚗 렌터카 + 공항 밴 교통비 (4인)</div>
+            <div class="text-base font-bold text-emerald-900 mt-1">약 30~40만 원</div>
+            <div class="text-emerald-700 mt-0.5">7인승 SUV 3일 편도(주유·톨비 포함) + Day 5 대형 밴 샌딩</div>
           </div>
           <div class="p-3 rounded-lg bg-sky-50 border border-sky-200">
-            <div class="text-sky-800 font-semibold">🚗 숙박 + 교통 4인 총액 (1인당)</div>
-            <div class="text-base font-bold text-sky-900 mt-1">실속 95~132만 (1인 24~33만)</div>
-            <div class="text-sky-700 mt-0.5">메인 플랜 시 130~180만 (1인 33~45만)</div>
+            <div class="text-sky-800 font-semibold">💡 대안(A안) NH 3박 연박 비교 시</div>
+            <div class="text-base font-bold text-sky-900 mt-1">숙박 약 90~125만 원</div>
+            <div class="text-sky-700 mt-0.5">현재 예약 조합이 동굴 동선·풀억세스 감성·예산 면에서 모두 유리</div>
           </div>
         </div>
       </div>
@@ -2027,6 +2028,8 @@
 
     
     const ITEM_PHOTOS = {
+      'huahin:hotel:18': './images/hotel_green_beach.jpg',
+      'huahin:hotel:15': './images/hotel_kaset.jpg',
       'huahin:hotel:1': './images/hotel_nh_huahin.jpg',
       'huahin:hotel:2': './images/hotel_loligo.jpg',
       'huahin:hotel:3': './images/hotel_vala.jpg',
@@ -2036,6 +2039,7 @@
       'huahin:spot:s4': './images/spot_huahin_station.jpg',
       'huahin:spot:s6': './images/spot_cicada_market.jpg',
       'huahin:spot:s7': './images/food_aowtakiab.jpg',
+      'bangkok:hotel:14': './images/hotel_lancaster.jpg',
       'bangkok:hotel:1': './images/hotel_chatrium_sathon.jpg',
       'bangkok:hotel:2': './images/hotel_somerset_rama9.jpg',
       'bangkok:spot:b2': './images/spot_emsphere.jpg'
@@ -2530,12 +2534,40 @@
     
     // ===================== VISUAL GUIDE, ITINERARY, FOODIE DATA =====================
     const VISUAL_ITEMS = [
-      // HOTELS (5)
+      // BOOKED HOTELS (3)
       {
-        cat: 'hotel', badge: '후아힌 1순위 · 3박 연박 추천', badgeCls: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30',
+        cat: 'hotel', booked: true, badge: '📌 현재 예약 · Day 1 (1박 · Hotels.com)', badgeCls: 'bg-blue-600 text-white border-blue-600',
+        name: '더그린비치 리조트 (The Green Beach Resort)', img: './images/hotel_green_beach.jpg',
+        meta: '1/29~1/30 (1박) · 디럭스 빌라 침실 2개 · 무료 전용 주차',
+        desc: '삼로이욧 해변 바로 앞의 조용한 비치프런트 리조트(구글 ★4.6 · 리뷰 530+). 다음 날 오전 프라야 나콘 동굴(방푸 선착장)까지 차로 15분이라 아침 동선이 가장 여유롭습니다. 무료 자전거 대여·수영장·Long Lay 카페 구비.',
+        tip: '⚠️ 프런트 07:00~22:00 운영! 1일 차 공항 출발 후 20시 전 도착 목표, 도로 정체 시 미리 도착 예정 시간을 연락하세요.',
+        mapJump: { region: 'huahin', type: 'hotel', id: 18 },
+        ota: { query: 'The Green Beach Resort Sam Roi Yot', region: 'huahin' }
+      },
+      {
+        cat: 'hotel', booked: true, badge: '📌 현재 예약 · Day 2~3 (2박 · 아고다)', badgeCls: 'bg-blue-600 text-white border-blue-600',
+        name: '더 카셋 후아힌 (THE KASET, HUA HIN)', img: './images/hotel_kaset.jpg',
+        meta: '1/30~2/1 (2박) · 풀억세스룸 침실 1개 · 무료 대형 셀프 주차',
+        desc: '2024년 전면 리모델링한 수안손 주택가 신축급 리조트(구글 ★4.8 · 청결 9.6). 객실 발코니에서 바로 수영장으로 이어지는 풀억세스룸(42㎡)과 넓은 정원·조식 호평. 아오타끼압 시푸드·시카다 마켓 모두 차 5~7분!',
+        tip: '✨ 풀억세스룸 전용 저녁 음료 타임(Sit & Sip 17:30~18:30) 확인 · 반려동물 동반 가능 리조트이므로 반려동물 없는 조용한 구역 요청 권장',
+        mapJump: { region: 'huahin', type: 'hotel', id: 15 },
+        ota: { query: 'THE KASET HUA HIN', region: 'huahin' }
+      },
+      {
+        cat: 'hotel', booked: true, badge: '📌 현재 예약 · Day 4 (1박 · Hotels.com)', badgeCls: 'bg-blue-600 text-white border-blue-600',
+        name: '랭커스터 방콕 (Lancaster Bangkok)', img: './images/hotel_lancaster.jpg',
+        meta: '2/1~2/2 (1박) · 패밀리룸 침실 2개 (56㎡) · 무료 셀프 주차',
+        desc: '익스피디아 청결 9.6·직원 9.6·구글 ★4.6의 고평점 5성급 호텔(반려동물 출입 금지). 침실 2개+라운지 패밀리룸, MRT 펫차부리 도보 5~7분(아속·터미널21 1정거장), Budget RCA 렌터카 반납처와 공항 고속도로 램프 초근접!',
+        tip: '⚠️ 펫차부리 대로변이므로 예약 메모에 고층·도로 반대편(Quiet side) 요청 필수 · 정오 체크아웃 후 무료 짐 보관 이용',
+        mapJump: { region: 'bangkok', type: 'hotel', id: 14 },
+        ota: { query: 'Lancaster Bangkok', region: 'bangkok' }
+      },
+      // ALTERNATIVE CANDIDATE HOTELS (5)
+      {
+        cat: 'hotel', badge: '대안 후보 · 후아힌 3박 연박', badgeCls: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30',
         name: 'NH Hua Hin (구 dusitD2)', img: './images/hotel_nh_huahin.jpg',
         meta: '22~28만 원/박 · 디럭스 37㎡×2실 · 무료 실내주차',
-        desc: '방음 잘 되는 객실, 성인 전용 수영장, 무료 실내 주차장, 맛있는 조식까지 고루 좋습니다. 1/29~2/1 성수기는 공식 홈페이지가 더 비싸니 예약 사이트(아고다·호텔스닷컴·부킹닷컴)에서 디럭스 2실 가격을 비교해 예약하세요.',
+        desc: '방음 잘 되는 객실, 성인 전용 수영장, 무료 실내 주차장, 맛있는 조식까지 고루 좋은 후아힌 연박 대안. 짐 이동 없이 3박 연박(A안)으로 바꿀 때 1순위입니다.',
         tip: '⚠️ 예약 시 요청: 3층 이상(반려동물 없는 층) + 언덕 전망(Hillside) · 패밀리룸 1실은 성인 3명 정원이라 2실 추천',
         mapJump: { region: 'huahin', type: 'hotel', id: 1 },
         ota: { query: 'NH Hua Hin', region: 'huahin' },
@@ -2545,17 +2577,17 @@
         ]
       },
       {
-        cat: 'hotel', badge: '후아힌 2순위 · 아주 조용함', badgeCls: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30',
+        cat: 'hotel', badge: '대안 후보 · 아주 조용함', badgeCls: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30',
         name: 'Loligo Resort Hua Hin', img: './images/hotel_loligo.jpg',
         meta: '24~30만 원/박 · 디럭스 40㎡×2실 · 시카다 도보권',
-        desc: '반려동물 금지 정책 + 골목 안쪽 입지로 극도로 조용한 부티크 리조트. 구글 평점 4.8, 1박 Asira + 2박 Loligo 조합으로 최적.',
+        desc: '반려동물 금지 정책 + 골목 안쪽 입지로 극도로 조용한 부티크 리조트. 구글 평점 4.8, 시카다 마켓 도보권.',
         tip: '⚠️ 확인: 주말 주차 여유 · 배정 동 엘리베이터 유무',
         mapJump: { region: 'huahin', type: 'hotel', id: 2 },
         ota: { query: 'Loligo Resort Hua Hin', region: 'huahin' },
         yt: [{ label: 'Loligo 리뷰', url: 'https://www.youtube.com/watch?v=1I9YGisHADA' }]
       },
       {
-        cat: 'hotel', badge: '후아힌 대안 · 해변 바로 앞', badgeCls: 'bg-sky-500/15 text-sky-700 border-sky-500/30',
+        cat: 'hotel', badge: '대안 후보 · 해변 바로 앞', badgeCls: 'bg-sky-500/15 text-sky-700 border-sky-500/30',
         name: 'VALA Hua Hin', img: './images/hotel_vala.jpg',
         meta: '30만 원대 초중반/박(특가) · 전용 해변 · 무료주차',
         desc: '2025~2026 한국인 유튜버 만족도 1순위. 한적한 차암 남부 전용 해변, 화이트 신축 인피니티풀, 인파·소음 극소.',
@@ -2565,7 +2597,7 @@
         yt: [{ label: '발라 브이로그', url: 'https://www.youtube.com/watch?v=aJMgX_I4z54' }]
       },
       {
-        cat: 'hotel', badge: '방콕 1순위 · 42평 2BR', badgeCls: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30',
+        cat: 'hotel', badge: '대안 후보 · 방콕 42평 2BR', badgeCls: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30',
         name: 'Chatrium Bangkok Sathon', img: './images/hotel_chatrium_sathon.jpg',
         meta: '25~33만 원/박 · 2BR 140㎡(42평) · 무료주차',
         desc: '유튜버 만장일치 극찬! 사톤 조용한 주거지, 압도적인 140㎡ 2베드룸, 넓은 무료 주차장, 대형 라군풀, BKK 고속도로 직결.',
@@ -2578,7 +2610,7 @@
         ]
       },
       {
-        cat: 'hotel', badge: '방콕 2순위 · MRT 도보권', badgeCls: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30',
+        cat: 'hotel', badge: '대안 후보 · 방콕 MRT 도보권', badgeCls: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30',
         name: 'Somerset Rama 9 Bangkok', img: './images/hotel_somerset_rama9.jpg',
         meta: '25~33만 원/박 · 2BR 90㎡ · MRT 팔람까오 도보 5분',
         desc: '2020년 신축 레지던스(세탁기·주방 완비). 센트럴 라마9·MRT 팔람까오 도보권이라 출국일(2/2) 아속·EmSphere 이동 최강.',
@@ -2934,7 +2966,11 @@
     function renderVisualGrid() {
       const grid = document.getElementById('visual-grid');
       if (!grid) return;
-      const items = VISUAL_ITEMS.filter(x => visualFilter === 'all' || x.cat === visualFilter);
+      const items = VISUAL_ITEMS.filter(x => {
+        if (visualFilter === 'all') return true;
+        if (visualFilter === 'booked') return !!x.booked;
+        return x.cat === visualFilter;
+      });
       grid.innerHTML = items.map(item => {
         let linksHtml = '';
         if (item.ota) {
@@ -2961,11 +2997,12 @@
           });
         }
 
+        const cardBorder = item.booked ? 'border-blue-300 ring-2 ring-blue-500/20' : 'border-[var(--border)]';
         return `
-          <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-sm flex flex-col">
+          <article class="bg-[var(--card)] border ${cardBorder} rounded-xl overflow-hidden shadow-sm flex flex-col">
             <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden">
               <img src="${item.img}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover" />
-              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[11px] font-bold border backdrop-blur-sm bg-white/90 ${item.badgeCls}">${item.badge}</span>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[11px] font-bold border backdrop-blur-sm ${item.booked ? '' : 'bg-white/90'} ${item.badgeCls}">${item.badge}</span>
             </div>
             <div class="p-3.5 flex-1 flex flex-col justify-between space-y-2.5">
               <div class="space-y-1.5">
@@ -2992,9 +3029,9 @@
       const badge = document.getElementById('plan-active-badge');
       if (badge) {
         badge.textContent = meta.badge;
-        badge.className = plan === 'A'
-          ? 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 border border-emerald-500/30'
-          : 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-800 border border-amber-500/30';
+        badge.className = plan === 'B'
+          ? 'px-2.5 py-1 rounded-full text-xs font-bold bg-blue-500/15 text-blue-700 border border-blue-500/30'
+          : 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 border border-emerald-500/30';
       }
       const sumBox = document.getElementById('plan-summary-box');
       if (sumBox) sumBox.innerHTML = meta.summaryHtml;
@@ -3502,8 +3539,8 @@
 
     // Sync all extra-tab booking links whenever room count (1실/2실) changes
     window.refreshExtraOtaLinks = function() {
-      renderVisual();
-      renderFoodie();
+      renderVisualGrid();
+      renderFoodieAndAudit();
     };
 
     // Init all guide sections & hash routing
