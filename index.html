@@ -19,7 +19,7 @@
       --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
     }
     body { font-family: var(--font-sans); }
-    .map-svg { touch-action: none; user-select: none; -webkit-user-select: none; }
+    .map-svg { touch-action: none; user-select: none; -webkit-user-select: none; transform-origin: 0 0; will-change: transform; }
     .pin-group { cursor: pointer; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -1079,6 +1079,7 @@
       if (typeof touchGesture !== 'undefined') touchGesture = null;
       if (typeof mouseGesture !== 'undefined') mouseGesture = null;
       if (typeof tapCandidate !== 'undefined') tapCandidate = null;
+      if (typeof svgEl !== 'undefined' && svgEl) svgEl.style.transform = '';
     }
 
     function resetMapView() {
@@ -1771,21 +1772,15 @@
       renderList();
     }
 
-    // Stateless Native Touch (e.touches on mapContainer) + Desktop Mouse Pan/Zoom
+    // GPU-Accelerated Native Touch (e.touches) + Desktop Mouse Pan/Zoom (Zero DOM rebuild during move!)
     let tapCandidate = null;
     let touchGesture = null;
     let mouseGesture = null;
     let lastPinOpenTs = 0;
     let lastTouchTs = 0;
-    let rafMapPending = false;
 
-    function scheduleRenderMap() {
-      if (rafMapPending) return;
-      rafMapPending = true;
-      requestAnimationFrame(() => {
-        rafMapPending = false;
-        renderMap();
-      });
+    function clearSvgTransform() {
+      svgEl.style.transform = '';
     }
 
     function computeScale(b0) {
@@ -1796,6 +1791,46 @@
       const spanY = Math.max(b0.maxLat - b0.minLat, 0.002);
       const scale0 = Math.min((state.w - pad * 2) / spanX, (state.h - pad * 2) / spanY);
       return { cosLat, scale0 };
+    }
+
+    function commitGestureTransform(g) {
+      if (!g || !g.dirty) {
+        clearSvgTransform();
+        return;
+      }
+      const b0 = g.bounds;
+      const { cosLat, scale0 } = computeScale(b0);
+      clearSvgTransform();
+      if (!Number.isFinite(scale0) || scale0 <= 0) return;
+
+      if (g.mode === 'pan') {
+        const dLng = -g.dx / (cosLat * scale0);
+        const dLat = g.dy / scale0;
+        state.activePreset = '';
+        state.bounds = sanitizeBounds({
+          minLat: b0.minLat + dLat, maxLat: b0.maxLat + dLat,
+          minLng: b0.minLng + dLng, maxLng: b0.maxLng + dLng
+        }, state.region);
+        renderMap();
+      } else if (g.mode === 'pinch') {
+        const factor = g.factor || 1;
+        const tx = g.tx || 0;
+        const ty = g.ty || 0;
+        const halfW = state.w / 2;
+        const halfH = state.h / 2;
+        const ox = (halfW - tx) / factor - halfW;
+        const oy = (halfH - ty) / factor - halfH;
+        const cLat = (b0.minLat + b0.maxLat) / 2 - oy / scale0;
+        const cLng = (b0.minLng + b0.maxLng) / 2 + ox / (cosLat * scale0);
+        const hLat = Math.max(0.004, Math.min(0.35, (b0.maxLat - b0.minLat) / 2 / factor));
+        const hLng = Math.max(0.004, Math.min(0.40, (b0.maxLng - b0.minLng) / 2 / factor));
+        state.activePreset = '';
+        state.bounds = sanitizeBounds({
+          minLat: cLat - hLat, maxLat: cLat + hLat,
+          minLng: cLng - hLng, maxLng: cLng + hLng
+        }, state.region);
+        renderMap();
+      }
     }
 
     function triggerPinElement(pinEl) {
@@ -1811,6 +1846,11 @@
     }
 
     function anchorTouchGesture(touches) {
+      if (touchGesture && touchGesture.dirty) {
+        commitGestureTransform(touchGesture);
+      } else {
+        clearSvgTransform();
+      }
       const safeBounds = sanitizeBounds(state.bounds, state.region);
       state.bounds = safeBounds;
       if (touches.length === 1) {
@@ -1818,17 +1858,22 @@
           mode: 'pan',
           x: touches[0].clientX,
           y: touches[0].clientY,
+          dx: 0, dy: 0, dirty: false,
           bounds: { ...safeBounds }
         };
       } else if (touches.length >= 2) {
         tapCandidate = null;
+        const rect = mapContainer.getBoundingClientRect();
         const t0 = touches[0], t1 = touches[1];
         const dist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY);
         touchGesture = {
           mode: 'pinch',
+          rectLeft: rect.left,
+          rectTop: rect.top,
           dist: Math.max(dist, 16),
-          mx: (t0.clientX + t1.clientX) / 2,
-          my: (t0.clientY + t1.clientY) / 2,
+          mx0: (t0.clientX + t1.clientX) / 2 - rect.left,
+          my0: (t0.clientY + t1.clientY) / 2 - rect.top,
+          factor: 1, tx: 0, ty: 0, dirty: false,
           bounds: { ...safeBounds }
         };
       } else {
@@ -1843,7 +1888,6 @@
 
     mapContainer.addEventListener('touchstart', e => {
       lastTouchTs = Date.now();
-      syncSvgSize();
       if (e.touches.length === 1) {
         const pinEl = e.target.closest ? e.target.closest('.pin-group') : null;
         tapCandidate = pinEl
@@ -1859,11 +1903,10 @@
     mapContainer.addEventListener('touchmove', e => {
       lastTouchTs = Date.now();
       if (e.touches.length === 0) {
-        touchGesture = null;
+        if (touchGesture) { commitGestureTransform(touchGesture); touchGesture = null; }
         return;
       }
       e.preventDefault();
-      syncSvgSize();
 
       if (e.touches.length === 1) {
         const t = e.touches[0];
@@ -1871,24 +1914,16 @@
           anchorTouchGesture(e.touches);
           return;
         }
-        if (tapCandidate) {
-          const distMoved = Math.hypot(t.clientX - tapCandidate.x, t.clientY - tapCandidate.y);
-          if (distMoved < 10) return;
-          tapCandidate.moved = true;
-        }
-        const b0 = touchGesture.bounds;
-        const { cosLat, scale0 } = computeScale(b0);
-        if (!Number.isFinite(scale0) || scale0 <= 0) return;
         const dx = t.clientX - touchGesture.x;
         const dy = t.clientY - touchGesture.y;
-        const dLng = -dx / (cosLat * scale0);
-        const dLat = dy / scale0;
-        state.activePreset = '';
-        state.bounds = sanitizeBounds({
-          minLat: b0.minLat + dLat, maxLat: b0.maxLat + dLat,
-          minLng: b0.minLng + dLng, maxLng: b0.maxLng + dLng
-        }, state.region);
-        scheduleRenderMap();
+        if (tapCandidate) {
+          if (Math.hypot(dx, dy) < 10) return;
+          tapCandidate.moved = true;
+        }
+        touchGesture.dx = dx;
+        touchGesture.dy = dy;
+        touchGesture.dirty = true;
+        svgEl.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
       } else if (e.touches.length >= 2) {
         const t0 = e.touches[0], t1 = e.touches[1];
         if (!touchGesture || touchGesture.mode !== 'pinch') {
@@ -1897,24 +1932,16 @@
         }
         const dist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY);
         if (!Number.isFinite(dist) || dist < 8) return;
-        const b0 = touchGesture.bounds;
-        const { cosLat, scale0 } = computeScale(b0);
-        if (!Number.isFinite(scale0) || scale0 <= 0) return;
         const factor = Math.max(0.35, Math.min(3.5, dist / touchGesture.dist));
-        const mx = (t0.clientX + t1.clientX) / 2;
-        const my = (t0.clientY + t1.clientY) / 2;
-        const dx = mx - touchGesture.mx;
-        const dy = my - touchGesture.my;
-        const cLat = (b0.minLat + b0.maxLat) / 2 + dy / scale0;
-        const cLng = (b0.minLng + b0.maxLng) / 2 - dx / (cosLat * scale0);
-        const hLat = Math.max(0.004, Math.min(0.35, (b0.maxLat - b0.minLat) / 2 / factor));
-        const hLng = Math.max(0.004, Math.min(0.40, (b0.maxLng - b0.minLng) / 2 / factor));
-        state.activePreset = '';
-        state.bounds = sanitizeBounds({
-          minLat: cLat - hLat, maxLat: cLat + hLat,
-          minLng: cLng - hLng, maxLng: cLng + hLng
-        }, state.region);
-        scheduleRenderMap();
+        const mx = (t0.clientX + t1.clientX) / 2 - touchGesture.rectLeft;
+        const my = (t0.clientY + t1.clientY) / 2 - touchGesture.rectTop;
+        const tx = mx - touchGesture.mx0 * factor;
+        const ty = my - touchGesture.my0 * factor;
+        touchGesture.factor = factor;
+        touchGesture.tx = tx;
+        touchGesture.ty = ty;
+        touchGesture.dirty = true;
+        svgEl.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${factor})`;
       }
     }, { passive: false });
 
@@ -1922,8 +1949,10 @@
       lastTouchTs = Date.now();
       if (e.touches.length === 0) {
         const firedTap = (e.type === 'touchend' && tapCandidate && !tapCandidate.moved) ? tapCandidate.pinEl : null;
+        const g = touchGesture;
         tapCandidate = null;
         touchGesture = null;
+        commitGestureTransform(g);
         if (firedTap) triggerPinElement(firedTap);
       } else {
         tapCandidate = null;
@@ -1933,14 +1962,13 @@
     mapContainer.addEventListener('touchend', handleTouchEnd, { passive: true });
     mapContainer.addEventListener('touchcancel', handleTouchEnd, { passive: true });
 
-    // Desktop Mouse Pan + Pin Click (ignored during/after touch)
+    // Desktop Mouse Pan + Pin Click (GPU transform during drag, commit on mouseup)
     mapContainer.addEventListener('mousedown', e => {
       if (e.button !== 0 || Date.now() - lastTouchTs < 800) return;
-      syncSvgSize();
       const pinEl = e.target.closest ? e.target.closest('.pin-group') : null;
       const safeBounds = sanitizeBounds(state.bounds, state.region);
       state.bounds = safeBounds;
-      mouseGesture = { x: e.clientX, y: e.clientY, bounds: { ...safeBounds }, pinEl, moved: false };
+      mouseGesture = { mode: 'pan', x: e.clientX, y: e.clientY, dx: 0, dy: 0, dirty: false, bounds: { ...safeBounds }, pinEl, moved: false };
     });
 
     window.addEventListener('mousemove', e => {
@@ -1949,29 +1977,24 @@
       const dy = e.clientY - mouseGesture.y;
       if (!mouseGesture.moved && Math.hypot(dx, dy) < 6) return;
       mouseGesture.moved = true;
-      const b0 = mouseGesture.bounds;
-      const { cosLat, scale0 } = computeScale(b0);
-      if (!Number.isFinite(scale0) || scale0 <= 0) return;
-      const dLng = -dx / (cosLat * scale0);
-      const dLat = dy / scale0;
-      state.activePreset = '';
-      state.bounds = sanitizeBounds({
-        minLat: b0.minLat + dLat, maxLat: b0.maxLat + dLat,
-        minLng: b0.minLng + dLng, maxLng: b0.maxLng + dLng
-      }, state.region);
-      scheduleRenderMap();
+      mouseGesture.dx = dx;
+      mouseGesture.dy = dy;
+      mouseGesture.dirty = true;
+      svgEl.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
     });
 
     window.addEventListener('mouseup', () => {
       if (!mouseGesture) return;
-      const firedTap = (!mouseGesture.moved && mouseGesture.pinEl) ? mouseGesture.pinEl : null;
+      const g = mouseGesture;
+      const firedTap = (!g.moved && g.pinEl) ? g.pinEl : null;
       mouseGesture = null;
+      commitGestureTransform(g);
       if (firedTap) triggerPinElement(firedTap);
     });
 
-    window.addEventListener('blur', resetGestures);
+    window.addEventListener('blur', () => { clearSvgTransform(); resetGestures(); });
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) resetGestures();
+      if (document.hidden) { clearSvgTransform(); resetGestures(); }
     });
 
     // Click fallback for keyboard/accessibility
