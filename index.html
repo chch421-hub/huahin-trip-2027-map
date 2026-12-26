@@ -87,6 +87,7 @@
     <div class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 min-w-0">
         <button data-filter="all" onclick="setFilter('all')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">전체</button>
+        <button data-filter="booked" onclick="setFilter('booked')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">📌 예약 숙소</button>
         <button data-filter="pick" onclick="setFilter('pick')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">🟢 추천</button>
         <button data-filter="budget10" onclick="setFilter('budget10')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">💸 10만원대</button>
         <button data-filter="caution" onclick="setFilter('caution')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">🟡 주의</button>
@@ -130,6 +131,7 @@
         <!-- External Legend Bar -->
         <div class="px-3 py-2 border-t border-[var(--border)] bg-[var(--card)] flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[var(--muted-foreground)]">
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-blue-700 dark:text-blue-400"><span class="w-2.5 h-2.5 rounded-full inline-block ring-2 ring-amber-400" style="background:#2563eb"></span>예약 숙소</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#10b981"></span>추천</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#f59e0b"></span>주의</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#ef4444"></span>탈락</span>
@@ -203,24 +205,58 @@
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-base sm:text-lg font-bold">📅 2027.1.29(금) ~ 2.2(화) 4박 5일 일정표</h2>
-          <span id="plan-active-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 border border-emerald-500/30">🏨 A안 선택됨: NH 3박 연박</span>
+          <span id="plan-active-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-500/15 text-blue-700 border border-blue-500/30">📌 현재 예약 일정 적용됨</span>
         </div>
 
-        <!-- One-Tap Plan A / Plan B Toggle -->
+        <!-- Current Booked Hotels Summary Strip -->
+        <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-extrabold text-blue-900">📌 현재 예약 숙소 (총 4박)</span>
+            <button onclick="switchMainTab('map'); setFilter('booked');" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-600 text-white hover:bg-blue-700 whitespace-nowrap">🗺️ 지도에서 예약 숙소만 보기</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <button onclick="jumpToMap('huahin','hotel',18)" class="p-2.5 rounded-lg bg-white border border-blue-200 hover:border-blue-500 text-left transition-colors">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-blue-700">1일 차 (1/29~1/30 · 1박)</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-700">Hotels.com</span>
+              </div>
+              <div class="font-extrabold text-slate-900 mt-1">더그린비치 리조트</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">삼로이욧 해변 · 동굴 차 15분 ↗</div>
+            </button>
+            <button onclick="jumpToMap('huahin','hotel',15)" class="p-2.5 rounded-lg bg-white border border-blue-200 hover:border-blue-500 text-left transition-colors">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-blue-700">2~3일 차 (1/30~2/1 · 2박)</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/15 text-sky-700">아고다</span>
+              </div>
+              <div class="font-extrabold text-slate-900 mt-1">더 카셋 후아힌</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">수안손 정숙 · 시카다 차 5분 ↗</div>
+            </button>
+            <button onclick="jumpToMap('bangkok','hotel',14)" class="p-2.5 rounded-lg bg-white border border-blue-200 hover:border-blue-500 text-left transition-colors">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-blue-700">4일 차 (2/1~2/2 · 1박)</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-700">Hotels.com</span>
+              </div>
+              <div class="font-extrabold text-slate-900 mt-1">랭커스터 방콕</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">5성급 · MRT 1정거장 아속 ↗</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- One-Tap Plan B (Current) / Plan A (Alternative) Toggle -->
         <div class="p-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+          <button id="plan-btn-B" onclick="setTripPlan('B')" class="p-2.5 rounded-lg text-left transition-all border">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs sm:text-sm font-extrabold">📌 현재 일정: 그린비치 1박 + 더 카셋 2박 + 랭커스터 1박</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-500/15 text-blue-700">현재 예약</span>
+            </div>
+            <div class="text-[11px] opacity-80 mt-0.5">1일차 삼로이욧 4h15m · Day 2 아침 15분 → 프라야 나콘 동굴 → 더 카셋 2박</div>
+          </button>
           <button id="plan-btn-A" onclick="setTripPlan('A')" class="p-2.5 rounded-lg text-left transition-all border">
             <div class="flex items-center justify-between gap-1">
-              <span class="text-xs sm:text-sm font-extrabold">🏨 A안 (기본): NH Hua Hin 3박 연박</span>
+              <span class="text-xs sm:text-sm font-extrabold">🏨 대안 (A안): NH Hua Hin 3박 연박</span>
               <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-700">짐 이동 없음</span>
             </div>
             <div class="text-[11px] opacity-80 mt-0.5">1일차 후아힌 3h15m · Day 2 아침 50분 남하 → 프라야 나콘 동굴</div>
-          </button>
-          <button id="plan-btn-B" onclick="setTripPlan('B')" class="p-2.5 rounded-lg text-left transition-all border">
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-xs sm:text-sm font-extrabold">🏝️ B안 (대안): 삼로이욧 1박 + NH 2박</span>
-              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-800">동굴 차 15분</span>
-            </div>
-            <div class="text-[11px] opacity-80 mt-0.5">1일차 삼로이욧 4h15m · Day 2 아침 5~15분 → 프라야 나콘 동굴</div>
           </button>
         </div>
 
@@ -233,7 +269,7 @@
           <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
             <div class="font-bold text-emerald-700">🚗 7인승 SUV 렌터카 (3일 편도 · 72시간)</div>
             <div><b>픽업</b>: 1/29(금) 15:00 BKK 공항 (Fortuner/MU-X/Zenix)</div>
-            <div><b>반납</b>: 2/1(월) 오후 3시 전 방콕 시내 반납 (SIXT Rama 4 편도비 무료)</div>
+            <div><b>반납</b>: 2/1(월) 오후 3시 전 방콕 시내 반납 (Budget RCA 차 5~10분 / SIXT Rama 4)</div>
           </div>
           <div id="plan-summary-box" class="p-3 rounded-lg bg-amber-50/70 border border-amber-200 space-y-1"></div>
         </div>
@@ -481,11 +517,13 @@
             noise: '✅ 감성 5성·조용함',
             desc: '화이트&우드 감성 5성급 부티크 리조트(Oceanside 비치클럽·Ob-Oon 베이커리 유명).',
             reason: '[탈락] 2실/커넥팅 기준 45~60만 원대 예산 초과 + 도로를 사이에 두고 내륙(Sand)과 해변(Beach) 윙이 분리돼 이동 불편. 식사/선셋만 Oceanside 방문 추천!' },
-          { id: 15, name: 'THE KASET, HUA HIN', query: 'THE KASET HUA HIN', short: 'KASET(10만대)', lat: 12.5020, lng: 99.9722, status: 'pick', budget10: true, rank: '10만원대 ★1위',
-            price: '15~18만 원/박 (2실 · $59×2)', room: '넓은 디럭스 × 2실 따로예약', parking: '★★★★★ 무료 대형 셀프주차',
+          { id: 15, name: 'THE KASET, HUA HIN (더 카셋 후아힌)', query: 'THE KASET HUA HIN', short: '★더카셋(2~3일차)', lat: 12.5020, lng: 99.9722, status: 'pick', budget10: true, booked: true,
+            bookedInfo: { dayLabel: '2~3일 차 (1/30~2/1)', nights: '2박', platform: '아고다' },
+            rank: '📌 예약 숙소 · 2박 (아고다)',
+            price: '15~18만 원/박 (2실 · 아고다 예약)', room: '넓은 디럭스 × 2실 따로예약', parking: '★★★★★ 무료 대형 셀프주차',
             noise: '✅ 수안손 주택가 극정숙 (반려동물 없는 층 요청)',
             desc: '2024년 전면 리모델링한 카오타키압 남쪽 신축급 리조트(구글 ★4.8, 청결 9.6·직원 9.8). 넓은 부지·산책로·수영장·조식 호평.',
-            reason: '성수기에도 1실 $59(약 8만 원대)로 2실 15~18만 원! 해변은 차 3~5분이라 렌터카 여행에 완벽. 단 Pet-friendly이므로 반려동물 없는 층 요청 필수.' },
+            reason: '[현재 일정 2~3일 차 2박 · 아고다] 동굴→아오타끼압 시푸드 점심 후 차 5분이면 바로 체크인! 시카다 마켓도 차 5~7분 거리. 반려동물 동반 가능 리조트이므로 반려동물 없는 조용한 층 요청 필수.' },
           { id: 16, name: 'Maven Stylish Hotel Hua Hin', query: 'Maven Stylish Hotel Hua Hin', short: 'Maven(10만대)', lat: 12.5655, lng: 99.9574, status: 'pick', budget10: true, rank: '10만원대 시내',
             price: '15~19만 원/박 (2실 · 7.5~9.5만×2)', room: '디럭스 30㎡ × 2실 따로예약', parking: '★★★★★ 무료 주차 + 전담 보안',
             noise: '✅ 시내 중심 정숙 (도로 반대편 고층 요청)',
@@ -496,11 +534,13 @@
             noise: '✅ 소이10 한적한 주택가 · 평온',
             desc: '후아힌 북부 Soi 10 주택가에 자리한 56실 조용한 부티크(익스피디아 8.6). 야외 수영장·스파·조식 뷔페·무료 주차장 완비.',
             reason: '방콕에서 내려오는 첫날(1/29) 2실 총 11~15만 원대로 가성비+정숙+주차를 한 번에 해결하는 실속 1박 대안(야시장 차 8분).' },
-          { id: 18, name: 'The Green Beach Resort (삼로이욧)', query: 'The Green Beach Resort Sam Roi Yot', short: 'GreenBeach(B안)', lat: 12.2355, lng: 99.9978, status: 'pick', budget10: true, rank: 'B안 1일차 · 동굴 15분',
-            price: '13~18만 원/박 (2실 · 6.5~9만×2)', room: '디럭스 × 2실 (3.5성급)', parking: '★★★★★ 무료 전용 주차',
+          { id: 18, name: 'The Green Beach Resort (더그린비치 리조트)', query: 'The Green Beach Resort Sam Roi Yot', short: '★그린비치(1일차)', lat: 12.2355, lng: 99.9978, status: 'pick', budget10: true, booked: true,
+            bookedInfo: { dayLabel: '1일 차 (1/29~1/30)', nights: '1박', platform: 'Hotels.com' },
+            rank: '📌 예약 숙소 · 1박 (Hotels.com)',
+            price: '13~18만 원/박 (2실 · Hotels.com 예약)', room: '디럭스 × 2실 (3.5성급)', parking: '★★★★★ 무료 전용 주차',
             noise: '✅ 반려동물 금지 · 삼로이욧 해변 극정숙',
-            desc: '프라야 나콘 동굴(방푸 선착장)까지 차 15분(9km) 거리의 삼로이욧 해변 정숙 리조트(구글 ★4.5, 리뷰 530+). 바다 직결·무료 주차·10만 원대 2실.',
-            reason: '[B안 1일차 메인] 다음 날 오전 프라야 나콘 동굴 10:30 빛 기둥을 가장 여유롭게 보기 좋습니다! ⚠️ 체크인 마감 21~22시(1일차 4h+ 운전이므로 20시 전 도착 필수) & 2008년 오픈으로 간혹 노후/습기 냄새 후기 → 신관/고층 요청 또는 4성급 La Isla 대안 검토.' },
+            desc: '프라야 나콘 동굴(방푸 선착장)까지 차 15분(9km) 거리의 삼로이욧 해변 정숙 리조트(구글 ★4.5, 리뷰 530+). 바다 직결·무료 주차.',
+            reason: '[현재 일정 1일 차 1박 · Hotels.com] 다음 날 오전 프라야 나콘 동굴(10:30 빛 기둥)까지 차로 15분 컷! ⚠️ 체크인 마감 21~22시 주의(1일 차 공항 출발 후 20시 전 도착 목표, 지연 시 사전 연락 필수).' },
           { id: 19, name: 'La Isla Pranburi Beach Resort', query: 'La Isla Pranburi Beach Resort Sam Roi Yot', short: 'La Isla(B안 4성)', lat: 12.2108, lng: 100.0046, status: 'pick', rank: 'B안 1일차 4성 대안',
             price: '22~30만 원/박 (2실)', room: '디럭스/풀뷰 × 2실 (4성급)', parking: '★★★★★ 무료 리조트 주차',
             noise: '✅ 삼로이욧 방푸 비치 극정숙 · 24h 프런트',
@@ -751,12 +791,14 @@
             noise: '⚠️ 대로변 오토바이 소음 후기 (18층+ 반대편 필수)',
             desc: '포춘타운·MRT 팔람까오 도보 5분 거리의 26층 신축 4성급 호텔(부킹 청결 9.1·가성비 9.0, 반려동물 출입 금지).',
             reason: '[주의] 2실 15~17만 원+초역세권+무료주차 가성비는 최고이나 아속-딘댕 대로변 오토바이 소음 리뷰가 있어 18층+ 도로 반대편 확답 조건부!' },
-          { id: 14, name: 'Lancaster Bangkok', query: 'Lancaster Bangkok', short: '랑카스터(5성)', lat: 13.7486, lng: 100.5678, status: 'pick', rank: '신규 5성 만능대안',
-            price: '28~31만 원/박 (2실 · £84×2)', room: '디럭스 40㎡ × 2실 (5성급)', parking: '★★★★★ 무료 셀프 주차',
-            nearestMrt: 'MRT 펫차부리(BL21) 도보 7분 · ARL 막카산 11분',
+          { id: 14, name: 'Lancaster Bangkok (랭커스터 방콕)', query: 'Lancaster Bangkok', short: '★랭커스터(4일차)', lat: 13.7486, lng: 100.5678, status: 'pick', booked: true,
+            bookedInfo: { dayLabel: '4일 차 (2/1~2/2)', nights: '1박', platform: 'Hotels.com' },
+            rank: '📌 예약 숙소 · 1박 (Hotels.com)',
+            price: '28~31만 원/박 (2실 · Hotels.com 예약)', room: '디럭스 40㎡ × 2실 (5성급)', parking: '★★★★★ 무료 셀프 주차',
+            nearestMrt: 'MRT 펫차부리(BL21) 도보 5~7분 · ARL 막카산 11분 (아속 1정거장)',
             noise: '✅ 반려동물 출입 금지 (고층·도로 반대편 요청)',
             desc: '익스피디아 청결 9.6·직원 9.6·구글 ★4.6의 고평점 5성급 호텔. MRT 펫차부리·ARL 막카산·고속도로 램프·Budget RCA 렌터카 반납처 모두 초근접.',
-            reason: '[신규 추천] 반려동물 출입 금지 + 40㎡ 넓은 객실 + 아속 1정거장 + 공항 고속도로 진입까지 균형 최강! 펫차부리 대로변이므로 고층·도로 반대편 요청 필수.' },
+            reason: '[현재 일정 4일 차 1박 · Hotels.com] 반려동물 출입 금지 + 40㎡ 넓은 객실 + MRT 1정거장 아속/터미널21 + 공항 고속도로 진입까지 균형 최강! 펫차부리 대로변이므로 고층·도로 반대편 요청 필수.' },
           { id: 15, name: 'Grande Centre Point Surawong', query: 'Grande Centre Point Surawong Bangkok', short: 'GCP수라웡(커넥팅)', lat: 13.7263, lng: 100.5212, status: 'pick', rank: '신축 커넥팅 ★최강',
             price: '24~30만 원/박 (공식 커넥팅 88㎡)', room: 'Premium Connecting 88㎡ (12~28층)', parking: '★★★★★ 무료 주차',
             nearestMrt: 'BTS 수라삭 도보 15분 (무료 셔틀) · 고속도로 초근접',
@@ -991,6 +1033,7 @@
     function visibleHotels() {
       return DATA[state.region].hotels.filter(h => {
         if (state.filter === 'all') return true;
+        if (state.filter === 'booked') return !!h.booked;
         if (state.filter === 'budget10') return !!h.budget10;
         return h.status === state.filter;
       });
@@ -1003,7 +1046,8 @@
       if (state.listTab === 'mrt' && region !== 'bangkok') state.listTab = 'hotel';
       const defaultPreset = region === 'bangkok' ? 'city' : 'overview';
       state.activePreset = defaultPreset;
-      state.selected = { type: 'hotel', id: 1 };
+      const defaultBooked = DATA[region].hotels.find(h => h.booked);
+      state.selected = { type: 'hotel', id: defaultBooked ? defaultBooked.id : 1 };
       const p = DATA[region].presets.find(x => x.key === defaultPreset) || DATA[region].presets[0];
       state.bounds = { ...p.bounds };
       renderAll();
@@ -1014,6 +1058,14 @@
       const vis = visibleHotels();
       if (state.selected.type === 'hotel' && vis.length && !vis.some(h => h.id === state.selected.id)) {
         state.selected = { type: 'hotel', id: vis[0].id };
+      }
+      if (f === 'booked') {
+        const targetPreset = state.region === 'huahin' ? 'wide' : 'city';
+        const p = DATA[state.region].presets.find(x => x.key === targetPreset);
+        if (p) {
+          state.activePreset = targetPreset;
+          state.bounds = sanitizeBounds({ ...p.bounds }, state.region);
+        }
       }
       renderAll();
     }
@@ -1316,11 +1368,12 @@
       vis.sort((a, b) => {
         if (state.selected.type === 'hotel' && a.id === state.selected.id) return 1;
         if (state.selected.type === 'hotel' && b.id === state.selected.id) return -1;
+        if (!!a.booked !== !!b.booked) return a.booked ? 1 : -1;
         return order[a.status] - order[b.status];
       });
 
       vis.forEach(h => {
-        if (h.status !== 'pick' && !(state.selected.type === 'hotel' && h.id === state.selected.id)) return;
+        if (!h.booked && h.status !== 'pick' && !(state.selected.type === 'hotel' && h.id === state.selected.id)) return;
         const p = proj.toXY(h.lat, h.lng);
         if (p.x >= 0 && p.x <= W && p.y >= 0 && p.y <= H) {
           placed.push({ x: p.x - 13, y: p.y - 13, w: 26, h: 26 });
@@ -1388,6 +1441,15 @@
           }
         }
       }
+
+      // Reserve booked hotel labels next so they are always visible
+      vis.forEach(h => {
+        if (!h.booked || hotelLabelMap.has(h.id)) return;
+        const p = proj.toXY(h.lat, h.lng);
+        if (p.x < 0 || p.x > W || p.y < 0 || p.y > H) return;
+        const box = tryPlace(p.x, p.y, h.short, 12, true);
+        if (box) hotelLabelMap.set(h.id, box);
+      });
 
       // Place top-pick hotel labels
       [...vis].reverse().forEach(h => {
@@ -1475,14 +1537,21 @@
         if (p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H + 20) return;
         const meta = STATUS_META[h.status];
         const isSel = state.selected.type === 'hotel' && h.id === state.selected.id;
-        const r = isSel ? (isMobile ? 14 : 13) : (h.status === 'pick' ? (isMobile ? 11.5 : 10.5) : (isMobile ? 9.5 : 9));
+        const isBooked = !!h.booked;
+        const pinFill = isBooked ? '#2563eb' : meta.color;
+        const r = isSel
+          ? (isMobile ? 14.5 : 13.5)
+          : isBooked
+            ? (isMobile ? 13 : 12)
+            : (h.status === 'pick' ? (isMobile ? 11.5 : 10.5) : (isMobile ? 9.5 : 9));
 
         pinLayer.push(`
           <g class="pin-group" data-pin-type="hotel" data-pin-id="${h.id}">
             <circle cx="${p.x}" cy="${p.y}" r="${r + 8}" fill="transparent" />
-            ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="${r + 6}" fill="${meta.color}" opacity="0.26" />` : ''}
-            <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${meta.color}" stroke="#ffffff" stroke-width="${isSel ? 2.5 : 1.8}" />
-            <text x="${p.x}" y="${p.y + 4}" font-size="${isSel ? 12 : 10.5}" font-weight="700" fill="#ffffff" text-anchor="middle">${h.id}</text>
+            ${isBooked ? `<circle cx="${p.x}" cy="${p.y}" r="${r + 3.5}" fill="none" stroke="#f59e0b" stroke-width="2.6" />` : ''}
+            ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="${r + 6.5}" fill="${pinFill}" opacity="0.26" />` : ''}
+            <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${pinFill}" stroke="#ffffff" stroke-width="${isSel || isBooked ? 2.4 : 1.8}" />
+            <text x="${p.x}" y="${p.y + 4}" font-size="${isSel || isBooked ? 11.5 : 10.5}" font-weight="800" fill="#ffffff" text-anchor="middle">${h.id}</text>
           </g>
         `);
 
@@ -1491,8 +1560,8 @@
           labelLayer.push(`
             <g class="pin-group" data-pin-type="hotel" data-pin-id="${h.id}">
               <rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="6"
-                fill="${theme.labelBg}" stroke="${isSel ? meta.color : theme.labelBorder}" stroke-width="${isSel ? 2 : 1}" />
-              <text x="${box.x + box.w / 2}" y="${box.y + 15}" font-size="${isSel ? 12 : 11.5}" font-weight="${isSel || h.status === 'pick' ? 700 : 500}" fill="${theme.labelText}" text-anchor="middle">${h.short}</text>
+                fill="${isBooked ? '#eff6ff' : theme.labelBg}" stroke="${isSel || isBooked ? pinFill : theme.labelBorder}" stroke-width="${isSel || isBooked ? 2 : 1}" />
+              <text x="${box.x + box.w / 2}" y="${box.y + 15}" font-size="${isSel || isBooked ? 12 : 11.5}" font-weight="${isSel || isBooked || h.status === 'pick' ? 700 : 500}" fill="${isBooked ? '#1d4ed8' : theme.labelText}" text-anchor="middle">${h.short}</text>
             </g>
           `);
         }
@@ -1573,13 +1642,23 @@
         const vis = visibleHotels();
         const idx = vis.findIndex(x => x.id === item.id);
         const meta = STATUS_META[item.status];
+        const isBooked = !!item.booked;
+        const badgeCls = isBooked ? 'bg-blue-600/15 text-blue-700 dark:text-blue-300 border-blue-600/35' : meta.badge;
+        const pinColor = isBooked ? '#2563eb' : meta.color;
+        const bookedBanner = isBooked && item.bookedInfo
+          ? `<div class="px-2.5 py-2 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-xs text-blue-900 dark:text-blue-200 flex flex-wrap items-center justify-between gap-1">
+               <span class="font-extrabold">📌 현재 일정 예약 숙소</span>
+               <span class="font-semibold">${item.bookedInfo.dayLabel} · ${item.bookedInfo.nights} (${item.bookedInfo.platform})</span>
+             </div>`
+          : '';
         const mrtRow = item.nearestMrt
           ? `<div class="flex justify-between gap-3"><span class="text-[var(--muted-foreground)] shrink-0">🚇 가까운 MRT</span><span class="font-semibold text-blue-600 dark:text-blue-400 text-right">${item.nearestMrt}</span></div>`
           : '';
         card.innerHTML = `
           <div class="space-y-2.5">
+            ${bookedBanner}
             <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
-              <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-0.5 rounded-full border ${meta.badge}">${item.rank}</span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-0.5 rounded-full border ${badgeCls}">${item.rank}</span>
               <div class="inline-flex items-center gap-1">
                 <button onclick="stepSelected(-1)" class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] text-xs font-semibold hover:bg-[var(--accent)]">◀ 이전</button>
                 <span class="text-xs text-[var(--muted-foreground)] px-1 tabular-nums">${idx >= 0 ? idx + 1 : 1}/${vis.length}</span>
@@ -1588,7 +1667,7 @@
             </div>
 
             <div class="flex items-center gap-2">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold text-white shrink-0" style="background:${meta.color}">${item.id}</span>
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold text-white shrink-0 ${isBooked ? 'ring-2 ring-amber-400' : ''}" style="background:${pinColor}">${item.id}</span>
               <h2 class="text-sm font-bold text-[var(--foreground)] leading-snug">${item.name}</h2>
             </div>
             ${itemPhotoBannerHtml(state.region, state.selected.type, item.id, item.name)}
@@ -1744,22 +1823,27 @@
         return;
       }
 
-      const vis = visibleHotels();
+      const vis = [...visibleHotels()].sort((a, b) => (b.booked ? 1 : 0) - (a.booked ? 1 : 0));
       document.getElementById('list-count').textContent = `${vis.length}곳`;
       listEl.innerHTML = vis.map(h => {
         const meta = STATUS_META[h.status];
         const isSel = state.selected.type === 'hotel' && h.id === state.selected.id;
+        const isBooked = !!h.booked;
+        const pinColor = isBooked ? '#2563eb' : meta.color;
+        const badgeCls = isBooked ? 'bg-blue-600/15 text-blue-700 dark:text-blue-300 border-blue-600/35' : meta.badge;
+        const badgeText = isBooked && h.bookedInfo ? `📌 ${h.bookedInfo.nights}·${h.bookedInfo.platform}` : meta.label;
+        const subText = isBooked && h.bookedInfo ? `${h.bookedInfo.dayLabel} · ${h.price}` : h.price;
         return `
           <button onclick="selectItem('hotel',${h.id},true,true)"
-            class="w-full text-left px-3.5 py-2.5 transition-colors flex items-center justify-between gap-2 ${isSel ? 'bg-[var(--accent)]' : 'hover:bg-[var(--accent)]/50'}">
+            class="w-full text-left px-3.5 py-2.5 transition-colors flex items-center justify-between gap-2 ${isSel ? 'bg-[var(--accent)]' : isBooked ? 'bg-blue-50/50 dark:bg-blue-950/20 hover:bg-blue-50' : 'hover:bg-[var(--accent)]/50'}">
             <div class="min-w-0">
               <div class="flex items-center gap-2">
-                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold text-white shrink-0" style="background:${meta.color}">${h.id}</span>
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold text-white shrink-0 ${isBooked ? 'ring-2 ring-amber-400' : ''}" style="background:${pinColor}">${h.id}</span>
                 <span class="text-xs font-semibold text-[var(--foreground)] truncate">${h.name}</span>
               </div>
-              <div class="text-xs text-[var(--muted-foreground)] mt-0.5 pl-7 truncate">${h.price}</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5 pl-7 truncate">${subText}</div>
             </div>
-            <span class="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full border ${meta.badge}">${meta.label}</span>
+            <span class="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full border ${badgeCls}">${badgeText}</span>
           </button>
         `;
       }).join('');
@@ -2213,73 +2297,74 @@
     ];
 
     const PLAN_META = {
-      A: {
-        badge: '🏨 A안 선택됨: NH Hua Hin 3박 연박 (기본)',
+      B: {
+        badge: '📌 현재 예약 일정: 그린비치 1박 + 더 카셋 2박 + 랭커스터 1박',
         summaryHtml: `
-          <div class="font-bold text-amber-800">🌟 A안 핵심: 짐 이동 없이 편하게 3박 연박</div>
+          <div class="font-bold text-blue-800">📌 현재 예약 숙소 동선 (총 4박)</div>
+          <div><b>Day 1</b>: 삼로이욧 <b>더그린비치 리조트</b> 1박 (Hotels.com)</div>
+          <div><b>Day 2~3</b>: 동굴(15분) → 후아힌 <b>더 카셋 후아힌</b> 2박 (아고다)</div>
+          <div><b>Day 4</b>: 탐 카오 루앙 → 방콕 <b>랭커스터 방콕</b> 1박 (Hotels.com)</div>
+        `,
+        c1: '[예약 완료 확인] Day 1 더그린비치(Hotels.com · 21~22시 체크인 마감 주의) · Day 2~3 더 카셋 후아힌(아고다 · 반려동물 없는 층 요청) · Day 4 랭커스터 방콕(Hotels.com · 고층/도로 반대편 요청)',
+        day1Meal: {
+          day: 'Day 1 저녁 (1/29 금)',
+          name: '삼로이욧 해변 로컬 저녁 (더그린비치 인근)',
+          menu: '삼로이욧 해변 해산물 · 볶음밥 · 리조트 다이닝',
+          note: '4h+ 남하 후 더그린비치 체크인(21~22시 마감 주의) 뒤 바로 저녁 휴식',
+          jump: { region: 'huahin', type: 'hotel', id: 18 }
+        }
+      },
+      A: {
+        badge: '🏨 대안(A안) 선택됨: NH Hua Hin 3박 연박',
+        summaryHtml: `
+          <div class="font-bold text-amber-800">🌟 대안(A안) 핵심: 짐 이동 없이 편하게 3박 연박</div>
           <div><b>Day 1</b>: 후아힌 직행(3h15m) · 크루아 후아이 사이 저녁 · <b>NH 3박 연박</b></div>
           <div><b>Day 2</b>: 08:05 NH 출발(50분) → <b>프라야 나콘 동굴</b> → 14:30 NH 복귀 휴식</div>
         `,
-        c1: '[A안 기본] NH Hua Hin 디럭스 2실 · 3박 연박 예약 (성수기 공홈이 더 비쌈 → 아고다·호텔스닷컴·부킹닷컴 비교, 3층 이상·반려동물 없는 층 요청)',
+        c1: '[대안 A안] NH Hua Hin 디럭스 2실 · 3박 연박 (예약 사이트 비교, 3층 이상·반려동물 없는 층 요청) + 방콕 랭커스터 방콕 1박',
         day1Meal: {
           day: 'Day 1 저녁 (1/29 금 · A안)',
           name: 'Khrua Huai Sai (크루아 후아이 사이)',
           menu: '갈릭버터 가리비 · 순살 푸팟퐁커리 · 공깃밥 무료 무한리필',
-          note: '후아힌 진입 길목 초대형 주차장 → 식사 후 NH Hua Hin 3박 체크인 (다시 나갈 필요 없음)',
+          note: '후아힌 진입 길목 초대형 주차장 → 식사 후 NH Hua Hin 3박 체크인',
           jump: { region: 'huahin', type: 'spot', id: 's1' }
-        }
-      },
-      B: {
-        badge: '🏝️ B안 선택됨: 삼로이욧 1박 + NH 2박',
-        summaryHtml: `
-          <div class="font-bold text-amber-800">🌟 B안 핵심: 둘째 날 동굴까지 차로 5~15분</div>
-          <div><b>Day 1</b>: 삼로이욧 직행(4h15m) · The Green Beach / La Isla 1박</div>
-          <div><b>Day 2</b>: 08:30 출발(5~15분) → <b>프라야 나콘 동굴</b> → 15:00 <b>NH 2박</b> 체크인</div>
-        `,
-        c1: '[B안 대안] 첫날 삼로이욧 1박(The Green Beach 체크인 마감 확인 / 24시간 프런트 La Isla) + NH Hua Hin 2박 (예약 사이트 비교, 3층 이상·반려동물 없는 층 요청)',
-        day1Meal: {
-          day: 'Day 1 저녁 (1/29 금 · B안)',
-          name: '삼로이욧 해변 리조트·로컬 저녁',
-          menu: '삼로이욧 해변 로컬 해산물 · 볶음밥 · 리조트 다이닝',
-          note: '4h+ 남하 후 삼로이욧 체크인(The Green Beach 21~22시 마감 주의) 뒤 바로 저녁 휴식',
-          jump: { region: 'huahin', type: 'hotel', id: 18 }
         }
       }
     };
 
     const COMMON_DAYS_3_TO_5 = [
       {
-        id: 'day-3', day: 'Day 3', date: '1/31(일)', title: 'NH Hua Hin 호캉스 + 선데이 브런치(또는 프란부리) + 마사지 + 마지막 밤',
+        id: 'day-3', day: 'Day 3', date: '1/31(일)', title: '더 카셋 후아힌 휴식 + 선데이 브런치(또는 프란부리) + 마사지 + 마지막 밤',
         color: 'purple',
         rows: [
-          { t: '08:30~11:30', what: '늦잠 · NH 조식 · 성인 전용 풀/루프탑 풀 완전 호캉스', tip: '선데이 브런치 선택 시 조식은 커피·과일만 가볍게!' },
-          { t: '12:00~14:30', what: '[낮 택 1] ★A안: McFarland House 선데이 브런치 / B안: 프란부리 맹그로브 숲 + 1d+ Day Artist', tip: 'A안: 하얏트 해변 목조 파빌리온 라이브 브런치(+66-32-511-234 예약). B안: 렌터카 자연 드라이브 + 해변 카페.' },
-          { t: '15:00~17:00', what: '[마사지 90~120분] Let\'s Relax Soi 100 또는 KINN Retreat', tip: 'NH 바로 인근(Soi 100), 전용 주차, 깔끔·정숙. (4인 동시 1~2주 전 사전 예약 권장)' },
+          { t: '08:30~11:30', what: '늦잠 · 더 카셋 후아힌 조식 · 수영장·정원 산책 휴식', tip: '선데이 브런치 선택 시 조식은 커피·과일만 가볍게! 넓은 무료 주차장에서 바로 출발할 수 있어요.' },
+          { t: '12:00~14:30', what: '[낮 택 1] ★A안: McFarland House 선데이 브런치 / B안: 프란부리 맹그로브 숲 + 1d+ Day Artist', tip: 'A안: 하얏트 해변 목조 파빌리온 라이브 브런치(+66-32-511-234 예약). B안: 더 카셋에서 남쪽 프란부리 방향 드라이브가 가까워 동선 좋아요!' },
+          { t: '15:00~17:00', what: '[마사지 90~120분] Let\'s Relax Soi 100 또는 KINN Retreat', tip: '더 카셋에서 차 10분 거리, 전용 주차, 깔끔·정숙. (4인 동시 1~2주 전 사전 예약 권장)' },
           { t: '17:30~20:00', what: '[저녁] 낮 A안 시 ★Ko Mark(꼬막)/반꼬 · 낮 B안 시 ★Oceanside 선셋 디너', tip: '꼬막 본점 에어컨 홀은 2~4주 전 예약 필수(+66-98-241-6996). 반쿤포는 20시 이후 라이브 소음 심해 패스.' },
-          { t: '20:15~21:15', what: '블루포트 몰 마트 쇼핑 & 짐 정리', tip: 'NH 바로 근처 블루포트 지하 고메마켓. 다음 날 07:30 조식 · 08:25 출발 대비 일찍 취침.' }
+          { t: '20:15~21:15', what: '블루포트 몰 마트 쇼핑 & 짐 정리', tip: '블루포트 지하 고메마켓에서 간식·선물 장보기. 다음 날 07:30 조식 · 08:20 출발 대비 일찍 취침.' }
         ]
       },
       {
-        id: 'day-4', day: 'Day 4', date: '2/1(월)', title: '탐 카오 루앙(빛 기둥) → 펫차부리 점심 → 72h 시내 반납 → 방콕 밤',
+        id: 'day-4', day: 'Day 4', date: '2/1(월)', title: '탐 카오 루앙(빛 기둥) → 펫차부리 점심 → 랭커스터 방콕 체크인 & 렌터카 반납',
         color: 'amber',
         rows: [
-          { t: '07:30~08:25', what: 'NH 조식 · 체크아웃 · 짐 적재 → 후아힌 출발', tip: '08:15~08:30 출발 엄수! (오후 3시 전 72시간 내 반납을 위한 여유 시간)' },
+          { t: '07:30~08:20', what: '더 카셋 후아힌 조식 · 체크아웃 · 짐 적재 → 후아힌 출발', tip: '08:15~08:30 출발 엄수! (오후 3시 전 72시간 내 방콕 반납을 위한 여유 시간)' },
           { t: '09:55~11:15', what: '★ 탐 카오 루앙 (Tham Khao Luang) 관람', tip: '동굴에 빛이 가장 예쁘게 들어오는 시간(09:30~11:00)에 딱 맞습니다! 반드시 산 아래 하단 주차장 주차 → 송태우(15 THB) 탑승(원숭이 차량 파손 방지).' },
           { t: '11:30~12:20', what: '[점심] 펫차부리 Pae Yuan (패 유안)', tip: '탐 카오 루앙 차 12분 국도변, 넓은 주차, 월요일 정상 영업·음식 빠름 (⚠️ Rabieng Rimnam은 월 휴무!). 12:20 출발 엄수.' },
-          { t: '14:20~14:55', what: '★ 방콕 호텔 짐 하차 → 15:00 전 시내 렌터카 반납(72h!)', tip: '호텔 입구에서 일행 3인+캐리어 4개 하차 → 운전자 1인만 시내 반납(SIXT Rama 4 편도비 무료 / Budget RCA) · Full 주유 영수증 보관.' },
-          { t: '15:15~17:15', what: '호텔 수영장·객실 휴식', tip: '방콕 퇴근길 운전 부담 없이 편하게 쉬세요.' },
-          { t: '17:30~21:00', what: '[저녁 택 1] ★A안: 반탓텅 거리(Elvis Suki·June Pang·능놈누아) / B안: 사톤 정숙 코스', tip: '능놈누아는 QueQ 앱 원격 대기 필수. 야시장 원할 시 MRT 태국문화센터역 조드페어 라차다.' }
+          { t: '14:20~14:55', what: '★ 랭커스터 방콕(Hotels.com · 1박) 짐 하차 → 15:00 전 렌터카 반납', tip: '호텔 입구에서 일행 3인+캐리어 4개 하차 → 운전자 1인만 시내 반납(Budget RCA 차 5~10분 / SIXT Rama 4 차 15분) · Full 주유 영수증 보관. 고층·도로 반대편 객실 확인!' },
+          { t: '15:15~17:15', what: '랭커스터 방콕 5성급 수영장·객실 휴식', tip: '방콕 퇴근길 운전 부담 없이 40㎡ 넓은 객실에서 편하게 쉬세요.' },
+          { t: '17:30~21:00', what: '[저녁 택 1] ★A안: 반탓텅 거리(Elvis Suki·June Pang·능놈누아) / B안: MRT 1정거장 라마9·조드페어', tip: '능놈누아는 QueQ 앱 원격 대기 필수. MRT 펫차부리역(도보 5~7분)에서 라마9·아속 모두 1정거장이라 이동이 매우 편해요.' }
         ]
       },
       {
-        id: 'day-5', day: 'Day 5', date: '2/2(화)', title: '정오 체크아웃 → 프롬퐁 점심·쇼핑 → 14:30 마사지 → 17:45 공항 출국',
+        id: 'day-5', day: 'Day 5', date: '2/2(화)', title: '랭커스터 체크아웃 → 프롬퐁 점심·쇼핑 → 14:30 마사지 → 17:45 공항 출국',
         color: 'rose',
         rows: [
-          { t: '08:30~12:00', what: '조식 · 휴식 · 최종 패킹 → 정오 체크아웃 & 벨데스크 무료 짐 보관', tip: '기내용 여벌옷·세면도구 소형 백 분리, 보관증 수령.' },
+          { t: '08:30~12:00', what: '랭커스터 조식 · 휴식 · 최종 패킹 → 정오 체크아웃 & 벨데스크 무료 짐 보관', tip: '기내용 여벌옷·세면도구 소형 백 분리, 보관증 수령. MRT 펫차부리역에서 아속(수쿰빗)역 단 1정거장!' },
           { t: '12:15~13:20', what: '[점심 ★1안] Thong Smith (EmQuartier 7F)', tip: '와규 보트누들(맵기 1단계·육수 무료 리필)+돼지껍질 튀김. ⚠️ EmSphere는 샤브샤브이므로 건너편 EmQuartier 7F로!' },
           { t: '13:20~14:15', what: '[쇼핑] EmSphere 원스톱 기념품 쇼핑', tip: 'G층 버터베어 플래그십 + 고메마켓(김과자·건망고·야돔·타이티 + VAT 환급 서류).' },
-          { t: '14:30~16:30', what: '[출국 전 2시간 마사지] Health Land Asoke / Let\'s Relax Terminal 21', tip: 'Health Land 타이 2H 650~700 THB(4인 가성비 최강) / Let\'s Relax 1,100~1,200 THB. 사전 예약 필수.' },
-          { t: '16:45~17:45', what: '호텔 복귀 · 보관 짐 픽업 → 17:45 사전 예약 대형 밴 공항 출발', tip: '화요일 퇴근 피크 60~75분 소요 예상(Klook/GrabVan 사전 예약 600~1,000 THB).' },
+          { t: '14:30~16:30', what: '[출국 전 2시간 마사지] Health Land Asoke / Let\'s Relax Terminal 21', tip: 'Health Land 타이 2H 650~700 THB(4인 가성비 최강) / Let\'s Relax 1,100~1,200 THB. 아속에서 랭커스터 복귀도 MRT 1정거장!' },
+          { t: '16:45~17:45', what: '랭커스터 복귀 · 보관 짐 픽업 → 17:45 사전 예약 대형 밴 공항 출발', tip: '랭커스터는 공항 고속도로 진입이 바로 근처라 유리해요! 화요일 퇴근 피크 감안해 17:45 출발 권장(Klook/GrabVan 600~1,000 THB).' },
           { t: '19:00~21:40', what: 'BKK 출국 수속 · VAT 환급 · 라운지 → KE658 21:40 출발', tip: '2/3(수) 04:45 인천(T2) 도착 — 여행 완료!' }
         ]
       }
@@ -2288,17 +2373,17 @@
     const ITINERARY_PLANS = {
       A: [
         {
-          id: 'day-1', day: 'Day 1', date: '1/29(금)', title: '[A안 기본] KE657 도착 → 진입 길목 저녁 → NH Hua Hin 3박 연박 체크인',
+          id: 'day-1', day: 'Day 1', date: '1/29(금)', title: '[대안 A안] KE657 도착 → 진입 길목 저녁 → NH Hua Hin 3박 연박 체크인',
           color: 'sky',
           rows: [
             { t: '13:25~15:00', what: 'BKK 도착(KE657) · 입국 · 환전 · 렌터카 픽업', tip: '7인승 Fortuner/MU-X 또는 Innova Zenix 3열 폴딩(캐리어 4개), 외관·유류 촬영.' },
             { t: '15:00~18:10', what: 'BKK → 차암-후아힌 경계 남하 (약 210km, 3h10m)', tip: '외곽순환 현금 톨비 50~70 THB (파란 M-Flow 절대 진입 금지!) → M82 무료 고가(80km/h) → 35·4번 국도. PTT 휴게소 15분 휴식.' },
             { t: '18:10~19:15', what: '[저녁 ★1안] Khrua Huai Sai (크루아 후아이 사이)', tip: '진입 길목 초대형 주차장. 갈릭버터 가리비·순살 푸팟퐁커리·공깃밥 무료 무한리필. 체크인 후 다시 나갈 필요 없이 바로 쉴 수 있어요!' },
-            { t: '19:35~', what: '★ NH Hua Hin 체크인 (3박 연박 · 짐 이동 없음!)', tip: '무료 실내 주차장 이용. 3층 이상(반려동물 없는 층) + 언덕 전망(Hillside) 배정 확인! (출차 지연 시 체크인 후 시내 Sook Sook Pochana 대안)' }
+            { t: '19:35~', what: '★ NH Hua Hin 체크인 (3박 연박 · 짐 이동 없음!)', tip: '무료 실내 주차장 이용. 3층 이상(반려동물 없는 층) + 언덕 전망(Hillside) 배정 확인!' }
           ]
         },
         {
-          id: 'day-2', day: 'Day 2', date: '1/30(토)', title: '[A안] NH 조식 → ★ 프라야 나콘 동굴(50분 남하) → 점심 → NH 복귀 휴식 → 시카다',
+          id: 'day-2', day: 'Day 2', date: '1/30(토)', title: '[대안 A안] NH 조식 → ★ 프라야 나콘 동굴(50분 남하) → 점심 → NH 복귀 휴식 → 시카다',
           color: 'emerald',
           rows: [
             { t: '07:10~08:05', what: 'NH 조식 후 가볍게 출발 (짐은 객실에 그대로!)', tip: '체크아웃·짐 적재 없이 운동화·생수·소액 현금만 챙겨 08:05 출발 → 삼로이욧 방푸 선착장까지 약 50분 남하.' },
@@ -2313,23 +2398,23 @@
       ],
       B: [
         {
-          id: 'day-1', day: 'Day 1', date: '1/29(금)', title: '[B안 대안] KE657 도착 → 삼로이욧 직행 1박 (다음 날 동굴 차 15분 컷)',
+          id: 'day-1', day: 'Day 1', date: '1/29(금)', title: '[현재 일정] KE657 도착 → 삼로이욧 더그린비치 리조트 1박 (Hotels.com)',
           color: 'sky',
           rows: [
             { t: '13:25~15:00', what: 'BKK 도착(KE657) · 입국 · 환전 · 렌터카 픽업', tip: '7인승 Fortuner/MU-X 또는 Innova Zenix 3열 폴딩(캐리어 4개), 외관·유류 촬영.' },
             { t: '15:00~19:15', what: 'BKK → 삼로이욧 직행 남하 (약 285km, 4h~4h15m)', tip: '외곽순환 현금 톨비(파란 M-Flow 절대 금지!) → M82 무료 고가 → 35·4번 국도 → 프란부리·삼로이욧 해변. PTT 휴게소 15분 휴식.' },
-            { t: '19:15~', what: '★ 삼로이욧 1박 체크인 & 해변 저녁 휴식', tip: 'The Green Beach Resort(13~18만/2실, ⚠️ 21~22시 체크인 마감 주의 · 지연 시 사전 연락 필수) 또는 24시간 프런트 4성급 La Isla Pranburi(22~30만/2실).' }
+            { t: '19:15~', what: '★ 더그린비치 리조트 체크인 (1박 · Hotels.com) & 해변 저녁 휴식', tip: '⚠️ 21~22시 체크인 마감 주의! 도로 정체로 20시 이후 도착할 것 같으면 미리 리조트에 도착 예정 시간을 연락해 두세요.' }
           ]
         },
         {
-          id: 'day-2', day: 'Day 2', date: '1/30(토)', title: '[B안] 삼로이욧 출발(15분) → ★ 프라야 나콘 동굴 → 점심 → NH 2박 체크인 → 시카다',
+          id: 'day-2', day: 'Day 2', date: '1/30(토)', title: '[현재 일정] 더그린비치 출발(15분) → ★ 프라야 나콘 동굴 → 점심 → 더 카셋 후아힌 2박 체크인',
           color: 'emerald',
           rows: [
-            { t: '08:15~09:00', what: '삼로이욧 조식·체크아웃 → 방푸 선착장 차 5~15분 이동', tip: '차량 짐 적재 시 귀중품 휴대·트렁크 가림막 활용. 아침에 오래 운전하지 않아도 돼서 편합니다!' },
+            { t: '08:15~09:00', what: '더그린비치 조식·체크아웃 → 방푸 선착장 차 15분 이동', tip: '차량 짐 적재 시 귀중품 휴대·트렁크 가림막 활용. 아침에 오래 운전하지 않아도 돼서 정말 편합니다!' },
             { t: '09:10~12:00', what: '★ 프라야 나콘 동굴 (Phraya Nakhon Cave · 10:30~11:30 빛 기둥!)', tip: '방푸 선착장 보트 왕복(400 THB/대, 4인 분할 100 THB/인 — 첫 언덕 건너뜀) → 람살라 해변 하선 → 국립공원 200 THB/인(티켓 보관) → 430m 바위길 등산(25~35분).' },
             { t: '12:50~14:10', what: '[점심] Aowtakiab Seafood (아오타끼압 시푸드)', tip: '동굴에서 후아힌 북상 길목 카오타끼압 해변 앞, 전용 주차 35~40대. 왕새우 숯불구이·순살 푸팟퐁커리·게살 오믈렛.' },
-            { t: '15:00~17:30', what: '★ NH Hua Hin 체크인 (2박) & 샤워·풀장 휴식', tip: '무료 실내 주차장 이용. 3층 이상(반려동물 없는 층) + 언덕 전망(Hillside) 확인 후 동굴 등산 피로 풀기!' },
-            { t: '17:45~19:15', what: '[저녁 ★1안] Trattoria by Andreas (이탈리안)', tip: 'NH에서 차 5분, 타마린드 마켓 바로 옆(주차 편리). 장작 화덕피자·수제 파스타 (+66-99-910-1018 예약 권장).' },
+            { t: '14:25~17:30', what: '★ 더 카셋 후아힌 체크인 (2박 · 아고다) & 샤워·풀장 휴식', tip: '아오타끼압 시푸드에서 차 5분 초근접! 무료 대형 셀프 주차 이용. 반려동물 없는 조용한 층 배정 확인 후 동굴 등산 피로 풀기!' },
+            { t: '17:45~19:15', what: '[저녁 ★1안] Trattoria by Andreas (이탈리안)', tip: '더 카셋에서 차 5~7분, 타마린드 마켓 바로 옆(주차 편리). 장작 화덕피자·수제 파스타 (+66-99-910-1018 예약 권장).' },
             { t: '19:15~21:00', what: '타마린드 마켓 & 시카다 마켓 도보 산책', tip: '식사 후 바로 걸어서 연계! 타마린드(현금·꼬치/맥주) → 시카다(쿠폰제·아트마켓/라이브 공연).' }
           ]
         },
@@ -2338,31 +2423,31 @@
     };
 
     const CHECKLIST_BASE = [
-      { id: 'c1', when: '🔥 즉시', text: '' },
-      { id: 'c2', when: '🔥 즉시', text: '방콕 1박 예약: Chatrium Sathon 2BR / Somerset Rama 9 / 10만원대 Quarter Saladaeng + 정숙 객실 영문 요청' },
-      { id: 'c3', when: '🔥 즉시', text: '렌터카 3일 편도 예약: 1/29 15:00 BKK → 2/1 15:00 전 SIXT Rama 4(편도무료) · 7인승 SUV + 완전 자차 보험 포함' },
+      { id: 'c1', when: '✅ 예약완료', text: '' },
+      { id: 'c2', when: '🔥 사전요청', text: '숙소 3곳 사전 영문 요청: 더그린비치(늦은 체크인 대비 연락) · 더 카셋(반려동물 없는 조용한 층) · 랭커스터 방콕(고층·도로 반대편)' },
+      { id: 'c3', when: '🔥 즉시', text: '렌터카 3일 편도 예약: 1/29 15:00 BKK → 2/1 15:00 전 방콕 시내 반납(Budget RCA가 랭커스터 차 5~10분 / SIXT Rama 4 편도무료) · 7인승 SUV + 완전 자차 보험' },
       { id: 'c4', when: 'D-28~14', text: '후아힌 인기 식당 예약: Ko Mark 본점(+66-98-241-6996), McFarland(+66-32-511-234), Andreas(+66-99-910-1018)' },
       { id: 'c5', when: 'D-28~14', text: '국제운전면허증 발급 (여권 · 한국 운전면허증 · 국제운전면허증 3가지 모두 지참) · 태국 eSIM · 여행자보험' },
       { id: 'c6', when: 'D-14~7', text: '마사지 4인 동시 예약: Day 3 후아힌(15:00) & Day 5 방콕(14:30 Health Land/Let\'s Relax)' },
-      { id: 'c7', when: 'D-14~7', text: 'Day 5(2/2) 17:45 방콕 호텔→BKK 공항 샌딩 대형 밴 사전 예약' },
-      { id: 'c10', when: 'D-3 (72h전)', text: '태사랑 필수 팁: 태국 전자입국카드(TDAC) 온라인 작성 (후아힌·삼로이욧 모두 지방명 Prachuap Khiri Khan 선택!)' },
+      { id: 'c7', when: 'D-14~7', text: 'Day 5(2/2) 17:45 랭커스터 방콕→BKK 공항 샌딩 대형 밴 사전 예약' },
+      { id: 'c10', when: 'D-3 (72h전)', text: '태사랑 필수 팁: 태국 전자입국카드(TDAC) 온라인 작성 (첫 숙소 삼로이욧 지방명 Prachuap Khiri Khan 선택!)' },
       { id: 'c8', when: 'D-3~1', text: '프라야 나콘 동굴 준비물: 운동화(필수) · 생수 · 소액 현금(국립공원 200×4 + 보트 400/대 + 송태우 15×4 + 톨비)' },
       { id: 'c9', when: 'D-3~1', text: '운전자 명의 해외결제 신용카드(보증금) · QueQ 앱(능놈누아) · Grab/Bolt · 구글맵 오프라인 저장' }
     ];
 
     const MEAL_PLAN_BASE = [
-      { day: 'Day 2 점심 (1/30 토)', name: 'Aowtakiab Seafood (아오타끼압 시푸드)', menu: '왕새우 숯불구이 · 순살 푸팟퐁커리 · 게살 오믈렛', note: '동굴→후아힌 북상 길목 · 전용 주차 35~40대 (대안: Air Space)', jump: { region: 'huahin', type: 'spot', id: 's7' } },
-      { day: 'Day 2 저녁 (1/30 토)', name: 'Trattoria by Andreas + 타마린드/시카다', menu: '장작 화덕피자 · 수제 파스타 → 야시장 꼬치·맥주', note: 'NH에서 차 5분 · 시카다 도보 1분 · 전화 +66-99-910-1018', jump: { region: 'huahin', type: 'spot', id: 's6' } },
+      { day: 'Day 2 점심 (1/30 토)', name: 'Aowtakiab Seafood (아오타끼압 시푸드)', menu: '왕새우 숯불구이 · 순살 푸팟퐁커리 · 게살 오믈렛', note: '동굴→더 카셋 북상 길목(더 카셋 차 5분) · 전용 주차 35~40대', jump: { region: 'huahin', type: 'spot', id: 's7' } },
+      { day: 'Day 2 저녁 (1/30 토)', name: 'Trattoria by Andreas + 타마린드/시카다', menu: '장작 화덕피자 · 수제 파스타 → 야시장 꼬치·맥주', note: '더 카셋에서 차 5~7분 · 시카다 도보 1분 · 전화 +66-99-910-1018', jump: { region: 'huahin', type: 'spot', id: 's6' } },
       { day: 'Day 3 낮 (1/31 일)', name: 'McFarland House 선데이 브런치 (또는 1d+ Day Artist)', menu: '일요일 한정 해변 파빌리온 뷔페·라이브 뮤직', note: '하얏트 무료 주차 · 필수 예약 +66-32-511-234', gmap: 'https://www.google.com/maps/search/?api=1&query=McFarland+House+Hua+Hin' },
       { day: 'Day 3 저녁 (1/31 일)', name: 'Ko Mark (꼬막) / 반꼬 (또는 Oceanside 선셋)', menu: '농어튀김 · 새우 당면찜 · 맑은 똠얌', note: '본점 2~4주 전 예약 +66-98-241-6996 (반쿤포 소음 패스)', jump: { region: 'huahin', type: 'spot', id: 's2' } },
       { day: 'Day 4 점심 (2/1 월)', name: 'Pae Yuan (펫차부리 패 유안)', menu: '강새우 구이 · 볶음밥 · 태국 가정식', note: '월요일 정상 영업 · 넓은 주차 (⚠️ Rabieng Rimnam 월 휴무)', gmap: 'https://www.google.com/maps/search/?api=1&query=Pae+Yuan+Phetchaburi' },
-      { day: 'Day 4 저녁 (2/1 월)', name: '반탓텅 거리 (Elvis Suki · June Pang · 능놈누아)', menu: '수키 · 숯불 토스트 · 우유 디저트', note: 'QueQ 원격 대기 필수 (정숙 대안: 사톤 Baan Somtum)', jump: { region: 'bangkok', type: 'spot', id: 'b4' } },
+      { day: 'Day 4 저녁 (2/1 월)', name: '반탓텅 거리 (Elvis Suki · June Pang · 능놈누아)', menu: '수키 · 숯불 토스트 · 우유 디저트', note: 'QueQ 원격 대기 필수 (또는 랭커스터 MRT 1정거장 라마9·조드페어)', jump: { region: 'bangkok', type: 'spot', id: 'b4' } },
       { day: 'Day 5 점심 (2/2 화)', name: 'Thong Smith (EmQuartier 7F)', menu: '와규 보트누들(맵기 1단계) · 돼지껍질 튀김', note: '⚠️ EmSphere는 샤브샤브! 보트누들은 EmQuartier 7F', jump: { region: 'bangkok', type: 'spot', id: 'b2' } }
     ];
 
-    let tripPlan = 'A';
+    let tripPlan = 'B';
     try {
-      const savedPlan = localStorage.getItem('huahin2027_trip_plan');
+      const savedPlan = localStorage.getItem('huahin2027_trip_plan_v2');
       if (savedPlan === 'A' || savedPlan === 'B') tripPlan = savedPlan;
     } catch (e) {}
 
@@ -2469,9 +2554,9 @@
     }
 
     function setTripPlan(plan) {
-      if (plan !== 'A' && plan !== 'B') plan = 'A';
+      if (plan !== 'A' && plan !== 'B') plan = 'B';
       tripPlan = plan;
-      try { localStorage.setItem('huahin2027_trip_plan', plan); } catch (e) {}
+      try { localStorage.setItem('huahin2027_trip_plan_v2', plan); } catch (e) {}
       const meta = PLAN_META[plan];
       const badge = document.getElementById('plan-active-badge');
       if (badge) {

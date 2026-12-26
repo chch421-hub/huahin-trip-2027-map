@@ -41,6 +41,7 @@
     <div class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 min-w-0">
         <button data-filter="all" onclick="setFilter('all')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">전체</button>
+        <button data-filter="booked" onclick="setFilter('booked')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">📌 예약 숙소</button>
         <button data-filter="pick" onclick="setFilter('pick')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">🟢 추천</button>
         <button data-filter="budget10" onclick="setFilter('budget10')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">💸 10만원대</button>
         <button data-filter="caution" onclick="setFilter('caution')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">🟡 주의</button>
@@ -84,6 +85,7 @@
         <!-- External Legend Bar -->
         <div class="px-3 py-2 border-t border-[var(--border)] bg-[var(--card)] flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[var(--muted-foreground)]">
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span class="inline-flex items-center gap-1.5 font-semibold text-blue-700 dark:text-blue-400"><span class="w-2.5 h-2.5 rounded-full inline-block ring-2 ring-amber-400" style="background:#2563eb"></span>예약 숙소</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#10b981"></span>추천</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#f59e0b"></span>주의</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#ef4444"></span>탈락</span>
@@ -245,11 +247,13 @@
             noise: '✅ 감성 5성·조용함',
             desc: '화이트&우드 감성 5성급 부티크 리조트(Oceanside 비치클럽·Ob-Oon 베이커리 유명).',
             reason: '[탈락] 2실/커넥팅 기준 45~60만 원대 예산 초과 + 도로를 사이에 두고 내륙(Sand)과 해변(Beach) 윙이 분리돼 이동 불편. 식사/선셋만 Oceanside 방문 추천!' },
-          { id: 15, name: 'THE KASET, HUA HIN', query: 'THE KASET HUA HIN', short: 'KASET(10만대)', lat: 12.5020, lng: 99.9722, status: 'pick', budget10: true, rank: '10만원대 ★1위',
-            price: '15~18만 원/박 (2실 · $59×2)', room: '넓은 디럭스 × 2실 따로예약', parking: '★★★★★ 무료 대형 셀프주차',
+          { id: 15, name: 'THE KASET, HUA HIN (더 카셋 후아힌)', query: 'THE KASET HUA HIN', short: '★더카셋(2~3일차)', lat: 12.5020, lng: 99.9722, status: 'pick', budget10: true, booked: true,
+            bookedInfo: { dayLabel: '2~3일 차 (1/30~2/1)', nights: '2박', platform: '아고다' },
+            rank: '📌 예약 숙소 · 2박 (아고다)',
+            price: '15~18만 원/박 (2실 · 아고다 예약)', room: '넓은 디럭스 × 2실 따로예약', parking: '★★★★★ 무료 대형 셀프주차',
             noise: '✅ 수안손 주택가 극정숙 (반려동물 없는 층 요청)',
             desc: '2024년 전면 리모델링한 카오타키압 남쪽 신축급 리조트(구글 ★4.8, 청결 9.6·직원 9.8). 넓은 부지·산책로·수영장·조식 호평.',
-            reason: '성수기에도 1실 $59(약 8만 원대)로 2실 15~18만 원! 해변은 차 3~5분이라 렌터카 여행에 완벽. 단 Pet-friendly이므로 반려동물 없는 층 요청 필수.' },
+            reason: '[현재 일정 2~3일 차 2박 · 아고다] 동굴→아오타끼압 시푸드 점심 후 차 5분이면 바로 체크인! 시카다 마켓도 차 5~7분 거리. 반려동물 동반 가능 리조트이므로 반려동물 없는 조용한 층 요청 필수.' },
           { id: 16, name: 'Maven Stylish Hotel Hua Hin', query: 'Maven Stylish Hotel Hua Hin', short: 'Maven(10만대)', lat: 12.5655, lng: 99.9574, status: 'pick', budget10: true, rank: '10만원대 시내',
             price: '15~19만 원/박 (2실 · 7.5~9.5만×2)', room: '디럭스 30㎡ × 2실 따로예약', parking: '★★★★★ 무료 주차 + 전담 보안',
             noise: '✅ 시내 중심 정숙 (도로 반대편 고층 요청)',
@@ -260,11 +264,13 @@
             noise: '✅ 소이10 한적한 주택가 · 평온',
             desc: '후아힌 북부 Soi 10 주택가에 자리한 56실 조용한 부티크(익스피디아 8.6). 야외 수영장·스파·조식 뷔페·무료 주차장 완비.',
             reason: '방콕에서 내려오는 첫날(1/29) 2실 총 11~15만 원대로 가성비+정숙+주차를 한 번에 해결하는 실속 1박 대안(야시장 차 8분).' },
-          { id: 18, name: 'The Green Beach Resort (삼로이욧)', query: 'The Green Beach Resort Sam Roi Yot', short: 'GreenBeach(B안)', lat: 12.2355, lng: 99.9978, status: 'pick', budget10: true, rank: 'B안 1일차 · 동굴 15분',
-            price: '13~18만 원/박 (2실 · 6.5~9만×2)', room: '디럭스 × 2실 (3.5성급)', parking: '★★★★★ 무료 전용 주차',
+          { id: 18, name: 'The Green Beach Resort (더그린비치 리조트)', query: 'The Green Beach Resort Sam Roi Yot', short: '★그린비치(1일차)', lat: 12.2355, lng: 99.9978, status: 'pick', budget10: true, booked: true,
+            bookedInfo: { dayLabel: '1일 차 (1/29~1/30)', nights: '1박', platform: 'Hotels.com' },
+            rank: '📌 예약 숙소 · 1박 (Hotels.com)',
+            price: '13~18만 원/박 (2실 · Hotels.com 예약)', room: '디럭스 × 2실 (3.5성급)', parking: '★★★★★ 무료 전용 주차',
             noise: '✅ 반려동물 금지 · 삼로이욧 해변 극정숙',
-            desc: '프라야 나콘 동굴(방푸 선착장)까지 차 15분(9km) 거리의 삼로이욧 해변 정숙 리조트(구글 ★4.5, 리뷰 530+). 바다 직결·무료 주차·10만 원대 2실.',
-            reason: '[B안 1일차 메인] 다음 날 오전 프라야 나콘 동굴 10:30 빛 기둥을 가장 여유롭게 보기 좋습니다! ⚠️ 체크인 마감 21~22시(1일차 4h+ 운전이므로 20시 전 도착 필수) & 2008년 오픈으로 간혹 노후/습기 냄새 후기 → 신관/고층 요청 또는 4성급 La Isla 대안 검토.' },
+            desc: '프라야 나콘 동굴(방푸 선착장)까지 차 15분(9km) 거리의 삼로이욧 해변 정숙 리조트(구글 ★4.5, 리뷰 530+). 바다 직결·무료 주차.',
+            reason: '[현재 일정 1일 차 1박 · Hotels.com] 다음 날 오전 프라야 나콘 동굴(10:30 빛 기둥)까지 차로 15분 컷! ⚠️ 체크인 마감 21~22시 주의(1일 차 공항 출발 후 20시 전 도착 목표, 지연 시 사전 연락 필수).' },
           { id: 19, name: 'La Isla Pranburi Beach Resort', query: 'La Isla Pranburi Beach Resort Sam Roi Yot', short: 'La Isla(B안 4성)', lat: 12.2108, lng: 100.0046, status: 'pick', rank: 'B안 1일차 4성 대안',
             price: '22~30만 원/박 (2실)', room: '디럭스/풀뷰 × 2실 (4성급)', parking: '★★★★★ 무료 리조트 주차',
             noise: '✅ 삼로이욧 방푸 비치 극정숙 · 24h 프런트',
@@ -515,12 +521,14 @@
             noise: '⚠️ 대로변 오토바이 소음 후기 (18층+ 반대편 필수)',
             desc: '포춘타운·MRT 팔람까오 도보 5분 거리의 26층 신축 4성급 호텔(부킹 청결 9.1·가성비 9.0, 반려동물 출입 금지).',
             reason: '[주의] 2실 15~17만 원+초역세권+무료주차 가성비는 최고이나 아속-딘댕 대로변 오토바이 소음 리뷰가 있어 18층+ 도로 반대편 확답 조건부!' },
-          { id: 14, name: 'Lancaster Bangkok', query: 'Lancaster Bangkok', short: '랑카스터(5성)', lat: 13.7486, lng: 100.5678, status: 'pick', rank: '신규 5성 만능대안',
-            price: '28~31만 원/박 (2실 · £84×2)', room: '디럭스 40㎡ × 2실 (5성급)', parking: '★★★★★ 무료 셀프 주차',
-            nearestMrt: 'MRT 펫차부리(BL21) 도보 7분 · ARL 막카산 11분',
+          { id: 14, name: 'Lancaster Bangkok (랭커스터 방콕)', query: 'Lancaster Bangkok', short: '★랭커스터(4일차)', lat: 13.7486, lng: 100.5678, status: 'pick', booked: true,
+            bookedInfo: { dayLabel: '4일 차 (2/1~2/2)', nights: '1박', platform: 'Hotels.com' },
+            rank: '📌 예약 숙소 · 1박 (Hotels.com)',
+            price: '28~31만 원/박 (2실 · Hotels.com 예약)', room: '디럭스 40㎡ × 2실 (5성급)', parking: '★★★★★ 무료 셀프 주차',
+            nearestMrt: 'MRT 펫차부리(BL21) 도보 5~7분 · ARL 막카산 11분 (아속 1정거장)',
             noise: '✅ 반려동물 출입 금지 (고층·도로 반대편 요청)',
             desc: '익스피디아 청결 9.6·직원 9.6·구글 ★4.6의 고평점 5성급 호텔. MRT 펫차부리·ARL 막카산·고속도로 램프·Budget RCA 렌터카 반납처 모두 초근접.',
-            reason: '[신규 추천] 반려동물 출입 금지 + 40㎡ 넓은 객실 + 아속 1정거장 + 공항 고속도로 진입까지 균형 최강! 펫차부리 대로변이므로 고층·도로 반대편 요청 필수.' },
+            reason: '[현재 일정 4일 차 1박 · Hotels.com] 반려동물 출입 금지 + 40㎡ 넓은 객실 + MRT 1정거장 아속/터미널21 + 공항 고속도로 진입까지 균형 최강! 펫차부리 대로변이므로 고층·도로 반대편 요청 필수.' },
           { id: 15, name: 'Grande Centre Point Surawong', query: 'Grande Centre Point Surawong Bangkok', short: 'GCP수라웡(커넥팅)', lat: 13.7263, lng: 100.5212, status: 'pick', rank: '신축 커넥팅 ★최강',
             price: '24~30만 원/박 (공식 커넥팅 88㎡)', room: 'Premium Connecting 88㎡ (12~28층)', parking: '★★★★★ 무료 주차',
             nearestMrt: 'BTS 수라삭 도보 15분 (무료 셔틀) · 고속도로 초근접',
@@ -755,6 +763,7 @@
     function visibleHotels() {
       return DATA[state.region].hotels.filter(h => {
         if (state.filter === 'all') return true;
+        if (state.filter === 'booked') return !!h.booked;
         if (state.filter === 'budget10') return !!h.budget10;
         return h.status === state.filter;
       });
@@ -767,7 +776,8 @@
       if (state.listTab === 'mrt' && region !== 'bangkok') state.listTab = 'hotel';
       const defaultPreset = region === 'bangkok' ? 'city' : 'overview';
       state.activePreset = defaultPreset;
-      state.selected = { type: 'hotel', id: 1 };
+      const defaultBooked = DATA[region].hotels.find(h => h.booked);
+      state.selected = { type: 'hotel', id: defaultBooked ? defaultBooked.id : 1 };
       const p = DATA[region].presets.find(x => x.key === defaultPreset) || DATA[region].presets[0];
       state.bounds = { ...p.bounds };
       renderAll();
@@ -778,6 +788,14 @@
       const vis = visibleHotels();
       if (state.selected.type === 'hotel' && vis.length && !vis.some(h => h.id === state.selected.id)) {
         state.selected = { type: 'hotel', id: vis[0].id };
+      }
+      if (f === 'booked') {
+        const targetPreset = state.region === 'huahin' ? 'wide' : 'city';
+        const p = DATA[state.region].presets.find(x => x.key === targetPreset);
+        if (p) {
+          state.activePreset = targetPreset;
+          state.bounds = sanitizeBounds({ ...p.bounds }, state.region);
+        }
       }
       renderAll();
     }
@@ -1080,11 +1098,12 @@
       vis.sort((a, b) => {
         if (state.selected.type === 'hotel' && a.id === state.selected.id) return 1;
         if (state.selected.type === 'hotel' && b.id === state.selected.id) return -1;
+        if (!!a.booked !== !!b.booked) return a.booked ? 1 : -1;
         return order[a.status] - order[b.status];
       });
 
       vis.forEach(h => {
-        if (h.status !== 'pick' && !(state.selected.type === 'hotel' && h.id === state.selected.id)) return;
+        if (!h.booked && h.status !== 'pick' && !(state.selected.type === 'hotel' && h.id === state.selected.id)) return;
         const p = proj.toXY(h.lat, h.lng);
         if (p.x >= 0 && p.x <= W && p.y >= 0 && p.y <= H) {
           placed.push({ x: p.x - 13, y: p.y - 13, w: 26, h: 26 });
@@ -1152,6 +1171,15 @@
           }
         }
       }
+
+      // Reserve booked hotel labels next so they are always visible
+      vis.forEach(h => {
+        if (!h.booked || hotelLabelMap.has(h.id)) return;
+        const p = proj.toXY(h.lat, h.lng);
+        if (p.x < 0 || p.x > W || p.y < 0 || p.y > H) return;
+        const box = tryPlace(p.x, p.y, h.short, 12, true);
+        if (box) hotelLabelMap.set(h.id, box);
+      });
 
       // Place top-pick hotel labels
       [...vis].reverse().forEach(h => {
@@ -1239,14 +1267,21 @@
         if (p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H + 20) return;
         const meta = STATUS_META[h.status];
         const isSel = state.selected.type === 'hotel' && h.id === state.selected.id;
-        const r = isSel ? (isMobile ? 14 : 13) : (h.status === 'pick' ? (isMobile ? 11.5 : 10.5) : (isMobile ? 9.5 : 9));
+        const isBooked = !!h.booked;
+        const pinFill = isBooked ? '#2563eb' : meta.color;
+        const r = isSel
+          ? (isMobile ? 14.5 : 13.5)
+          : isBooked
+            ? (isMobile ? 13 : 12)
+            : (h.status === 'pick' ? (isMobile ? 11.5 : 10.5) : (isMobile ? 9.5 : 9));
 
         pinLayer.push(`
           <g class="pin-group" data-pin-type="hotel" data-pin-id="${h.id}">
             <circle cx="${p.x}" cy="${p.y}" r="${r + 8}" fill="transparent" />
-            ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="${r + 6}" fill="${meta.color}" opacity="0.26" />` : ''}
-            <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${meta.color}" stroke="#ffffff" stroke-width="${isSel ? 2.5 : 1.8}" />
-            <text x="${p.x}" y="${p.y + 4}" font-size="${isSel ? 12 : 10.5}" font-weight="700" fill="#ffffff" text-anchor="middle">${h.id}</text>
+            ${isBooked ? `<circle cx="${p.x}" cy="${p.y}" r="${r + 3.5}" fill="none" stroke="#f59e0b" stroke-width="2.6" />` : ''}
+            ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="${r + 6.5}" fill="${pinFill}" opacity="0.26" />` : ''}
+            <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${pinFill}" stroke="#ffffff" stroke-width="${isSel || isBooked ? 2.4 : 1.8}" />
+            <text x="${p.x}" y="${p.y + 4}" font-size="${isSel || isBooked ? 11.5 : 10.5}" font-weight="800" fill="#ffffff" text-anchor="middle">${h.id}</text>
           </g>
         `);
 
@@ -1255,8 +1290,8 @@
           labelLayer.push(`
             <g class="pin-group" data-pin-type="hotel" data-pin-id="${h.id}">
               <rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="6"
-                fill="${theme.labelBg}" stroke="${isSel ? meta.color : theme.labelBorder}" stroke-width="${isSel ? 2 : 1}" />
-              <text x="${box.x + box.w / 2}" y="${box.y + 15}" font-size="${isSel ? 12 : 11.5}" font-weight="${isSel || h.status === 'pick' ? 700 : 500}" fill="${theme.labelText}" text-anchor="middle">${h.short}</text>
+                fill="${isBooked ? '#eff6ff' : theme.labelBg}" stroke="${isSel || isBooked ? pinFill : theme.labelBorder}" stroke-width="${isSel || isBooked ? 2 : 1}" />
+              <text x="${box.x + box.w / 2}" y="${box.y + 15}" font-size="${isSel || isBooked ? 12 : 11.5}" font-weight="${isSel || isBooked || h.status === 'pick' ? 700 : 500}" fill="${isBooked ? '#1d4ed8' : theme.labelText}" text-anchor="middle">${h.short}</text>
             </g>
           `);
         }
@@ -1313,13 +1348,23 @@
         const vis = visibleHotels();
         const idx = vis.findIndex(x => x.id === item.id);
         const meta = STATUS_META[item.status];
+        const isBooked = !!item.booked;
+        const badgeCls = isBooked ? 'bg-blue-600/15 text-blue-700 dark:text-blue-300 border-blue-600/35' : meta.badge;
+        const pinColor = isBooked ? '#2563eb' : meta.color;
+        const bookedBanner = isBooked && item.bookedInfo
+          ? `<div class="px-2.5 py-2 rounded-lg bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-xs text-blue-900 dark:text-blue-200 flex flex-wrap items-center justify-between gap-1">
+               <span class="font-extrabold">📌 현재 일정 예약 숙소</span>
+               <span class="font-semibold">${item.bookedInfo.dayLabel} · ${item.bookedInfo.nights} (${item.bookedInfo.platform})</span>
+             </div>`
+          : '';
         const mrtRow = item.nearestMrt
           ? `<div class="flex justify-between gap-3"><span class="text-[var(--muted-foreground)] shrink-0">🚇 가까운 MRT</span><span class="font-semibold text-blue-600 dark:text-blue-400 text-right">${item.nearestMrt}</span></div>`
           : '';
         card.innerHTML = `
           <div class="space-y-2.5">
+            ${bookedBanner}
             <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
-              <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-0.5 rounded-full border ${meta.badge}">${item.rank}</span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-0.5 rounded-full border ${badgeCls}">${item.rank}</span>
               <div class="inline-flex items-center gap-1">
                 <button onclick="stepSelected(-1)" class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] text-xs font-semibold hover:bg-[var(--accent)]">◀ 이전</button>
                 <span class="text-xs text-[var(--muted-foreground)] px-1 tabular-nums">${idx >= 0 ? idx + 1 : 1}/${vis.length}</span>
@@ -1328,7 +1373,7 @@
             </div>
 
             <div class="flex items-center gap-2">
-              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold text-white shrink-0" style="background:${meta.color}">${item.id}</span>
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold text-white shrink-0 ${isBooked ? 'ring-2 ring-amber-400' : ''}" style="background:${pinColor}">${item.id}</span>
               <h2 class="text-sm font-bold text-[var(--foreground)] leading-snug">${item.name}</h2>
             </div>
 
@@ -1482,22 +1527,27 @@
         return;
       }
 
-      const vis = visibleHotels();
+      const vis = [...visibleHotels()].sort((a, b) => (b.booked ? 1 : 0) - (a.booked ? 1 : 0));
       document.getElementById('list-count').textContent = `${vis.length}곳`;
       listEl.innerHTML = vis.map(h => {
         const meta = STATUS_META[h.status];
         const isSel = state.selected.type === 'hotel' && h.id === state.selected.id;
+        const isBooked = !!h.booked;
+        const pinColor = isBooked ? '#2563eb' : meta.color;
+        const badgeCls = isBooked ? 'bg-blue-600/15 text-blue-700 dark:text-blue-300 border-blue-600/35' : meta.badge;
+        const badgeText = isBooked && h.bookedInfo ? `📌 ${h.bookedInfo.nights}·${h.bookedInfo.platform}` : meta.label;
+        const subText = isBooked && h.bookedInfo ? `${h.bookedInfo.dayLabel} · ${h.price}` : h.price;
         return `
           <button onclick="selectItem('hotel',${h.id},true,true)"
-            class="w-full text-left px-3.5 py-2.5 transition-colors flex items-center justify-between gap-2 ${isSel ? 'bg-[var(--accent)]' : 'hover:bg-[var(--accent)]/50'}">
+            class="w-full text-left px-3.5 py-2.5 transition-colors flex items-center justify-between gap-2 ${isSel ? 'bg-[var(--accent)]' : isBooked ? 'bg-blue-50/50 dark:bg-blue-950/20 hover:bg-blue-50' : 'hover:bg-[var(--accent)]/50'}">
             <div class="min-w-0">
               <div class="flex items-center gap-2">
-                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold text-white shrink-0" style="background:${meta.color}">${h.id}</span>
+                <span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-xs font-bold text-white shrink-0 ${isBooked ? 'ring-2 ring-amber-400' : ''}" style="background:${pinColor}">${h.id}</span>
                 <span class="text-xs font-semibold text-[var(--foreground)] truncate">${h.name}</span>
               </div>
-              <div class="text-xs text-[var(--muted-foreground)] mt-0.5 pl-7 truncate">${h.price}</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5 pl-7 truncate">${subText}</div>
             </div>
-            <span class="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full border ${meta.badge}">${meta.label}</span>
+            <span class="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full border ${badgeCls}">${badgeText}</span>
           </button>
         `;
       }).join('');
