@@ -1333,6 +1333,130 @@
       `;
     }
 
+    // ===================== FIELD QUICK REVIEW STORE (Offline-safe localStorage + Published) =====================
+    const REVIEW_STORAGE_KEY = 'huahin2027_trip_reviews_v1';
+    const PUBLISHED_REVIEWS = {}; // 귀국 후 영구 반영할 후기 저장소
+    const VERDICT_META = {
+      recommend: { label: '👍 강추', cls: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30' },
+      ok:        { label: '🙂 무난', cls: 'bg-sky-500/15 text-sky-700 border-sky-500/30' },
+      skip:      { label: '😅 다음엔 패스', cls: 'bg-rose-500/15 text-rose-700 border-rose-500/30' }
+    };
+    let editingReviewKey = null;
+
+    function loadLocalReviews() {
+      try { return JSON.parse(localStorage.getItem(REVIEW_STORAGE_KEY) || '{}') || {}; }
+      catch (e) { return {}; }
+    }
+    function getAllReviews() {
+      return { ...PUBLISHED_REVIEWS, ...loadLocalReviews() };
+    }
+    function getReview(key) {
+      return getAllReviews()[key] || null;
+    }
+    function saveReview(key, entry) {
+      const local = loadLocalReviews();
+      local[key] = { ...entry, key, updatedAt: new Date().toISOString() };
+      try { localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(local)); } catch (e) {}
+      editingReviewKey = null;
+      renderDetail();
+      renderList();
+      if (typeof window.refreshJournalTab === 'function') window.refreshJournalTab();
+    }
+    function deleteReview(key) {
+      const local = loadLocalReviews();
+      delete local[key];
+      try { localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(local)); } catch (e) {}
+      editingReviewKey = null;
+      renderDetail();
+      renderList();
+      if (typeof window.refreshJournalTab === 'function') window.refreshJournalTab();
+    }
+    function toggleInlineReviewForm(key) {
+      editingReviewKey = (editingReviewKey === key) ? null : key;
+      renderDetail();
+    }
+    function submitInlineReview(e) {
+      e.preventDefault();
+      const f = e.target;
+      const key = f.elements.key.value;
+      const name = f.elements.name.value;
+      const category = f.elements.category.value;
+      const rating = Number(f.elements.rating.value) || 5;
+      const verdict = f.elements.verdict.value || 'recommend';
+      const cost = (f.elements.cost.value || '').trim();
+      const note = (f.elements.note.value || '').trim();
+      if (!note && !cost) {
+        alert('한줄평이나 실제 비용을 간단히 입력해 주세요.');
+        return;
+      }
+      saveReview(key, { name, category, rating, verdict, cost, note });
+    }
+    function escHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function reviewBoxHtml(key, itemName, category) {
+      const rev = getReview(key);
+      const isEditing = editingReviewKey === key;
+      if (isEditing) {
+        const curRating = rev ? rev.rating : 5;
+        const curVerdict = rev ? rev.verdict : 'recommend';
+        const curCost = rev ? (rev.cost || '') : '';
+        const curNote = rev ? (rev.note || '') : '';
+        return `
+          <form onsubmit="submitInlineReview(event)" class="p-2.5 rounded-lg bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 space-y-2 text-xs">
+            <input type="hidden" name="key" value="${escHtml(key)}" />
+            <input type="hidden" name="name" value="${escHtml(itemName)}" />
+            <input type="hidden" name="category" value="${escHtml(category)}" />
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-amber-900 dark:text-amber-200">✍️ 현장 후기 남기기</span>
+              <button type="button" onclick="toggleInlineReviewForm('${escHtml(key)}')" class="text-[11px] text-[var(--muted-foreground)] hover:underline">닫기</button>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <select name="rating" class="px-2 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-xs font-semibold">
+                ${[5,4,3,2,1].map(n => `<option value="${n}" ${curRating === n ? 'selected' : ''}>${'★'.repeat(n)} (${n}점)</option>`).join('')}
+              </select>
+              <select name="verdict" class="px-2 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-xs font-semibold">
+                <option value="recommend" ${curVerdict === 'recommend' ? 'selected' : ''}>👍 강추</option>
+                <option value="ok" ${curVerdict === 'ok' ? 'selected' : ''}>🙂 무난</option>
+                <option value="skip" ${curVerdict === 'skip' ? 'selected' : ''}>😅 다음엔 패스</option>
+              </select>
+            </div>
+            <input type="text" name="cost" value="${escHtml(curCost)}" placeholder="실제 쓴 금액 (예: 16만원 / 1,200바트 · 선택)"
+              class="w-full px-2.5 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-xs" />
+            <textarea name="note" rows="2" placeholder="한줄평, 소음·주차·맛 느낌 등을 편하게 남겨두세요"
+              class="w-full px-2.5 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-xs resize-none">${escHtml(curNote)}</textarea>
+            <div class="flex items-center justify-between gap-1.5">
+              ${rev ? `<button type="button" onclick="deleteReview('${escHtml(key)}')" class="px-2.5 py-1.5 rounded-md text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200">삭제</button>` : '<span></span>'}
+              <button type="submit" class="px-3 py-1.5 rounded-md text-xs font-bold bg-amber-600 text-white hover:bg-amber-700">💾 폰에 저장</button>
+            </div>
+          </form>
+        `;
+      }
+      if (rev) {
+        const vm = VERDICT_META[rev.verdict] || VERDICT_META.recommend;
+        return `
+          <div class="p-2.5 rounded-lg bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 space-y-1.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-extrabold text-amber-900 dark:text-amber-200">📝 다녀온 후기</span>
+                <span class="text-amber-500 font-bold">${'★'.repeat(rev.rating)}</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold border ${vm.cls}">${vm.label}</span>
+              </div>
+              <button type="button" onclick="toggleInlineReviewForm('${escHtml(key)}')" class="text-[11px] font-semibold text-amber-800 hover:underline shrink-0">✏️ 수정</button>
+            </div>
+            ${rev.cost ? `<div class="text-[11px] font-semibold text-amber-800 dark:text-amber-300">💸 실제 비용: ${escHtml(rev.cost)}</div>` : ''}
+            ${rev.note ? `<div class="text-[var(--foreground)] leading-relaxed">${escHtml(rev.note)}</div>` : ''}
+          </div>
+        `;
+      }
+      return `
+        <button type="button" onclick="toggleInlineReviewForm('${escHtml(key)}')"
+          class="w-full px-3 py-2 rounded-lg text-xs font-bold bg-amber-50/80 hover:bg-amber-100 text-amber-900 border border-amber-200 transition-colors flex items-center justify-center gap-1.5">
+          ✍️ 다녀온 뒤 한줄 후기 남기기
+        </button>
+      `;
+    }
+
     function renderDetail() {
       const card = document.getElementById('detail-card');
       const r = DATA[state.region];
@@ -1394,6 +1518,8 @@
               </div>
             </div>
 
+            ${reviewBoxHtml(`${state.region}:hotel:${item.id}`, item.name, 'hotel')}
+
             ${otaButtonsHtml(item.query, state.region, '🔎 실시간 가격·예약 비교')}
 
             <div class="grid grid-cols-2 gap-1.5">
@@ -1452,6 +1578,8 @@
             <div><span class="font-bold text-[var(--foreground)]">📝 간단 설명:</span> <span class="text-[var(--muted-foreground)]">${item.desc}</span></div>
             <div><span class="font-bold text-[var(--foreground)]">💡 선정 이유:</span> <span class="text-[var(--foreground)]">${item.reason}</span></div>
           </div>
+
+          ${!isMrt ? reviewBoxHtml(`${state.region}:spot:${item.id}`, item.name, 'spot') : ''}
 
           ${otaButtonsHtml(item.query, state.region, '🏨 이 주변 숙소 예약 사이트 보기')}
 
