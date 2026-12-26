@@ -67,13 +67,14 @@
         <div class="px-2.5 py-2 border-b border-[var(--border)] flex items-center justify-between gap-2 bg-[var(--card)]">
           <div id="preset-strip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0"></div>
           <div class="inline-flex items-center rounded-md bg-[var(--background)] border border-[var(--border)] shrink-0 overflow-hidden">
-            <button onclick="zoomBy(1.4)" aria-label="확대" class="w-8 h-7 flex items-center justify-center text-sm font-bold hover:bg-[var(--accent)]">+</button>
-            <button onclick="zoomBy(1/1.4)" aria-label="축소" class="w-8 h-7 flex items-center justify-center text-sm font-bold border-l border-[var(--border)] hover:bg-[var(--accent)]">−</button>
+            <button type="button" onclick="zoomBy(1.4)" aria-label="확대" class="w-8 h-7 flex items-center justify-center text-sm font-bold hover:bg-[var(--accent)]">+</button>
+            <button type="button" onclick="zoomBy(1/1.4)" aria-label="축소" class="w-8 h-7 flex items-center justify-center text-sm font-bold border-l border-[var(--border)] hover:bg-[var(--accent)]">−</button>
+            <button type="button" onclick="resetMapView()" aria-label="지도 초기화" title="지도 위치·배율 초기화" class="w-8 h-7 flex items-center justify-center text-xs font-bold border-l border-[var(--border)] hover:bg-[var(--accent)]">↺</button>
           </div>
         </div>
 
         <!-- Responsive 1:1 Pixel SVG Container -->
-        <div id="map-container" class="relative w-full h-[370px] sm:h-[480px] lg:h-[540px] overflow-hidden">
+        <div id="map-container" class="relative w-full h-[370px] sm:h-[480px] lg:h-[540px] overflow-hidden" style="touch-action:none;overscroll-behavior:contain;">
           <svg id="map-svg" class="map-svg w-full h-full block"></svg>
           <div id="zoom-badge" class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-[var(--card)]/90 border border-[var(--border)] text-xs text-[var(--muted-foreground)] pointer-events-none">
             전체
@@ -726,6 +727,7 @@
     }
 
     function switchRegion(region) {
+      resetGestures();
       state.region = region;
       state.filter = 'all';
       if (state.listTab === 'mrt' && region !== 'bangkok') state.listTab = 'hotel';
@@ -763,23 +765,65 @@
       renderMap();
     }
 
+    function getDefaultBounds(regionKey) {
+      const r = DATA[regionKey || state.region];
+      const defKey = (regionKey || state.region) === 'bangkok' ? 'city' : 'overview';
+      const p = r.presets.find(x => x.key === defKey) || r.presets[0];
+      return { ...p.bounds };
+    }
+
+    function sanitizeBounds(b, regionKey) {
+      const rk = regionKey || state.region;
+      const fallback = getDefaultBounds(rk);
+      if (!b || !Number.isFinite(b.minLat) || !Number.isFinite(b.maxLat) || !Number.isFinite(b.minLng) || !Number.isFinite(b.maxLng)) {
+        return fallback;
+      }
+      const r = DATA[rk];
+      const maxPreset = r.presets[r.presets.length - 1] || r.presets[0];
+      const limit = maxPreset.bounds;
+      let hLat = Math.abs(b.maxLat - b.minLat) / 2;
+      let hLng = Math.abs(b.maxLng - b.minLng) / 2;
+      if (!Number.isFinite(hLat) || !Number.isFinite(hLng) || hLat <= 0 || hLng <= 0) return fallback;
+      hLat = Math.max(0.004, Math.min(0.45, hLat));
+      hLng = Math.max(0.004, Math.min(0.50, hLng));
+      const padLat = Math.max(0.06, (limit.maxLat - limit.minLat) * 0.35);
+      const padLng = Math.max(0.06, (limit.maxLng - limit.minLng) * 0.35);
+      const cLat = Math.max(limit.minLat - padLat, Math.min(limit.maxLat + padLat, (b.minLat + b.maxLat) / 2));
+      const cLng = Math.max(limit.minLng - padLng, Math.min(limit.maxLng + padLng, (b.minLng + b.maxLng) / 2));
+      return { minLat: cLat - hLat, maxLat: cLat + hLat, minLng: cLng - hLng, maxLng: cLng + hLng };
+    }
+
+    function resetGestures() {
+      state.pointers.clear();
+      state.gestureStart = null;
+      if (typeof tapCandidate !== 'undefined') tapCandidate = null;
+    }
+
+    function resetMapView() {
+      resetGestures();
+      const defKey = state.region === 'bangkok' ? 'city' : 'overview';
+      applyPreset(defKey);
+    }
+
     function applyPreset(key) {
       const p = DATA[state.region].presets.find(x => x.key === key);
       if (!p) return;
+      resetGestures();
       state.activePreset = key;
-      state.bounds = { ...p.bounds };
+      state.bounds = sanitizeBounds({ ...p.bounds }, state.region);
       renderControls();
       renderMap();
     }
 
     function zoomBy(factor) {
-      const b = state.bounds;
+      resetGestures();
+      const b = sanitizeBounds(state.bounds, state.region);
       const cLat = (b.minLat + b.maxLat) / 2;
       const cLng = (b.minLng + b.maxLng) / 2;
       const hLat = Math.max(0.004, Math.min(0.35, (b.maxLat - b.minLat) / 2 / factor));
       const hLng = Math.max(0.004, Math.min(0.40, (b.maxLng - b.minLng) / 2 / factor));
       state.activePreset = '';
-      state.bounds = { minLat: cLat - hLat, maxLat: cLat + hLat, minLng: cLng - hLng, maxLng: cLng + hLng };
+      state.bounds = sanitizeBounds({ minLat: cLat - hLat, maxLat: cLat + hLat, minLng: cLng - hLng, maxLng: cLng + hLng }, state.region);
       renderControls();
       renderMap();
     }
@@ -797,6 +841,7 @@
     }
 
     function openPinModal() {
+      resetGestures();
       const modal = document.getElementById('pin-modal');
       if (modal) modal.classList.remove('hidden');
     }
@@ -1406,9 +1451,31 @@
       renderList();
     }
 
-    // Unified Tap (for Pins/Spots/MRT) + 1-finger Pan + 2-finger Pinch-to-Zoom
+    // Unified Tap (for Pins/Spots/MRT) + 1-finger Pan + 2-finger Pinch-to-Zoom (Mobile Hardened)
     let tapCandidate = null;
     let lastPinOpenTs = 0;
+    let rafMapPending = false;
+
+    function scheduleRenderMap() {
+      if (rafMapPending) return;
+      rafMapPending = true;
+      requestAnimationFrame(() => {
+        rafMapPending = false;
+        renderMap();
+      });
+    }
+
+    function purgeStalePointers() {
+      const now = Date.now();
+      for (const [id, pt] of state.pointers.entries()) {
+        if (now - pt.ts > 4000) state.pointers.delete(id);
+      }
+      if (state.pointers.size > 2) {
+        state.pointers.clear();
+        state.gestureStart = null;
+        tapCandidate = null;
+      }
+    }
 
     function triggerPinElement(pinEl) {
       if (!pinEl) return;
@@ -1422,35 +1489,51 @@
       selectItem(type, id, false, true);
     }
 
+    // Prevent iOS Safari from hijacking 2-finger pinch to zoom the whole page
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach(evt => {
+      mapContainer.addEventListener(evt, e => e.preventDefault(), { passive: false });
+    });
+
     svgEl.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      purgeStalePointers();
+      syncSvgSize();
       const pinEl = e.target.closest ? e.target.closest('.pin-group') : null;
       if (state.pointers.size === 0 && pinEl) {
         tapCandidate = { pointerId: e.pointerId, x: e.clientX, y: e.clientY, pinEl, moved: false };
       } else {
         tapCandidate = null;
       }
-      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, ts: Date.now() });
+      try { svgEl.setPointerCapture(e.pointerId); } catch (_) {}
       captureGestureStart();
     });
 
     function captureGestureStart() {
       const pts = Array.from(state.pointers.values());
+      const safeBounds = sanitizeBounds(state.bounds, state.region);
+      state.bounds = safeBounds;
       if (pts.length === 1) {
-        state.gestureStart = { mode: 'pan', x: pts[0].x, y: pts[0].y, bounds: { ...state.bounds } };
+        state.gestureStart = { mode: 'pan', x: pts[0].x, y: pts[0].y, bounds: { ...safeBounds } };
       } else if (pts.length >= 2) {
         tapCandidate = null;
         const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        const mx = (pts[0].x + pts[1].x) / 2;
+        const my = (pts[0].y + pts[1].y) / 2;
         state.gestureStart = {
           mode: 'pinch',
-          dist: Math.max(dist, 10),
-          bounds: { ...state.bounds }
+          dist: Math.max(dist, 16),
+          mx, my,
+          bounds: { ...safeBounds }
         };
+      } else {
+        state.gestureStart = null;
       }
     }
 
-    svgEl.addEventListener('pointermove', e => {
+    function handlePointerMove(e) {
       if (!state.pointers.has(e.pointerId) || !state.gestureStart) return;
-      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, ts: Date.now() });
       const pts = Array.from(state.pointers.values());
 
       if (tapCandidate && tapCandidate.pointerId === e.pointerId) {
@@ -1463,7 +1546,10 @@
       const midLat = (b0.minLat + b0.maxLat) / 2;
       const cosLat = Math.cos(midLat * Math.PI / 180);
       const pad = state.w < 480 ? 22 : 34;
-      const scale0 = Math.min((state.w - pad * 2) / ((b0.maxLng - b0.minLng) * cosLat), (state.h - pad * 2) / (b0.maxLat - b0.minLat));
+      const spanX = Math.max((b0.maxLng - b0.minLng) * cosLat, 0.002);
+      const spanY = Math.max(b0.maxLat - b0.minLat, 0.002);
+      const scale0 = Math.min((state.w - pad * 2) / spanX, (state.h - pad * 2) / spanY);
+      if (!Number.isFinite(scale0) || scale0 <= 0) return;
 
       if (state.gestureStart.mode === 'pan' && pts.length === 1) {
         const dx = pts[0].x - state.gestureStart.x;
@@ -1471,36 +1557,51 @@
         const dLng = -dx / (cosLat * scale0);
         const dLat = dy / scale0;
         state.activePreset = '';
-        state.bounds = {
+        state.bounds = sanitizeBounds({
           minLat: b0.minLat + dLat, maxLat: b0.maxLat + dLat,
           minLng: b0.minLng + dLng, maxLng: b0.maxLng + dLng
-        };
-        renderMap();
+        }, state.region);
+        scheduleRenderMap();
       } else if (state.gestureStart.mode === 'pinch' && pts.length >= 2) {
         const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        const factor = Math.max(0.3, Math.min(4, dist / state.gestureStart.dist));
-        const cLat = (b0.minLat + b0.maxLat) / 2;
-        const cLng = (b0.minLng + b0.maxLng) / 2;
+        if (!Number.isFinite(dist) || dist < 8) return;
+        const factor = Math.max(0.35, Math.min(3.5, dist / state.gestureStart.dist));
+        const mx = (pts[0].x + pts[1].x) / 2;
+        const my = (pts[0].y + pts[1].y) / 2;
+        const dx = mx - state.gestureStart.mx;
+        const dy = my - state.gestureStart.my;
+        const cLat = (b0.minLat + b0.maxLat) / 2 + dy / scale0;
+        const cLng = (b0.minLng + b0.maxLng) / 2 - dx / (cosLat * scale0);
         const hLat = Math.max(0.004, Math.min(0.35, (b0.maxLat - b0.minLat) / 2 / factor));
         const hLng = Math.max(0.004, Math.min(0.40, (b0.maxLng - b0.minLng) / 2 / factor));
         state.activePreset = '';
-        state.bounds = { minLat: cLat - hLat, maxLat: cLat + hLat, minLng: cLng - hLng, maxLng: cLng + hLng };
-        renderMap();
+        state.bounds = sanitizeBounds({ minLat: cLat - hLat, maxLat: cLat + hLat, minLng: cLng - hLng, maxLng: cLng + hLng }, state.region);
+        scheduleRenderMap();
       }
-    });
+    }
 
     function releasePointer(e) {
+      if (!state.pointers.has(e.pointerId)) return;
       const firedTap = tapCandidate && tapCandidate.pointerId === e.pointerId && !tapCandidate.moved ? tapCandidate.pinEl : null;
       if (tapCandidate && tapCandidate.pointerId === e.pointerId) tapCandidate = null;
       state.pointers.delete(e.pointerId);
+      try { if (svgEl.hasPointerCapture && svgEl.hasPointerCapture(e.pointerId)) svgEl.releasePointerCapture(e.pointerId); } catch (_) {}
       if (state.pointers.size > 0) captureGestureStart();
       else state.gestureStart = null;
       if (firedTap && e.type === 'pointerup') {
         triggerPinElement(firedTap);
       }
     }
-    svgEl.addEventListener('pointerup', releasePointer);
-    svgEl.addEventListener('pointercancel', releasePointer);
+
+    // Track move/up/cancel on window so lifting a finger outside the SVG never leaks ghost pointers
+    window.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointerup', releasePointer);
+    window.addEventListener('pointercancel', releasePointer);
+    svgEl.addEventListener('lostpointercapture', releasePointer);
+    window.addEventListener('blur', resetGestures);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) resetGestures();
+    });
 
     // Click fallback for mouse/keyboard/accessibility/legacy browsers
     svgEl.addEventListener('click', e => {
