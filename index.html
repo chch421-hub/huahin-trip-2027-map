@@ -134,6 +134,7 @@
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#f59e0b"></span>주의</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#ef4444"></span>탈락</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rotate-45 inline-block" style="background:#0284c7"></span>관광지·맛집</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rotate-45 inline-block" style="background:#9333ea"></span>숨겨진 보석</span>
             <span id="legend-mrt" class="hidden inline-flex items-center gap-1"><span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded text-[9px] font-bold text-white" style="background:#1d4ed8">M</span>방콕 지하철(MRT)</span>
           </div>
           <span class="hidden sm:inline text-xs">장소 누르기 · 끌어서 이동 · 확대/축소</span>
@@ -146,15 +147,16 @@
         <!-- Selected Item Detail Card (Hotel / Spot / MRT) -->
         <div id="detail-card" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 shadow-sm"></div>
 
-        <!-- Tabbed List Card: Hotels vs Spots -->
+        <!-- Tabbed List Card: Hotels vs Spots vs Hidden Gems -->
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden shadow-sm">
           <div class="px-2.5 py-2 border-b border-[var(--border)] flex items-center justify-between gap-2">
-            <div class="inline-flex rounded-md p-0.5 bg-[var(--background)] border border-[var(--border)]">
-              <button id="list-tab-hotel" onclick="setListTab('hotel')" class="px-2.5 py-1 rounded text-xs font-semibold transition-colors">🏨 호텔</button>
-              <button id="list-tab-spot" onclick="setListTab('spot')" class="px-2.5 py-1 rounded text-xs font-semibold transition-colors">⭐ 관광지·맛집</button>
-              <button id="list-tab-mrt" onclick="setListTab('mrt')" class="hidden px-2.5 py-1 rounded text-xs font-semibold transition-colors">🚇 지하철</button>
+            <div class="inline-flex rounded-md p-0.5 bg-[var(--background)] border border-[var(--border)] overflow-x-auto no-scrollbar">
+              <button id="list-tab-hotel" onclick="setListTab('hotel')" class="px-2 py-1 rounded text-xs font-semibold transition-colors whitespace-nowrap">🏨 호텔</button>
+              <button id="list-tab-spot" onclick="setListTab('spot')" class="px-2 py-1 rounded text-xs font-semibold transition-colors whitespace-nowrap">⭐ 명소</button>
+              <button id="list-tab-gem" onclick="setListTab('gem')" class="px-2 py-1 rounded text-xs font-semibold transition-colors whitespace-nowrap">💎 보석</button>
+              <button id="list-tab-mrt" onclick="setListTab('mrt')" class="hidden px-2 py-1 rounded text-xs font-semibold transition-colors whitespace-nowrap">🚇 지하철</button>
             </div>
-            <span id="list-count" class="text-xs text-[var(--muted-foreground)]"></span>
+            <span id="list-count" class="text-xs text-[var(--muted-foreground)] shrink-0"></span>
           </div>
           <div id="item-list" class="divide-y divide-[var(--border)] max-h-[340px] lg:max-h-[310px] overflow-y-auto"></div>
         </div>
@@ -309,6 +311,18 @@
         <div id="budget10-cards" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
 
+      <!-- Hidden Gems (Hua Hin 4 + Bangkok 4) -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">💎 숨겨진 보석 (후아힌 4곳 · 방콕 4곳)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">뻔한 관광지 말고 현지인·여행 고수들이 조용히 아끼는 진짜 명소들만 모았어요</p>
+          </div>
+          <button onclick="switchMainTab('map'); setListTab('gem');" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-purple-50 text-purple-800 border border-purple-200 hover:bg-purple-100 whitespace-nowrap">💎 지도에서 숨겨진 보석 보기</button>
+        </div>
+        <div id="hidden-gems-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+
       <!-- Taesarang Cafe & Korean Community Hidden Spots -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm space-y-3">
         <div>
@@ -366,7 +380,7 @@
           { key: 'center',   label: '시내·야시장', bounds: { minLat: 12.540, maxLat: 12.608, minLng: 99.936, maxLng: 99.978 } },
           { key: 'cicada',   label: '시카다권', bounds: { minLat: 12.505, maxLat: 12.562, minLng: 99.948, maxLng: 99.988 } },
           { key: 'north',    label: '차암·발라', bounds: { minLat: 12.605, maxLat: 12.762, minLng: 99.925, maxLng: 99.988 } },
-          { key: 'wide',     label: '광역(차암~동굴)', bounds: { minLat: 12.175, maxLat: 12.765, minLng: 99.895, maxLng: 100.045 } }
+          { key: 'wide',     label: '광역(차암~동굴)', bounds: { minLat: 12.148, maxLat: 12.765, minLng: 99.895, maxLng: 100.045 } }
         ],
         coastline: [
           [12.770, 99.970], [12.725, 99.966], [12.690, 99.960], [12.650, 99.956],
@@ -561,7 +575,23 @@
           { id: 's11', name: '사이노이 비치', query: 'Sai Noi Beach Khao Tao Hua Hin', badge: '태사랑 숨은 해변', lat: 12.4565, lng: 99.9815,
             meta: '상시 개방(무료) · 카오따오 절벽사원·저수지 인접 · 무료 주차',
             desc: '후아힌 남부 카오따오 만의 아담하고 물 맑은 숨은 해변. 바로 옆 바다 절벽 위 왓 탐 카오따오 사원과 저수지 산책로 연계.',
-            reason: '태사랑 고수들이 꼽는 "시내 해변보다 훨씬 한적하고 예쁜" 렌터카 전용 힐링 스팟! 소음 없이 바다 감상하기 최고.' }
+            reason: '태사랑 고수들이 꼽는 "시내 해변보다 훨씬 한적하고 예쁜" 렌터카 전용 힐링 스팟! 소음 없이 바다 감상하기 최고.' },
+          { id: 's13', name: '💎 브엉 부아 연꽃 습지', query: 'Bueng Bua Wood Boardwalk Sam Roi Yot', badge: '숨겨진 보석 · 습지 데크', hiddenGem: true, lat: 12.1680, lng: 99.9140,
+            meta: '매일 08:30–16:30 · 프라야 나콘 동굴 당일 입장권 무료 재사용',
+            desc: '삼로이욧 국립공원 서쪽 석회암 산자락 아래 펼쳐진 태국 최대 연꽃 습지 나무 데크길(나룻배 투어 가능).',
+            reason: '관광객이 적어 정말 고요한 절경입니다. 프라야 나콘 동굴 당일 국립공원 티켓으로 추가 입장료 없이 연계해 들르기 좋아요.' },
+          { id: 's14', name: '💎 반 실라핀 예술가 마을', query: 'Baan Sillapin Artists Village Hua Hin', badge: '숨겨진 보석 · 예술 마을', hiddenGem: true, lat: 12.5673, lng: 99.9154,
+            meta: '화~일 10:00–17:00 (월 휴무) · 무료 주차 · 입장 40 THB',
+            desc: '후아힌 시내 서쪽 차 12분 거리의 조용한 예술가 마을. 나무 그늘과 연못 사이에 갤러리·도자기 공방·카페가 모여 있음.',
+            reason: '바다와 야시장 구경에 분위기를 살짝 바꾸고 싶을 때 딱! 연못 옆 카페에서 커피나 국수 한 그릇 하며 쉬기 좋습니다.' },
+          { id: 's15', name: '💎 프란부리 야자수 & 카오 칼록', query: 'Three Palm Trees Pranburi Khao Kalok', badge: '숨겨진 보석 · 해변 절경', hiddenGem: true, lat: 12.3712, lng: 100.0020,
+            meta: '상시 개방(무료) · 해변 무료 주차 · 구글 ★4.7 (1,936건)',
+            desc: '프란부리 해변에 그림처럼 나란히 서 있는 야자수 세 그루와 웅장한 석회암 해변 절벽(카오 칼록).',
+            reason: '프라야 나콘 동굴 오가는 길목에 있어 잠깐 들러 바람 쐬고 인생샷 남기기 좋은 한적한 해변 코스입니다.' },
+          { id: 's16', name: '💎 왓 탐 카오타오 사원', query: 'Wat Tham Khao Tao Hua Hin', badge: '숨겨진 보석 · 절벽 사원', hiddenGem: true, lat: 12.4545, lng: 99.9802,
+            meta: '매일 07:00–18:00 (무료) · 카오타오 저수지 변 주차 추천',
+            desc: '바다 절벽과 작은 동굴 법당, 황금 불상이 어우러진 한적한 바닷가 사원. 바로 옆 카오타오 저수지 산책로와 이어짐.',
+            reason: '사이노이 비치에서 차 2분 거리라 묶어 돌기 좋고, 해 질 녘 바다와 저수지 풍경이 평화롭기로 유명한 숨은 명소입니다.' }
         ]
       },
       bangkok: {
@@ -834,7 +864,23 @@
           { id: 'b7', name: '🚆 ARL 막카산', query: 'Makkasan Airport Rail Link Bangkok', badge: '공항철도 중간역', lat: 13.7510, lng: 100.5613,
             meta: 'MRT 펫차부리 스카이워크 환승 (도보 7~10분)',
             desc: 'MRT 펫차부리역과 연결되는 공항철도 중간역.',
-            reason: '화요일 퇴근 피크 만원 열차 승차 난이도 및 주변 인도 부재(머큐어 등) 확인용 참고용으로 표시해 둔 위치입니다.' }
+            reason: '화요일 퇴근 피크 만원 열차 승차 난이도 및 주변 인도 부재(머큐어 등) 확인용 참고용으로 표시해 둔 위치입니다.' },
+          { id: 'b8', name: '💎 송왓 로드', query: 'Song Wat Road Bangkok', badge: '숨겨진 보석 · 감성 골목', hiddenGem: true, lat: 13.7396, lng: 100.5082,
+            meta: '카페·상점 09:00–19:00 · MRT 왓 망콘 도보 7분',
+            desc: '100년 넘은 옛 무역 창고와 상가를 감각적으로 살린 2026년 방콕 최고 인기 감성 거리. 구롱바오 만두·로스터리 카페·소품숍이 줄지어 있음.',
+            reason: '차이나타운 바로 옆인데도 훨씬 한적하고 세련된 분위기라 5일 차 낮에 커피 마시며 천천히 걷기 정말 좋습니다.' },
+          { id: 'b9', name: '💎 홍 시엥 콩 (딸랏노이)', query: 'Hong Sieng Kong Talat Noi Bangkok', badge: '숨겨진 보석 · 강변 고택 카페', hiddenGem: true, lat: 13.7318, lng: 100.5131,
+            meta: '화~일 10:00–20:00 (월 휴무 → 5일 차 화요일 2/2 딱!)',
+            desc: '차오프라야 강변 200년 된 고택 6채와 거대한 반얀나무, 앤티크 갤러리가 어우러진 이색 강변 카페.',
+            reason: '송왓 로드와 걸어서 이어져 있어 5일 차 낮에 한 코스로 묶기 완벽합니다. 월요일 휴무라 화요일(2/2) 방문이 딱 맞아요.' },
+          { id: 'b10', name: '💎 벤자키티 숲공원', query: 'Benjakitti Forest Park Bangkok', badge: '숨겨진 보석 · 공중 숲 산책로', hiddenGem: true, lat: 13.7292, lng: 100.5582,
+            meta: '매일 04:30–22:00 (무료) · 아속·프롬퐁·룸피니 인근',
+            desc: '옛 담배공장 부지를 거대한 습지 숲과 공중 나무 데크(스카이워크)로 바꾼 도심 힐링 공원(구글 ★4.6, 리뷰 1.1만+).',
+            reason: '아속·프롬퐁·사톤 숙소 어디서든 가깝고, 해 질 녘 노을과 고층 빌딩 야경을 보며 조용히 산책하기 최고입니다.' },
+          { id: 'b11', name: '💎 방끄라차오 (초록 섬)', query: 'Bang Krachao Bangkok', badge: '숨겨진 보석 · 도심 속 숲섬', hiddenGem: true, lat: 13.6945, lng: 100.5625,
+            meta: '나룻배 06:00–19:00 · 클롱떠이 선착장 배 5분 · 소액 현금 준비',
+            desc: '차오프라야 강이 말발굽처럼 감싼 도심 바로 건너편의 초록 섬. 빌딩이 보이지 않는 숲길과 운하를 따라 자전거·산책을 즐길 수 있음.',
+            reason: '방콕 현지인들이 주말에 쉬러 가는 진짜 숨은 힐링지입니다. 5일 차 오전에 여유가 있다면 색다른 방콕을 만나기 좋아요.' }
         ]
       }
     };
@@ -1374,19 +1420,20 @@
           const p = proj.toXY(lm.lat, lm.lng);
           if (p.x < -15 || p.x > W + 15 || p.y < -15 || p.y > H + 15) return;
           const isSel = state.selected.type === 'spot' && state.selected.id === lm.id;
+          const spotColor = lm.hiddenGem ? '#9333ea' : '#0284c7';
           const box = spotLabelMap.get(lm.id) || tryPlace(p.x, p.y, lm.name, 11, false, 12);
           let lbl = '';
           if (box) {
             lbl = isSel
-              ? `<rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="6" fill="${theme.labelBg}" stroke="#0284c7" stroke-width="2" /><text x="${box.x + box.w / 2}" y="${box.y + 15}" font-size="11.5" font-weight="700" fill="#0284c7" text-anchor="middle">${lm.name}</text>`
-              : `<rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="4" fill="transparent" /><text x="${box.x + 6}" y="${box.y + 15}" font-size="11" font-weight="600" fill="#0284c7" stroke="${theme.land}" stroke-width="3" paint-order="stroke">${lm.name}</text>`;
+              ? `<rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="6" fill="${theme.labelBg}" stroke="${spotColor}" stroke-width="2" /><text x="${box.x + box.w / 2}" y="${box.y + 15}" font-size="11.5" font-weight="700" fill="${spotColor}" text-anchor="middle">${lm.name}</text>`
+              : `<rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="4" fill="transparent" /><text x="${box.x + 6}" y="${box.y + 15}" font-size="11" font-weight="600" fill="${spotColor}" stroke="${theme.land}" stroke-width="3" paint-order="stroke">${lm.name}</text>`;
           }
           const sz = isSel ? 12 : 9;
           spotLayer.push(`
             <g class="pin-group" data-pin-type="spot" data-pin-id="${lm.id}">
               <circle cx="${p.x}" cy="${p.y}" r="16" fill="transparent" />
-              ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="14" fill="#0284c7" opacity="0.25" />` : ''}
-              <rect x="${p.x - sz/2}" y="${p.y - sz/2}" width="${sz}" height="${sz}" transform="rotate(45 ${p.x} ${p.y})" fill="#0284c7" stroke="#ffffff" stroke-width="${isSel ? 2.2 : 1.5}" />
+              ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="14" fill="${spotColor}" opacity="0.25" />` : ''}
+              <rect x="${p.x - sz/2}" y="${p.y - sz/2}" width="${sz}" height="${sz}" transform="rotate(45 ${p.x} ${p.y})" fill="${spotColor}" stroke="#ffffff" stroke-width="${isSel ? 2.2 : 1.5}" />
               ${lbl}
             </g>
           `);
@@ -1568,15 +1615,20 @@
 
       // Landmark Spot OR MRT Station Card
       const isMrt = state.selected.type === 'mrt';
+      const isGem = !isMrt && !!item.hiddenGem;
       const arr = isMrt ? r.mrtStations : r.landmarks;
       const idx = arr.findIndex(x => (isMrt ? x.code : x.id) === state.selected.id);
       const badgeText = isMrt ? `MRT 블루라인 (${item.code})` : item.badge;
       const badgeCls = isMrt
         ? 'bg-blue-600/15 text-blue-700 dark:text-blue-300 border-blue-600/30'
-        : 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30';
+        : isGem
+          ? 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30'
+          : 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30';
       const iconHtml = isMrt
         ? `<span class="inline-flex items-center justify-center w-6 h-6 rounded text-xs font-extrabold text-white shrink-0" style="background:#1d4ed8">M</span>`
-        : `<span class="inline-flex items-center justify-center w-6 h-6 rounded-md text-xs font-bold text-white shrink-0" style="background:#0284c7">★</span>`;
+        : isGem
+          ? `<span class="inline-flex items-center justify-center w-6 h-6 rounded-md text-xs font-bold text-white shrink-0" style="background:#9333ea">💎</span>`
+          : `<span class="inline-flex items-center justify-center w-6 h-6 rounded-md text-xs font-bold text-white shrink-0" style="background:#0284c7">★</span>`;
 
       card.innerHTML = `
         <div class="space-y-2.5">
@@ -1595,7 +1647,7 @@
           </div>
             ${itemPhotoBannerHtml(state.region, state.selected.type, item.id, item.name)}
 
-          ${item.meta ? `<div class="text-xs font-medium text-sky-700 dark:text-sky-300">🕒 ${item.meta}</div>` : ''}
+          ${item.meta ? `<div class="text-xs font-medium ${isGem ? 'text-purple-700 dark:text-purple-300' : 'text-sky-700 dark:text-sky-300'}">🕒 ${item.meta}</div>` : ''}
 
           <div class="bg-[var(--background)] rounded-lg p-2.5 border border-[var(--border)] space-y-1.5 text-xs leading-relaxed">
             <div><span class="font-bold text-[var(--foreground)]">📝 간단 설명:</span> <span class="text-[var(--muted-foreground)]">${item.desc}</span></div>
@@ -1625,27 +1677,33 @@
       const r = DATA[state.region];
       const activeT = 'bg-[var(--primary)] text-[var(--primary-foreground)]';
       const inactiveT = 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
-      document.getElementById('list-tab-hotel').className = `px-2.5 py-1 rounded text-xs font-semibold transition-colors ${state.listTab === 'hotel' ? activeT : inactiveT}`;
-      document.getElementById('list-tab-spot').className = `px-2.5 py-1 rounded text-xs font-semibold transition-colors ${state.listTab === 'spot' ? activeT : inactiveT}`;
+      document.getElementById('list-tab-hotel').className = `px-2 py-1 rounded text-xs font-semibold transition-colors whitespace-nowrap ${state.listTab === 'hotel' ? activeT : inactiveT}`;
+      document.getElementById('list-tab-spot').className = `px-2 py-1 rounded text-xs font-semibold transition-colors whitespace-nowrap ${state.listTab === 'spot' ? activeT : inactiveT}`;
+      const gemTabEl = document.getElementById('list-tab-gem');
+      if (gemTabEl) gemTabEl.className = `px-2 py-1 rounded text-xs font-semibold transition-colors whitespace-nowrap ${state.listTab === 'gem' ? 'bg-purple-600 text-white' : inactiveT}`;
       if (state.region === 'bangkok') {
-        document.getElementById('list-tab-mrt').className = `px-2.5 py-1 rounded text-xs font-semibold transition-colors ${state.listTab === 'mrt' ? activeT : inactiveT}`;
+        document.getElementById('list-tab-mrt').className = `px-2 py-1 rounded text-xs font-semibold transition-colors whitespace-nowrap ${state.listTab === 'mrt' ? activeT : inactiveT}`;
       }
 
-      if (state.listTab === 'spot') {
-        document.getElementById('list-count').textContent = `${r.landmarks.length}곳`;
-        listEl.innerHTML = r.landmarks.map(s => {
+      if (state.listTab === 'spot' || state.listTab === 'gem') {
+        const listSpots = state.listTab === 'gem'
+          ? r.landmarks.filter(s => s.hiddenGem)
+          : r.landmarks;
+        document.getElementById('list-count').textContent = `${listSpots.length}곳`;
+        listEl.innerHTML = listSpots.map(s => {
           const isSel = state.selected.type === 'spot' && state.selected.id === s.id;
+          const isG = !!s.hiddenGem;
           return `
             <button onclick="selectItem('spot','${s.id}',true,true)"
               class="w-full text-left px-3.5 py-2.5 transition-colors flex items-center justify-between gap-2 ${isSel ? 'bg-[var(--accent)]' : 'hover:bg-[var(--accent)]/50'}">
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
-                  <span class="inline-flex items-center justify-center w-5 h-5 rounded text-[10px] font-bold text-white shrink-0" style="background:#0284c7">★</span>
+                  <span class="inline-flex items-center justify-center w-5 h-5 rounded text-[10px] font-bold text-white shrink-0" style="background:${isG ? '#9333ea' : '#0284c7'}">${isG ? '💎' : '★'}</span>
                   <span class="text-xs font-semibold text-[var(--foreground)] truncate">${s.name}</span>
                 </div>
                 <div class="text-xs text-[var(--muted-foreground)] mt-0.5 pl-7 truncate">${s.meta}</div>
               </div>
-              <span class="shrink-0 text-xs font-medium px-2 py-0.5 rounded-full border bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30">${s.badge}</span>
+              <span class="shrink-0 text-xs font-medium px-2 py-0.5 rounded-full border ${isG ? 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30' : 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30'}">${s.badge}</span>
             </button>
           `;
         }).join('');
@@ -2525,6 +2583,34 @@
                 <a href="${l.booking}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-1.5 rounded text-[11px] font-bold text-center text-white whitespace-nowrap" style="background:#003580">Booking ↗</a>
                 <a href="${l.agoda}" target="_blank" rel="noopener noreferrer" class="px-1.5 py-1.5 rounded text-[11px] font-bold text-center text-white whitespace-nowrap" style="background:#0284c7">Agoda ↗</a>
               </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const gemWrap = document.getElementById('hidden-gems-grid');
+      if (gemWrap) {
+        const gemItems = [
+          ...DATA.huahin.landmarks.filter(s => s.hiddenGem).map(s => ({ ...s, region: 'huahin', regionLabel: '🏖️ 후아힌' })),
+          ...DATA.bangkok.landmarks.filter(s => s.hiddenGem).map(s => ({ ...s, region: 'bangkok', regionLabel: '🏙️ 방콕' }))
+        ];
+        gemWrap.innerHTML = gemItems.map(s => {
+          const gmap = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.query)}+${s.lat},${s.lng}`;
+          return `
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-purple-200/80 space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/15 text-purple-700 border border-purple-500/30">${s.regionLabel} · ${s.badge}</span>
+                  <div class="text-xs sm:text-sm font-bold text-[var(--foreground)] mt-1">${s.name}</div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button onclick="jumpToMap('${s.region}','spot','${s.id}')" class="px-2 py-1 rounded text-[11px] font-semibold bg-purple-50 text-purple-800 border border-purple-200 hover:bg-purple-100">📍 지도</button>
+                  <a href="${gmap}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded text-[11px] font-semibold bg-[var(--card)] border border-[var(--border)]">🗺️</a>
+                </div>
+              </div>
+              <div class="text-[11px] font-medium text-purple-700">🕒 ${s.meta}</div>
+              <div class="text-xs text-[var(--foreground)] leading-relaxed">${s.desc}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">💡 ${s.reason}</div>
             </div>
           `;
         }).join('');
