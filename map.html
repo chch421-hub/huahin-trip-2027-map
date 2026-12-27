@@ -133,15 +133,21 @@
   </div>
 
   <!-- Full-Screen Photo Lightbox -->
-  <div id="photo-lightbox" class="hidden fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-sm flex flex-col items-center justify-center p-4" onclick="if(event.target===this) closePhotoLightbox()">
+  <div id="photo-lightbox" class="hidden fixed inset-0 z-[60] bg-slate-950/92 backdrop-blur-sm flex flex-col items-center justify-center p-3 sm:p-4" onclick="if(event.target===this) closePhotoLightbox()">
     <div class="w-full max-w-3xl space-y-2.5">
       <div class="flex items-center justify-between gap-2 text-white">
-        <span id="lightbox-caption" class="text-xs sm:text-sm font-bold truncate"></span>
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="lightbox-counter" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white shrink-0"></span>
+          <span id="lightbox-caption" class="text-xs sm:text-sm font-bold truncate"></span>
+        </div>
         <button type="button" onclick="closePhotoLightbox()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white/15 hover:bg-white/25 text-white shrink-0">✕ 닫기</button>
       </div>
-      <div class="rounded-xl overflow-hidden bg-black/50 border border-white/15 flex items-center justify-center">
-        <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto max-w-full object-contain" />
+      <div id="lightbox-stage" class="relative rounded-xl overflow-hidden bg-black/50 border border-white/15 flex items-center justify-center select-none">
+        <img id="lightbox-img" src="" alt="" class="max-h-[76vh] w-auto max-w-full object-contain" />
+        <button id="lightbox-prev" type="button" aria-label="이전 사진" onclick="event.stopPropagation(); stepPhotoLightbox(-1)" class="hidden absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/75 hover:bg-slate-900/95 active:scale-95 text-white text-2xl font-bold flex items-center justify-center border border-white/30 shadow-lg backdrop-blur-sm">‹</button>
+        <button id="lightbox-next" type="button" aria-label="다음 사진" onclick="event.stopPropagation(); stepPhotoLightbox(1)" class="hidden absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-slate-900/75 hover:bg-slate-900/95 active:scale-95 text-white text-2xl font-bold flex items-center justify-center border border-white/30 shadow-lg backdrop-blur-sm">›</button>
       </div>
+      <div id="lightbox-hint" class="hidden text-center text-[11px] text-white/65">◀ 좌우 화살표 또는 옆으로 밀어서(스와이프) 다음 사진 보기 ▶</div>
     </div>
   </div>
 
@@ -363,6 +369,10 @@
             meta: '매일 11:00–21:00 (라스트오더 20:30) · 구글 ★4.8(765+) · 2호점 마켓빌리지 2F',
             desc: '후아힌에서 빙수로 가장 유명한 로컬 디저트 카페! 타이티·핑크밀크 실타래 빙수, 홋카이도 딸기·말차 빙수, 망고 토스트가 시그니처.',
             reason: 'Day 2 프라야 나콘 동굴 등산 후 더위 식히기 딱 좋아요! 본점(냅케핫 길)은 도로변 주차, 렌터카 편한 주차는 마켓 빌리지 2층 지점 추천(더 카셋 차 8분).' },
+          { id: 's17', name: '💅 카니타 네일 라운지 (Kanita Nail)', query: 'Kanita Nail Facial Lounge Hua Hin', badge: 'Day 2 필수 · 가성비 네일', lat: 12.5548, lng: 99.9615,
+            meta: '월~토 09:00–19:00 (일 휴무!) · 구글 ★4.9(206+) · 마켓빌리지 차 2분(550m)',
+            desc: '위생·실력·가성비 모두 호평인 후아힌 대표 네일샵! TPO-free 고급 젤(Gelish/GellyFit) 손 젤네일 400 THB(약 1.6만 원), 큐티클+젤 600 THB, 타샵 제거 100 THB.',
+            reason: 'Day 2 옌짜이 카페(마켓 빌리지 2F)에서 차 2분·더 카셋 가는 길목이라 동선이 완벽합니다! 일요일 휴무라 토요일(1/30) 방문이 딱 맞아요(Fresha 사전 예약 권장 · 초가성비 대안: 마켓빌리지 도보 1분 Dharun Nail).' },
           { id: 's13', name: '💎 브엉 부아 연꽃 습지', query: 'Bueng Bua Wood Boardwalk Sam Roi Yot', badge: '숨겨진 보석 · 습지 데크', hiddenGem: true, lat: 12.1680, lng: 99.9140,
             meta: '매일 08:30–16:30 · 프라야 나콘 동굴 당일 입장권 무료 재사용',
             desc: '삼로이욧 국립공원 서쪽 석회암 산자락 아래 펼쳐진 태국 최대 연꽃 습지 나무 데크길(나룻배 투어 가능).',
@@ -1656,6 +1666,7 @@
       ],
       'huahin:spot:s12': [{ src: './images/food_yenjai_cafe.jpg', caption: '🍧 옌짜이 카페 · 시그니처 실타래 빙수 (Day 2 필수)' }],
       'huahin:spot:s13': [{ src: './images/spot_samroiyot.jpg', caption: '💎 브엉 부아 연꽃 습지 (삼로이욧)' }],
+      'huahin:spot:s17': [{ src: './images/spot_kanita_nail.jpg', caption: '💅 카니타 네일 라운지 · 젤네일 400~600 THB (Day 2 필수)' }],
       'bangkok:spot:b2': [
         { src: './images/spot_emsphere.jpg',    caption: '🛍️ 엠스피어 · 프롬퐁' },
         { src: './images/food_thong_smith.jpg', caption: '🍜 엠쿼티어 7F 통스미스 보트누들' }
@@ -1667,19 +1678,63 @@
       'bangkok:spot:b12': [{ src: './images/food_arabica_bkk.jpg', caption: '☕ % Arabica (응 커피) 엠파이어 타워 55층 전망 (Day 4 필수)' }]
     };
 
-    function openPhotoLightbox(src, caption) {
-      const lb = document.getElementById('photo-lightbox');
+    const LIGHTBOX_GALLERIES = {};
+    let lightboxGallerySeq = 0;
+    let lightboxState = { list: [], idx: 0 };
+    let lightboxTouchX = null;
+
+    function renderLightboxFrame() {
       const img = document.getElementById('lightbox-img');
       const cap = document.getElementById('lightbox-caption');
-      if (!lb || !img) return;
+      const cnt = document.getElementById('lightbox-counter');
+      const prevBtn = document.getElementById('lightbox-prev');
+      const nextBtn = document.getElementById('lightbox-next');
+      const hint = document.getElementById('lightbox-hint');
+      const list = lightboxState.list;
+      if (!img || !list.length) return;
+      const cur = list[lightboxState.idx] || list[0];
+      img.src = cur.src;
+      img.alt = cur.caption || '';
+      if (cap) cap.textContent = cur.caption || '';
+      const multi = list.length > 1;
+      if (cnt) {
+        cnt.textContent = `${lightboxState.idx + 1} / ${list.length}`;
+        cnt.classList.toggle('hidden', !multi);
+      }
+      if (prevBtn) prevBtn.classList.toggle('hidden', !multi);
+      if (nextBtn) nextBtn.classList.toggle('hidden', !multi);
+      if (hint) hint.classList.toggle('hidden', !multi);
+    }
+
+    function openPhotoLightbox(src, caption, list, idx) {
+      const lb = document.getElementById('photo-lightbox');
+      if (!lb) return;
       if (lb.parentElement !== document.body) {
         document.body.appendChild(lb);
       }
-      img.src = src;
-      img.alt = caption || '';
-      if (cap) cap.textContent = caption || '';
+      if (Array.isArray(list) && list.length) {
+        lightboxState.list = list;
+        lightboxState.idx = Math.max(0, Math.min(idx || 0, list.length - 1));
+      } else {
+        lightboxState.list = [{ src, caption: caption || '' }];
+        lightboxState.idx = 0;
+      }
+      renderLightboxFrame();
       lb.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+    }
+
+    function openGalleryLightbox(gid, idx) {
+      const list = LIGHTBOX_GALLERIES[gid];
+      if (!list || !list.length) return;
+      openPhotoLightbox(list[idx || 0].src, list[idx || 0].caption, list, idx || 0);
+    }
+
+    function stepPhotoLightbox(delta) {
+      const len = lightboxState.list.length;
+      if (len <= 1) return;
+      lightboxState.idx = (lightboxState.idx + delta + len) % len;
+      renderLightboxFrame();
     }
 
     function closePhotoLightbox() {
@@ -1688,14 +1743,38 @@
       document.body.style.overflow = '';
     }
 
+    (function initLightboxControls() {
+      const stage = document.getElementById('lightbox-stage');
+      if (stage && !stage.dataset.swipeBound) {
+        stage.dataset.swipeBound = '1';
+        stage.addEventListener('touchstart', e => {
+          if (e.touches && e.touches.length === 1) lightboxTouchX = e.touches[0].clientX;
+        }, { passive: true });
+        stage.addEventListener('touchend', e => {
+          if (lightboxTouchX === null || !e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - lightboxTouchX;
+          lightboxTouchX = null;
+          if (Math.abs(dx) > 40) stepPhotoLightbox(dx < 0 ? 1 : -1);
+        }, { passive: true });
+      }
+      document.addEventListener('keydown', e => {
+        const lb = document.getElementById('photo-lightbox');
+        if (!lb || lb.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closePhotoLightbox();
+        else if (e.key === 'ArrowLeft') stepPhotoLightbox(-1);
+        else if (e.key === 'ArrowRight') stepPhotoLightbox(1);
+      });
+    })();
+
     function photoStripHtml(photos, compact) {
       if (!photos || !photos.length) return '';
+      const gid = 'g' + (++lightboxGallerySeq);
+      LIGHTBOX_GALLERIES[gid] = photos;
       if (photos.length === 1) {
         const p = photos[0];
         const safeCap = escHtml(p.caption || '');
-        const clickArg = safeCap.replace(/'/g, "\\'");
         return `
-          <div onclick="openPhotoLightbox('${p.src}','${clickArg}')" class="relative rounded-lg overflow-hidden border border-[var(--border)] bg-slate-100 aspect-[16/9] cursor-zoom-in group">
+          <div onclick="openGalleryLightbox('${gid}',0)" class="relative rounded-lg overflow-hidden border border-[var(--border)] bg-slate-100 aspect-[16/9] cursor-zoom-in group">
             <img src="${p.src}" alt="${safeCap}" loading="lazy" onerror="this.closest('div').style.display='none'" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform" />
             ${safeCap ? `<span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded bg-slate-900/70 text-white text-[10px] font-semibold backdrop-blur-sm">${safeCap}</span>` : ''}
             <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-900/60 text-white text-[10px] font-semibold">🔍 크게</span>
@@ -1711,9 +1790,8 @@
           <div class="flex gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-0.5">
             ${photos.map((p, i) => {
               const safeCap = escHtml(p.caption || '');
-              const clickArg = safeCap.replace(/'/g, "\\'");
               return `
-                <div onclick="openPhotoLightbox('${p.src}','${clickArg}')" class="relative ${wCls} shrink-0 snap-start rounded-lg overflow-hidden border border-[var(--border)] bg-slate-100 aspect-[16/10] cursor-zoom-in group">
+                <div onclick="openGalleryLightbox('${gid}',${i})" class="relative ${wCls} shrink-0 snap-start rounded-lg overflow-hidden border border-[var(--border)] bg-slate-100 aspect-[16/10] cursor-zoom-in group">
                   <img src="${p.src}" alt="${safeCap}" loading="lazy" onerror="this.closest('div').style.display='none'" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform" />
                   <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-900/65 text-white text-[10px] font-bold">${i + 1}/${photos.length}</span>
                   ${safeCap ? `<span class="absolute bottom-1.5 left-1.5 right-1.5 px-2 py-0.5 rounded bg-slate-900/70 text-white text-[10px] font-semibold truncate backdrop-blur-sm">${safeCap}</span>` : ''}
