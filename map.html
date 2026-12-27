@@ -87,7 +87,7 @@
           <button type="button" data-route="day4" onclick="setActiveRoute('day4')" class="route-btn px-2 py-1 rounded-md text-[11px] font-semibold border whitespace-nowrap shrink-0">Day 4</button>
           <button type="button" data-route="day5" onclick="setActiveRoute('day5')" class="route-btn px-2 py-1 rounded-md text-[11px] font-semibold border whitespace-nowrap shrink-0">Day 5</button>
         </div>
-        <div id="route-summary" class="hidden px-2.5 py-1.5 border-b border-[var(--border)] bg-sky-50/70 dark:bg-sky-950/30 text-[11px] flex items-center gap-1 overflow-x-auto no-scrollbar"></div>
+        <div id="route-summary" class="hidden px-2.5 py-1.5 border-b border-[var(--border)] bg-sky-50 text-[11px] flex items-center gap-1 overflow-x-auto no-scrollbar"></div>
 
         <!-- Responsive 1:1 Pixel SVG Container -->
         <div id="map-container" class="relative w-full h-[370px] sm:h-[480px] lg:h-[540px] overflow-hidden" style="touch-action:none;overscroll-behavior:contain;">
@@ -1206,8 +1206,8 @@
             stops.map((st, idx) => {
               const idArg = typeof st.id === 'string' ? `'${st.id}'` : st.id;
               const chip = st.type
-                ? `<button type="button" onclick="selectItem('${st.type}',${idArg},true)" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-[var(--border)] font-semibold hover:border-sky-400 whitespace-nowrap shrink-0"><span class="inline-block w-4 h-4 rounded-full text-[10px] font-bold text-white text-center leading-4 mr-1" style="background:${rt.color}">${st.step}</span>${st.label}</button>`
-                : `<span class="px-1.5 py-0.5 rounded bg-white/70 dark:bg-slate-800/70 border border-[var(--border)] text-[var(--muted-foreground)] whitespace-nowrap shrink-0"><span class="inline-block w-4 h-4 rounded-full text-[10px] font-bold text-white text-center leading-4 mr-1" style="background:${rt.color}">${st.step}</span>${st.label}</span>`;
+                ? `<button type="button" onclick="selectItem('${st.type}',${idArg},true)" class="px-2 py-0.5 rounded bg-white text-slate-900 border border-slate-300 font-semibold hover:border-sky-400 shadow-xs whitespace-nowrap shrink-0"><span class="inline-block w-4 h-4 rounded-full text-[10px] font-bold text-white text-center leading-4 mr-1" style="background:${rt.color}">${st.step}</span>${st.label}</button>`
+                : `<span class="px-2 py-0.5 rounded bg-white/90 text-slate-700 border border-slate-200 font-medium whitespace-nowrap shrink-0"><span class="inline-block w-4 h-4 rounded-full text-[10px] font-bold text-white text-center leading-4 mr-1" style="background:${rt.color}">${st.step}</span>${st.label}</span>`;
               return idx < stops.length - 1 ? chip + `<span class="font-bold mx-0.5 shrink-0" style="color:${rt.color}">→</span>` : chip;
             }).join('');
         } else {
