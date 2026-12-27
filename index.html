@@ -198,17 +198,17 @@
     <section id="panel-visual" class="hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-base sm:text-lg font-bold">📸 사진으로 보는 여행 가이드 (27곳)</h2>
+          <h2 class="text-base sm:text-lg font-bold">📸 사진으로 보는 여행 가이드 (29곳)</h2>
           <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-            <b>예약 숙소 3곳(예약 객실 사진 포함)</b> + 대안 숙소 5곳 · 관광지 10곳 · 맛집·카페 9곳 — 사진을 누르면 크게 볼 수 있어요
+            <b>예약 숙소 3곳(예약 객실 사진 포함)</b> + 대안 숙소 5곳 · 관광지 10곳 · 맛집·카페 11곳 — 사진을 누르면 크게 볼 수 있어요
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-          <button onclick="setVisualFilter('all')" data-vfilter="all" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">전체(27)</button>
+          <button onclick="setVisualFilter('all')" data-vfilter="all" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">전체(29)</button>
           <button onclick="setVisualFilter('booked')" data-vfilter="booked" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">📌 예약 숙소(3)</button>
           <button onclick="setVisualFilter('hotel')" data-vfilter="hotel" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">🏨 호텔(8)</button>
           <button onclick="setVisualFilter('spot')" data-vfilter="spot" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">⭐ 관광지(10)</button>
-          <button onclick="setVisualFilter('food')" data-vfilter="food" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">🍽️ 맛집(9)</button>
+          <button onclick="setVisualFilter('food')" data-vfilter="food" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">🍽️ 맛집·카페(11)</button>
         </div>
       </div>
       <div id="visual-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -786,6 +786,10 @@
             meta: '상시 개방(무료) · 카오따오 절벽사원·저수지 인접 · 무료 주차',
             desc: '후아힌 남부 카오따오 만의 아담하고 물 맑은 숨은 해변. 바로 옆 바다 절벽 위 왓 탐 카오따오 사원과 저수지 산책로 연계.',
             reason: '태사랑 고수들이 꼽는 "시내 해변보다 훨씬 한적하고 예쁜" 렌터카 전용 힐링 스팟! 소음 없이 바다 감상하기 최고.' },
+          { id: 's12', name: '🍧 옌짜이 카페 (Yenjai Cafe)', query: 'Yenjai Cafe Hua Hin', badge: 'Day 2 필수 · 실타래 빙수', lat: 12.5768, lng: 99.9562,
+            meta: '매일 11:00–21:00 (라스트오더 20:30) · 구글 ★4.8(765+) · 2호점 마켓빌리지 2F',
+            desc: '후아힌에서 빙수로 가장 유명한 로컬 디저트 카페! 타이티·핑크밀크 실타래 빙수, 홋카이도 딸기·말차 빙수, 망고 토스트가 시그니처.',
+            reason: 'Day 2 프라야 나콘 동굴 등산 후 더위 식히기 딱 좋아요! 본점(냅케핫 길)은 도로변 주차, 렌터카 편한 주차는 마켓 빌리지 2층 지점 추천(더 카셋 차 8분).' },
           { id: 's13', name: '💎 브엉 부아 연꽃 습지', query: 'Bueng Bua Wood Boardwalk Sam Roi Yot', badge: '숨겨진 보석 · 습지 데크', hiddenGem: true, lat: 12.1680, lng: 99.9140,
             meta: '매일 08:30–16:30 · 프라야 나콘 동굴 당일 입장권 무료 재사용',
             desc: '삼로이욧 국립공원 서쪽 석회암 산자락 아래 펼쳐진 태국 최대 연꽃 습지 나무 데크길(나룻배 투어 가능).',
@@ -1092,7 +1096,11 @@
           { id: 'b11', name: '💎 방끄라차오 (초록 섬)', query: 'Bang Krachao Bangkok', badge: '숨겨진 보석 · 도심 속 숲섬', hiddenGem: true, lat: 13.6945, lng: 100.5625,
             meta: '나룻배 06:00–19:00 · 클롱떠이 선착장 배 5분 · 소액 현금 준비',
             desc: '차오프라야 강이 말발굽처럼 감싼 도심 바로 건너편의 초록 섬. 빌딩이 보이지 않는 숲길과 운하를 따라 자전거·산책을 즐길 수 있음.',
-            reason: '방콕 현지인들이 주말에 쉬러 가는 진짜 숨은 힐링지입니다. 5일 차 오전에 여유가 있다면 색다른 방콕을 만나기 좋아요.' }
+            reason: '방콕 현지인들이 주말에 쉬러 가는 진짜 숨은 힐링지입니다. 5일 차 오전에 여유가 있다면 색다른 방콕을 만나기 좋아요.' },
+          { id: 'b12', name: '☕ % Arabica (응 커피 · 엠파이어 타워 55F)', query: '% Arabica Bangkok Empire Tower', badge: 'Day 4 필수 · 55층 전망', lat: 13.7203, lng: 100.5302,
+            meta: '매일 07:00–21:00 · BTS 총논시역 스카이브리지 직결 · 마하나콘 전망',
+            desc: '세계에서 가장 높은 55층 % Arabica(응 커피) 매장! 통창 너머로 마하나콘 빌딩과 방콕 스카이라인을 보며 교토 라떼·스패니시 라떼를 즐길 수 있어요.',
+            reason: 'Day 4 랭커스터 체크인·휴식 후 16:30~17:30 노을 시간대에 들러 커피 한 잔 후 반탓텅 먹자골목(Grab 10~15분) 저녁으로 이어지면 완벽! (가까운 대안: MRT 2정거장 QSNCC점 / 센트럴월드 1F)' }
         ]
       }
     };
@@ -2073,6 +2081,7 @@
         { src: './images/spot_phraya_nakhon.jpg', caption: '✨ 프라야 나콘 동굴 (10:30 빛 기둥)' },
         { src: './images/spot_samroiyot.jpg',     caption: '⛰️ 삼로이욧 국립공원 해안' }
       ],
+      'huahin:spot:s12': [{ src: './images/food_yenjai_cafe.jpg', caption: '🍧 옌짜이 카페 · 시그니처 실타래 빙수 (Day 2 필수)' }],
       'huahin:spot:s13': [{ src: './images/spot_samroiyot.jpg', caption: '💎 브엉 부아 연꽃 습지 (삼로이욧)' }],
       'bangkok:spot:b2': [
         { src: './images/spot_emsphere.jpg',    caption: '🛍️ 엠스피어 · 프롬퐁' },
@@ -2081,7 +2090,8 @@
       'bangkok:spot:b3': [{ src: './images/spot_terminal21.jpg', caption: '💆 터미널 21 아속' }],
       'bangkok:spot:b4': [{ src: './images/spot_banthat_thong.jpg', caption: '🍜 반탓텅 먹자골목 야경' }],
       'bangkok:spot:b8': [{ src: './images/spot_songwat.jpg', caption: '💎 송왓 로드 감성 골목' }],
-      'bangkok:spot:b10': [{ src: './images/spot_benjakitti.jpg', caption: '💎 벤자키티 호수·숲공원' }]
+      'bangkok:spot:b10': [{ src: './images/spot_benjakitti.jpg', caption: '💎 벤자키티 호수·숲공원' }],
+      'bangkok:spot:b12': [{ src: './images/food_arabica_bkk.jpg', caption: '☕ % Arabica (응 커피) 엠파이어 타워 55층 전망 (Day 4 필수)' }]
     };
 
     function openPhotoLightbox(src, caption) {
@@ -2881,6 +2891,24 @@
         tip: '🌅 17:30~18:30 선셋 산책 추천 · 아속에서 도보 10분',
         mapJump: { region: 'bangkok', type: 'spot', id: 'b10' },
         gmap: 'https://www.google.com/maps/search/?api=1&query=Benjakitti+Forest+Park+Bangkok'
+      },
+      {
+        cat: 'food', badge: 'Day 2 필수 디저트 · 실타래 빙수', badgeCls: 'bg-pink-500/15 text-pink-700 border-pink-500/30',
+        name: '🍧 옌짜이 카페 (Yenjai Cafe)', img: './images/food_yenjai_cafe.jpg',
+        meta: '매일 11:00–21:00 (구글 ★4.8, 리뷰 765+) · 본점 냅케핫 길 / 2호점 마켓빌리지 2F',
+        desc: '후아힌 대표 빙수 맛집! 타이티·핑크밀크 실타래 빙수, 홋카이도 딸기·말차 빙수, 망고 토스트가 인기입니다. 동굴 등산 후 시원하게 당 충전하기 최고예요.',
+        tip: '🚗 렌터카 편한 주차는 마켓 빌리지 2층 지점(더 카셋 차 8분) / 아기자기한 감성은 본점(49/7 Naebkehad Rd)',
+        mapJump: { region: 'huahin', type: 'spot', id: 's12' },
+        gmap: 'https://www.google.com/maps/search/?api=1&query=Yenjai+Cafe+Hua+Hin'
+      },
+      {
+        cat: 'food', badge: 'Day 4 필수 카페 · 55층 전망', badgeCls: 'bg-amber-500/15 text-amber-800 border-amber-500/30',
+        name: '☕ % Arabica (응 커피 · 엠파이어 타워 55F)', img: './images/food_arabica_bkk.jpg',
+        meta: '매일 07:00–21:00 · BTS 총논시역 스카이브리지 직결 · 마하나콘 전망',
+        desc: '세계에서 가장 높은 55층 % Arabica(응 커피) 매장! 통창 너머 마하나콘 빌딩과 방콕 스카이라인을 보며 시그니처 교토 라떼·스패니시 라떼를 마실 수 있어요.',
+        tip: '🌅 Day 4 16:30~17:30 노을 타임 추천 → 바로 반탓텅 저녁(Grab 10~15분) 연계! (가까운 대안: MRT 2정거장 QSNCC점 / 센트럴월드 1F)',
+        mapJump: { region: 'bangkok', type: 'spot', id: 'b12' },
+        gmap: 'https://www.google.com/maps/search/?api=1&query=%25+Arabica+Bangkok+Empire+Tower'
       }
     ];
 
@@ -2942,8 +2970,9 @@
           { t: '09:55~11:15', what: '★ 탐 카오 루앙 (Tham Khao Luang) 관람', tip: '동굴에 빛이 가장 예쁘게 들어오는 시간(09:30~11:00)에 딱 맞습니다! 반드시 산 아래 하단 주차장 주차 → 송태우(15 THB) 탑승(원숭이 차량 파손 방지).' },
           { t: '11:30~12:20', what: '[점심] 펫차부리 Pae Yuan (패 유안)', tip: '탐 카오 루앙 차 12분 국도변, 넓은 주차, 월요일 정상 영업·음식 빠름 (⚠️ Rabieng Rimnam은 월 휴무!). 12:20 출발 엄수.' },
           { t: '14:20~14:55', what: '★ 랭커스터 방콕(패밀리룸 침실 2개 · Hotels.com) 짐 하차 → 15:00 전 렌터카 반납', tip: '호텔 입구에서 일행 3인+캐리어 4개 하차 → 운전자 1인만 시내 반납(Budget RCA 차 5~10분 / SIXT Rama 4 차 15분) · Full 주유 영수증 보관. 고층·도로 반대편 객실 확인!' },
-          { t: '15:15~17:15', what: '랭커스터 방콕 5성급 수영장·패밀리룸 휴식', tip: '방콕 퇴근길 운전 부담 없이 침실 2개 넓은 패밀리룸에서 편하게 쉬세요.' },
-          { t: '17:30~21:00', what: '[저녁 택 1] ★A안: 반탓텅 거리(Elvis Suki·June Pang·능놈누아) / B안: MRT 1정거장 라마9·조드페어', tip: '능놈누아는 QueQ 앱 원격 대기 필수. MRT 펫차부리역(도보 5~7분)에서 라마9·아속 모두 1정거장이라 이동이 매우 편해요.' }
+          { t: '15:15~16:15', what: '랭커스터 방콕 패밀리룸 휴식 & 외출 준비', tip: '방콕 퇴근길 운전 부담 없이 침실 2개 넓은 패밀리룸에서 잠시 쉬며 정비하세요.' },
+          { t: '16:30~17:35', what: '[카페 ★필수] ☕ % Arabica (응 커피 · 엠파이어 타워 55F)', tip: '세계 최고층 55F 매장에서 마하나콘 뷰 + 교토/스패니시 라떼! (랭커스터에서 Grab 15~20분 / 이동 줄이려면 MRT 2정거장 QSNCC점 또는 센트럴월드 1F)' },
+          { t: '17:50~21:00', what: '[저녁 택 1] ★A안: 반탓텅 거리(Elvis Suki·June Pang·능놈누아) / B안: MRT 1정거장 라마9·조드페어', tip: '엠파이어 타워에서 반탓텅까지 Grab 10~15분! 능놈누아는 QueQ 앱 원격 대기 필수.' }
         ]
       },
       {
@@ -2973,13 +3002,14 @@
           ]
         },
         {
-          id: 'day-2', day: 'Day 2', date: '1/30(토)', title: '[대안 A안] NH 조식 → ★ 프라야 나콘 동굴(50분 남하) → 점심 → NH 복귀 휴식 → 시카다',
+          id: 'day-2', day: 'Day 2', date: '1/30(토)', title: '[대안 A안] 프라야 나콘 동굴 → 점심 → 🍧 옌짜이 빙수 → NH 휴식 → 시카다',
           color: 'emerald',
           rows: [
             { t: '07:10~08:05', what: 'NH 조식 후 가볍게 출발 (짐은 객실에 그대로!)', tip: '체크아웃·짐 적재 없이 운동화·생수·소액 현금만 챙겨 08:05 출발 → 삼로이욧 방푸 선착장까지 약 50분 남하.' },
             { t: '09:05~12:00', what: '★ 프라야 나콘 동굴 (Phraya Nakhon Cave · 10:30~11:30 빛 기둥!)', tip: '방푸 선착장 보트 왕복(400 THB/대, 4인 분할 100 THB/인 — 첫 언덕 건너뜀) → 람살라 해변 하선 → 국립공원 200 THB/인(티켓 보관) → 430m 바위길 등산(25~35분).' },
-            { t: '12:50~14:10', what: '[점심] Aowtakiab Seafood (아오타끼압 시푸드)', tip: '동굴에서 NH로 돌아오는 길목 카오타끼압 해변 앞, 전용 주차 35~40대. 왕새우 숯불구이·순살 푸팟퐁커리·게살 오믈렛.' },
-            { t: '14:30~17:30', what: '★ NH Hua Hin 복귀 → 바로 샤워 & 풀장 휴식', tip: '체크인 대기(15시) 없이 객실로 직행! 동굴 등산 땀 식히며 성인 전용 풀·루프탑 풀에서 여유롭게 휴식.' },
+            { t: '12:50~14:00', what: '[점심] Aowtakiab Seafood (아오타끼압 시푸드)', tip: '동굴에서 NH로 돌아오는 길목 카오타끼압 해변 앞, 전용 주차 35~40대. 왕새우 숯불구이·순살 푸팟퐁커리·게살 오믈렛.' },
+            { t: '14:15~15:00', what: '[디저트 ★필수] 🍧 옌짜이 카페 (Yenjai Cafe) 빙수 타임', tip: '타이티·핑크밀크 실타래 빙수 & 딸기/말차 빙수! 렌터카 편한 주차는 마켓 빌리지 2층 지점(아오타끼압 차 10분), 아기자기한 감성은 냅케핫 본점.' },
+            { t: '15:10~17:30', what: '★ NH Hua Hin 복귀 → 샤워 & 풀장 휴식', tip: '동굴 등산 땀 식히며 성인 전용 풀·루프탑 풀에서 여유롭게 휴식.' },
             { t: '17:45~19:15', what: '[저녁 ★1안] Trattoria by Andreas (이탈리안)', tip: 'NH에서 차 5분, 타마린드 마켓 바로 옆(주차 편리). 장작 화덕피자·수제 파스타 (+66-99-910-1018 예약 권장).' },
             { t: '19:15~21:00', what: '타마린드 마켓 & 시카다 마켓 도보 산책', tip: '식사 후 바로 걸어서 연계! 타마린드(현금·꼬치/맥주) → 시카다(쿠폰제·아트마켓/라이브 공연).' }
           ]
@@ -2997,13 +3027,14 @@
           ]
         },
         {
-          id: 'day-2', day: 'Day 2', date: '1/30(토)', title: '[현재 일정] 더그린비치 출발(15분) → ★ 프라야 나콘 동굴 → 점심 → 더 카셋 후아힌 2박 체크인',
+          id: 'day-2', day: 'Day 2', date: '1/30(토)', title: '[현재 일정] 프라야 나콘 동굴 → 점심 → 🍧 옌짜이 빙수 → 더 카셋 2박 → 시카다',
           color: 'emerald',
           rows: [
             { t: '08:15~09:00', what: '더그린비치 조식·체크아웃 → 방푸 선착장 차 15분 이동', tip: '차량 짐 적재 시 귀중품 휴대·트렁크 가림막 활용. 아침에 오래 운전하지 않아도 돼서 정말 편합니다!' },
             { t: '09:10~12:00', what: '★ 프라야 나콘 동굴 (Phraya Nakhon Cave · 10:30~11:30 빛 기둥!)', tip: '방푸 선착장 보트 왕복(400 THB/대, 4인 분할 100 THB/인 — 첫 언덕 건너뜀) → 람살라 해변 하선 → 국립공원 200 THB/인(티켓 보관) → 430m 바위길 등산(25~35분).' },
-            { t: '12:50~14:10', what: '[점심] Aowtakiab Seafood (아오타끼압 시푸드)', tip: '동굴에서 후아힌 북상 길목 카오타끼압 해변 앞, 전용 주차 35~40대. 왕새우 숯불구이·순살 푸팟퐁커리·게살 오믈렛.' },
-            { t: '14:25~17:30', what: '★ 더 카셋 후아힌 체크인 (풀억세스룸 침실 1개 · 2박 · 아고다) & 풀장 휴식', tip: '아오타끼압 시푸드에서 차 5분 초근접! 무료 대형 셀프 주차 이용. 객실에서 바로 수영장으로 나가 동굴 등산 피로를 풀기 딱 좋아요 (반려동물 없는 구역 요청).' },
+            { t: '12:50~14:00', what: '[점심] Aowtakiab Seafood (아오타끼압 시푸드)', tip: '동굴에서 후아힌 북상 길목 카오타끼압 해변 앞, 전용 주차 35~40대. 왕새우 숯불구이·순살 푸팟퐁커리·게살 오믈렛.' },
+            { t: '14:15~15:00', what: '[디저트 ★필수] 🍧 옌짜이 카페 (Yenjai Cafe) 빙수 타임', tip: '더 카셋 15시 체크인 전 시원하게 실타래 빙수(타이티·딸기·말차) 한 그릇! 렌터카 주차 편한 마켓 빌리지 2층 지점(더 카셋 차 8분) 또는 냅케핫 본점 선택 가능.' },
+            { t: '15:10~17:30', what: '★ 더 카셋 후아힌 체크인 (풀억세스룸 침실 1개 · 2박 · 아고다) & 풀장 휴식', tip: '무료 대형 셀프 주차 이용. 객실에서 바로 수영장으로 나가 동굴 등산 피로를 풀기 딱 좋아요 (반려동물 없는 구역 요청).' },
             { t: '17:45~19:15', what: '[저녁 ★1안] Trattoria by Andreas (이탈리안)', tip: '더 카셋에서 차 5~7분, 타마린드 마켓 바로 옆(주차 편리). 장작 화덕피자·수제 파스타 (+66-99-910-1018 예약 권장).' },
             { t: '19:15~21:00', what: '타마린드 마켓 & 시카다 마켓 도보 산책', tip: '식사 후 바로 걸어서 연계! 타마린드(현금·꼬치/맥주) → 시카다(쿠폰제·아트마켓/라이브 공연).' }
           ]
@@ -3027,10 +3058,12 @@
 
     const MEAL_PLAN_BASE = [
       { day: 'Day 2 점심 (1/30 토)', name: 'Aowtakiab Seafood (아오타끼압 시푸드)', menu: '왕새우 숯불구이 · 순살 푸팟퐁커리 · 게살 오믈렛', note: '동굴→더 카셋 북상 길목(더 카셋 차 5분) · 전용 주차 35~40대', img: './images/food_aowtakiab.jpg', jump: { region: 'huahin', type: 'spot', id: 's7' } },
+      { day: 'Day 2 디저트 ★필수 (1/30 토)', name: '🍧 옌짜이 카페 (Yenjai Cafe)', menu: '타이티·핑크밀크 실타래 빙수 · 딸기·말차 빙수 · 망고 토스트', note: '체크인 전 시원하게 당 충전! 마켓빌리지 2F 주차 편함 / 냅케핫 본점', img: './images/food_yenjai_cafe.jpg', jump: { region: 'huahin', type: 'spot', id: 's12' } },
       { day: 'Day 2 저녁 (1/30 토)', name: 'Trattoria by Andreas + 타마린드/시카다', menu: '장작 화덕피자 · 수제 파스타 → 야시장 꼬치·맥주', note: '더 카셋에서 차 5~7분 · 시카다 도보 1분 · 전화 +66-99-910-1018', img: './images/food_andreas.jpg', jump: { region: 'huahin', type: 'spot', id: 's6' } },
       { day: 'Day 3 낮 (1/31 일)', name: 'McFarland House 선데이 브런치 (또는 1d+ Day Artist)', menu: '일요일 한정 해변 파빌리온 뷔페·라이브 뮤직', note: '하얏트 무료 주차 · 필수 예약 +66-32-511-234', img: './images/food_mcfarland.jpg', gmap: 'https://www.google.com/maps/search/?api=1&query=McFarland+House+Hua+Hin' },
       { day: 'Day 3 저녁 (1/31 일)', name: 'Ko Mark (꼬막) / 반꼬 (또는 Oceanside 선셋)', menu: '농어튀김 · 새우 당면찜 · 맑은 똠얌', note: '본점 2~4주 전 예약 +66-98-241-6996 (반쿤포 소음 패스)', img: './images/food_ko_mark.jpg', jump: { region: 'huahin', type: 'spot', id: 's2' } },
       { day: 'Day 4 점심 (2/1 월)', name: 'Pae Yuan (펫차부리 패 유안)', menu: '강새우 구이 · 볶음밥 · 태국 가정식', note: '월요일 정상 영업 · 넓은 주차 (⚠️ Rabieng Rimnam 월 휴무)', img: './images/spot_tham_khao_luang.jpg', gmap: 'https://www.google.com/maps/search/?api=1&query=Pae+Yuan+Phetchaburi' },
+      { day: 'Day 4 카페 ★필수 (2/1 월)', name: '☕ % Arabica (응 커피 · 엠파이어 타워 55F)', menu: '교토 라떼 · 스패니시 라떼 · 말차 라떼 (마하나콘 55층 전망)', note: '16:30~17:30 노을 타임 → 반탓텅 저녁 연계! (대안: MRT 2정거장 QSNCC점 / 센트럴월드 1F)', img: './images/food_arabica_bkk.jpg', jump: { region: 'bangkok', type: 'spot', id: 'b12' } },
       { day: 'Day 4 저녁 (2/1 월)', name: '반탓텅 거리 (Elvis Suki · June Pang · 능놈누아)', menu: '수키 · 숯불 토스트 · 우유 디저트', note: 'QueQ 원격 대기 필수 (또는 랭커스터 MRT 1정거장 라마9·조드페어)', img: './images/spot_banthat_thong.jpg', jump: { region: 'bangkok', type: 'spot', id: 'b4' } },
       { day: 'Day 5 점심 (2/2 화)', name: 'Thong Smith (EmQuartier 7F)', menu: '와규 보트누들(맵기 1단계) · 돼지껍질 튀김', note: '⚠️ EmSphere는 샤브샤브! 보트누들은 EmQuartier 7F', img: './images/food_thong_smith.jpg', jump: { region: 'bangkok', type: 'spot', id: 'b2' } }
     ];
@@ -3045,6 +3078,7 @@
         'day-2': [
           { src: './images/spot_phraya_nakhon.jpg', caption: '프라야 나콘 동굴 (10:30~11:30 빛 기둥)' },
           { src: './images/food_aowtakiab.jpg', caption: '아오타끼압 시푸드 해변 점심' },
+          { src: './images/food_yenjai_cafe.jpg', caption: '🍧 필수 · 옌짜이 카페 실타래 빙수' },
           { src: './images/hotel_kaset_poolaccess1.jpg', caption: '📌 예약 룸 · 더 카셋 풀억세스룸 침실' },
           { src: './images/hotel_kaset_poolaccess2.jpg', caption: '📌 예약 룸 · 더 카셋 풀억세스 수영장' },
           { src: './images/food_andreas.jpg', caption: '안드레아스 화덕피자 저녁' },
@@ -3059,6 +3093,7 @@
         'day-2': [
           { src: './images/spot_phraya_nakhon.jpg', caption: '프라야 나콘 동굴 빛 기둥' },
           { src: './images/food_aowtakiab.jpg', caption: '아오타끼압 시푸드 점심' },
+          { src: './images/food_yenjai_cafe.jpg', caption: '🍧 필수 · 옌짜이 카페 실타래 빙수' },
           { src: './images/hotel_nh_huahin.jpg', caption: 'NH 후아힌 풀장 휴식' },
           { src: './images/food_andreas.jpg', caption: '안드레아스 저녁' },
           { src: './images/spot_cicada_market.jpg', caption: '시카다 야시장' }
@@ -3077,7 +3112,7 @@
           { src: './images/spot_tham_khao_luang.jpg', caption: '탐 카오 루앙 동굴 (09:30~11:00 빛 기둥)' },
           { src: './images/hotel_lancaster.jpg', caption: '📌 예약 룸 · 랭커스터 패밀리룸 침실 2개' },
           { src: './images/hotel_lancaster_family2.jpg', caption: '📌 예약 룸 · 랭커스터 패밀리룸 거실·트윈' },
-          { src: './images/hotel_lancaster_pool.jpg', caption: '랭커스터 방콕 5성급 루프탑 수영장' },
+          { src: './images/food_arabica_bkk.jpg', caption: '☕ 필수 · % Arabica 응 커피 (엠파이어 타워 55F)' },
           { src: './images/spot_banthat_thong.jpg', caption: '반탓텅 먹자골목 저녁' }
         ],
         'day-5': [
