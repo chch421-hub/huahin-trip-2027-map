@@ -219,17 +219,17 @@
     <section id="panel-visual" class="hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-base sm:text-lg font-bold">📸 사진으로 보는 여행 가이드 (30곳)</h2>
+          <h2 class="text-base sm:text-lg font-bold">📸 사진으로 보는 여행 가이드 (33곳)</h2>
           <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-            <b>예약 숙소 3곳(예약 객실 사진 포함)</b> + 대안 숙소 5곳 · 관광지·네일 11곳 · 맛집·카페 11곳 — 사진을 누르면 크게 볼 수 있어요
+            <b>예약 숙소 3곳(예약 객실 사진 포함)</b> + 대안 숙소 5곳 · 관광지·네일 11곳 · 맛집·카페 14곳 — 사진을 누르면 크게 볼 수 있어요
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-          <button onclick="setVisualFilter('all')" data-vfilter="all" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">전체(30)</button>
+          <button onclick="setVisualFilter('all')" data-vfilter="all" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">전체(33)</button>
           <button onclick="setVisualFilter('booked')" data-vfilter="booked" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">📌 예약 숙소(3)</button>
           <button onclick="setVisualFilter('hotel')" data-vfilter="hotel" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">🏨 호텔(8)</button>
           <button onclick="setVisualFilter('spot')" data-vfilter="spot" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">⭐ 관광지·네일(11)</button>
-          <button onclick="setVisualFilter('food')" data-vfilter="food" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">🍽️ 맛집·카페(11)</button>
+          <button onclick="setVisualFilter('food')" data-vfilter="food" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">🍽️ 맛집·카페(14)</button>
         </div>
       </div>
       <div id="visual-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -815,6 +815,22 @@
             meta: '월~토 09:00–19:00 (일 휴무!) · 구글 ★4.9(206+) · 마켓빌리지 차 2분(550m)',
             desc: '위생·실력·가성비 모두 호평인 후아힌 대표 네일샵! TPO-free 고급 젤(Gelish/GellyFit) 손 젤네일 400 THB(약 1.6만 원), 큐티클+젤 600 THB, 타샵 제거 100 THB.',
             reason: 'Day 2 옌짜이 카페(마켓 빌리지 2F)에서 차 2분·더 카셋 가는 길목이라 동선이 완벽합니다! 일요일 휴무라 토요일(1/30) 방문이 딱 맞아요(Fresha 사전 예약 권장 · 초가성비 대안: 마켓빌리지 도보 1분 Dharun Nail).' },
+          { id: 's19', name: '🌿 로우하우스 카페 (Row Hou8e)', query: 'Row Hou8e Cafe Hua Hin 106', badge: '추천 카페 · 포레스트 감성', lat: 12.5418, lng: 99.9628,
+            meta: '매일 08:30–17:40 · 구글 ★4.6(817+) · 무료 전용 주차 · 더 카셋 차 5~7분',
+            desc: '블루포트·더 카셋 인근(Soi 106) 초록 포레스트 감성 카페! 시그니처 RowHouse 커피, 그린티 민트칩, 브라우니 퀄리티가 좋고 가격도 합리적이에요.',
+            reason: '더 카셋에서 차 5~7분 초근접 + 무료 주차 가능! Day 3 낮에 마사지나 브런치 전후 가볍게 들르기 가장 알짜인 카페입니다.' },
+          { id: 's20', name: '☕ 드립 림 레이 (Drip Rim Lay)', query: 'Drip Rim Lay Hua Hin', badge: '추천 카페 · 해변 핸드드립', lat: 12.5632, lng: 99.9622,
+            meta: '매일 07:00–16:00 (오후 4시 마감) · 구글 ★4.3(1,081+) · Soi 67 해변 앞',
+            desc: '베란다 로지 앞 백사장 바로 위에 자리한 후아힌 대표 스페셜티 핸드드립 커피 성지! 파도 소리 들으며 마시는 모닝 드립 커피가 일품입니다.',
+            reason: '커피 좋아하시면 Day 3 오전~낮 추천! 단 16시 마감이 빠르고 골목 주차가 좁으니 오전 시간대 방문이 좋아요.' },
+          { id: 's21', name: '🍽️ 후아힌 키친 (HuaHin Kitchen)', query: 'HuaHin Kitchen 254/14 Phet Kasem Rd', badge: '참고 대안 · 로컬 태국식', lat: 12.5542, lng: 99.9608,
+            meta: '매일 10:00–22:00 · 구글 ★4.4(675+) · 에어컨 실내석 · 카니타 네일 맞은편',
+            desc: 'La Casita 콘도 바로 옆 가성비 로컬 태국 식당! 소프트쉘크랩, 그린커리, 생새우회가 인기고 음식 나오는 속도가 빨라요(500 THB 미만 현금).',
+            reason: 'Day 2 카니타 네일 바로 맞은편이라 네일 전후 가벼운 식사 대안으로 좋아요. (야외 대형 축구 스크린·도로변이라 실내 에어컨석 권장)' },
+          { id: 's22', name: '🍲 한미원 (Hanmiwon 한식)', query: 'Hanmiwon Korean Restaurant Hua Hin', badge: '비상 카드 · 후아힌 한식당', lat: 12.5612, lng: 99.9605,
+            meta: '매일 11:30–21:00 · 구글 ★4.7(104+) · 마켓빌리지 인근 (Soi 86)',
+            desc: '후아힌에서 현지인·한국인 모두 평점이 높은 정통 한식당! 반찬·샐러드바가 푸짐하고 찌개류·삼겹살 구이 퀄리티가 깔끔해요.',
+            reason: '태국 음식이 잠깐 물리거나 얼큰한 국물이 당길 때 꺼내 쓸 든든한 비상 카드! 마켓빌리지·카니타 네일 근처라 접근성도 좋습니다.' },
           { id: 's13', name: '💎 브엉 부아 연꽃 습지', query: 'Bueng Bua Wood Boardwalk Sam Roi Yot', badge: '숨겨진 보석 · 습지 데크', hiddenGem: true, lat: 12.1680, lng: 99.9140,
             meta: '매일 08:30–16:30 · 프라야 나콘 동굴 당일 입장권 무료 재사용',
             desc: '삼로이욧 국립공원 서쪽 석회암 산자락 아래 펼쳐진 태국 최대 연꽃 습지 나무 데크길(나룻배 투어 가능).',
@@ -2347,6 +2363,9 @@
       'huahin:spot:s18': [{ src: './images/food_yenjai_cafe.jpg', caption: '🍧 옌짜이 카페 · 시그니처 실타래 빙수 (Day 2 필수)' }],
       'huahin:spot:s13': [{ src: './images/spot_samroiyot.jpg', caption: '💎 브엉 부아 연꽃 습지 (삼로이욧)' }],
       'huahin:spot:s17': [{ src: './images/spot_kanita_nail.jpg', caption: '💅 카니타 네일 라운지 · 젤네일 400~600 THB (Day 2 필수)' }],
+      'huahin:spot:s19': [{ src: './images/food_rowhou8e.jpg', caption: '🌿 로우하우스 카페 (Row Hou8e · Soi 106)' }],
+      'huahin:spot:s20': [{ src: './images/food_drip_rim_lay.jpg', caption: '☕ 드립 림 레이 · 해변 핸드드립 커피 (07:00~16:00)' }],
+      'huahin:spot:s21': [{ src: './images/food_huahin_kitchen.jpg', caption: '🍽️ 후아힌 키친 · 가성비 로컬 태국식' }],
       'bangkok:spot:b2': [
         { src: './images/spot_emsphere.jpg',    caption: '🛍️ 엠스피어 · 프롬퐁' },
         { src: './images/food_thong_smith.jpg', caption: '🍜 엠쿼티어 7F 통스미스 보트누들' }
@@ -3254,6 +3273,33 @@
         tip: '💅 Day 2 옌짜이(마켓빌리지 2F) 직후 차 2분 동선! Fresha 사전 예약 권장 (초가성비 대안: 마켓빌리지 도보 1분 Dharun Nail)',
         mapJump: { region: 'huahin', type: 'spot', id: 's17' },
         gmap: 'https://www.google.com/maps/search/?api=1&query=Kanita+Nail+Facial+Lounge+Hua+Hin'
+      },
+      {
+        cat: 'food', badge: '추천 카페 · 더 카셋 차 5분', badgeCls: 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30',
+        name: '🌿 로우하우스 카페 (Row Hou8e Cafe)', img: './images/food_rowhou8e.jpg',
+        meta: '매일 08:30–17:40 · 구글 ★4.6(817+) · 무료 전용 주차 · Soi 106',
+        desc: '블루포트·더 카셋 근처 초록 포레스트 감성 카페! 시그니처 RowHouse 커피와 브라우니·디저트가 맛있고 가격도 합리적입니다.',
+        tip: '☕ Day 3 낮 마사지·브런치 전후 가볍게 들르기 최고 (유튜브 후아힌 맛집 추천)',
+        mapJump: { region: 'huahin', type: 'spot', id: 's19' },
+        gmap: 'https://www.google.com/maps/search/?api=1&query=Row+Hou8e+Cafe+Hua+Hin+106'
+      },
+      {
+        cat: 'food', badge: '추천 카페 · 해변 핸드드립', badgeCls: 'bg-sky-500/15 text-sky-700 border-sky-500/30',
+        name: '☕ 드립 림 레이 (Drip Rim Lay)', img: './images/food_drip_rim_lay.jpg',
+        meta: '매일 07:00–16:00 (16시 마감) · 구글 ★4.3(1,081+) · Soi 67 해변 앞',
+        desc: '백사장 바로 앞 파도 소리를 들으며 마시는 후아힌 대표 스페셜티 핸드드립 커피 성지! 커피 애호가라면 꼭 들를 만한 곳입니다.',
+        tip: '⏰ 오후 4시 마감·골목 주차 협소 → Day 3 오전~낮 모닝커피 추천',
+        mapJump: { region: 'huahin', type: 'spot', id: 's20' },
+        gmap: 'https://www.google.com/maps/search/?api=1&query=Drip+Rim+Lay+Hua+Hin'
+      },
+      {
+        cat: 'food', badge: '참고 대안 · 카니타 네일 맞은편', badgeCls: 'bg-amber-500/15 text-amber-800 border-amber-500/30',
+        name: '🍽️ 후아힌 키친 (HuaHin Kitchen)', img: './images/food_huahin_kitchen.jpg',
+        meta: '매일 10:00–22:00 · 구글 ★4.4(675+) · 에어컨 실내석 · 500THB↓ 현금',
+        desc: '소프트쉘크랩·그린커리·생새우회가 맛있는 가성비 로컬 태국 식당. Day 2 카니타 네일 바로 맞은편이라 가벼운 식사 대안으로 편해요.',
+        tip: '💡 야외 대형 축구 스크린·도로변 소음 있어 실내 에어컨석 이용 권장 (인근 한식 비상카드: 🍲 한미원)',
+        mapJump: { region: 'huahin', type: 'spot', id: 's21' },
+        gmap: 'https://www.google.com/maps/search/?api=1&query=HuaHin+Kitchen+254+14+Phet+Kasem'
       }
     ];
 
@@ -3301,9 +3347,9 @@
         color: 'purple',
         rows: [
           { t: '08:30~11:30', what: '늦잠 · 더 카셋 후아힌 조식 · 풀억세스룸 바로 앞 수영장 휴식', tip: '선데이 브런치 선택 시 조식은 커피·과일만 가볍게! 넓은 무료 주차장에서 바로 출발할 수 있어요.' },
-          { t: '12:00~14:30', what: '[낮 택 1] ★A안: McFarland House 선데이 브런치 / B안: 프란부리 맹그로브 숲 + 1d+ Day Artist', tip: 'A안: 하얏트 해변 목조 파빌리온 라이브 브런치(+66-32-511-234 예약). B안: 더 카셋에서 남쪽 프란부리 방향 드라이브가 가까워 동선 좋아요!' },
+          { t: '12:00~14:30', what: '[낮 택 1] ★A안: McFarland House 선데이 브런치 / B안: 프란부리 맹그로브 숲 + 1d+ Day Artist', tip: 'A안: 하얏트 해변 목조 파빌리온 라이브 브런치(+66-32-511-234 예약). B안: 더 카셋에서 남쪽 프란부리 방향 드라이브가 가까워 동선 좋아요! (커피만 가볍게 원하면 🌿 로우하우스 카페[차 5분·무료주차] 또는 ☕ 드립 림 레이[해변 핸드드립·16시 마감] 추천)' },
           { t: '15:00~17:00', what: '[마사지 90~120분] Let\'s Relax Soi 100 또는 KINN Retreat', tip: '더 카셋에서 차 10분 거리, 전용 주차, 깔끔·정숙. (4인 동시 1~2주 전 사전 예약 권장)' },
-          { t: '17:30~20:00', what: '[저녁] 낮 A안 시 ★Ko Mark(꼬막)/반꼬 · 낮 B안 시 ★Oceanside 선셋 디너', tip: '꼬막 본점 에어컨 홀은 2~4주 전 예약 필수(+66-98-241-6996). 반쿤포는 20시 이후 라이브 소음 심해 패스.' },
+          { t: '17:30~20:00', what: '[저녁] 낮 A안 시 ★Ko Mark(꼬막)/반꼬 · 낮 B안 시 ★Oceanside 선셋 디너', tip: '꼬막 본점 에어컨 홀은 2~4주 전 예약 필수(+66-98-241-6996). 반쿤포는 20시 이후 라이브 소음 심해 패스. (로컬 대안: 후아힌 키친 / 한식 비상카드: 🍲 한미원)' },
           { t: '20:15~21:15', what: '블루포트 몰 마트 쇼핑 & 짐 정리', tip: '블루포트 지하 고메마켓에서 간식·선물 장보기. 다음 날 07:30 조식 · 08:20 출발 대비 일찍 취침.' }
         ]
       },
