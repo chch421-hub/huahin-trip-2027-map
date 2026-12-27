@@ -1672,15 +1672,20 @@
       const img = document.getElementById('lightbox-img');
       const cap = document.getElementById('lightbox-caption');
       if (!lb || !img) return;
+      if (lb.parentElement !== document.body) {
+        document.body.appendChild(lb);
+      }
       img.src = src;
       img.alt = caption || '';
       if (cap) cap.textContent = caption || '';
       lb.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     }
 
     function closePhotoLightbox() {
       const lb = document.getElementById('photo-lightbox');
       if (lb) lb.classList.add('hidden');
+      document.body.style.overflow = '';
     }
 
     function photoStripHtml(photos, compact) {
