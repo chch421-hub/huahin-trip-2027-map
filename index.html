@@ -89,6 +89,9 @@
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 min-w-0">
         <button data-filter="all" onclick="setFilter('all')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">전체</button>
         <button data-filter="booked" onclick="setFilter('booked')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">📌 예약 숙소</button>
+        <button id="btn-hide-unbooked" onclick="toggleHideUnbooked()" class="px-2.5 py-1.5 rounded-full text-xs font-semibold border whitespace-nowrap shrink-0 transition-colors">
+          🙈 미예약 숙소 숨기기
+        </button>
         <button data-filter="pick" onclick="setFilter('pick')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">🟢 추천</button>
         <button data-filter="budget10" onclick="setFilter('budget10')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">💸 10만원대</button>
         <button data-filter="caution" onclick="setFilter('caution')" class="filter-btn px-2.5 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap shrink-0">🟡 주의</button>
@@ -120,6 +123,18 @@
             <button type="button" onclick="resetMapView()" aria-label="지도 초기화" title="지도 위치·배율 초기화" class="w-8 h-7 flex items-center justify-center text-xs font-bold border-l border-[var(--border)] hover:bg-[var(--accent)]">↺</button>
           </div>
         </div>
+
+        <!-- Day-by-Day Route Arrow Bar -->
+        <div class="px-2.5 py-1.5 border-b border-[var(--border)] bg-[var(--background)]/60 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <span class="text-[11px] font-bold text-[var(--muted-foreground)] whitespace-nowrap shrink-0">🧭 동선:</span>
+          <button type="button" data-route="" onclick="setActiveRoute(null)" class="route-btn px-2 py-1 rounded-md text-[11px] font-semibold border whitespace-nowrap shrink-0">끄기</button>
+          <button type="button" data-route="day1" onclick="setActiveRoute('day1')" class="route-btn px-2 py-1 rounded-md text-[11px] font-semibold border whitespace-nowrap shrink-0">Day 1</button>
+          <button type="button" data-route="day2" onclick="setActiveRoute('day2')" class="route-btn px-2 py-1 rounded-md text-[11px] font-semibold border whitespace-nowrap shrink-0">Day 2</button>
+          <button type="button" data-route="day3" onclick="setActiveRoute('day3')" class="route-btn px-2 py-1 rounded-md text-[11px] font-semibold border whitespace-nowrap shrink-0">Day 3</button>
+          <button type="button" data-route="day4" onclick="setActiveRoute('day4')" class="route-btn px-2 py-1 rounded-md text-[11px] font-semibold border whitespace-nowrap shrink-0">Day 4</button>
+          <button type="button" data-route="day5" onclick="setActiveRoute('day5')" class="route-btn px-2 py-1 rounded-md text-[11px] font-semibold border whitespace-nowrap shrink-0">Day 5</button>
+        </div>
+        <div id="route-summary" class="hidden px-2.5 py-1.5 border-b border-[var(--border)] bg-sky-50/70 dark:bg-sky-950/30 text-[11px] flex items-center gap-1 overflow-x-auto no-scrollbar"></div>
 
         <!-- Responsive 1:1 Pixel SVG Container -->
         <div id="map-container" class="relative w-full h-[370px] sm:h-[480px] lg:h-[540px] overflow-hidden" style="touch-action:none;overscroll-behavior:contain;">
@@ -792,10 +807,10 @@
             meta: '상시 개방(무료) · 카오따오 절벽사원·저수지 인접 · 무료 주차',
             desc: '후아힌 남부 카오따오 만의 아담하고 물 맑은 숨은 해변. 바로 옆 바다 절벽 위 왓 탐 카오따오 사원과 저수지 산책로 연계.',
             reason: '태사랑 고수들이 꼽는 "시내 해변보다 훨씬 한적하고 예쁜" 렌터카 전용 힐링 스팟! 소음 없이 바다 감상하기 최고.' },
-          { id: 's12', name: '🍧 옌짜이 카페 (Yenjai Cafe)', query: 'Yenjai Cafe Hua Hin', badge: 'Day 2 필수 · 실타래 빙수', lat: 12.5768, lng: 99.9562,
-            meta: '매일 11:00–21:00 (라스트오더 20:30) · 구글 ★4.8(765+) · 2호점 마켓빌리지 2F',
+          { id: 's18', name: '🍧 옌짜이 카페 (Yenjai Cafe)', query: 'Yenjai Cafe Hua Hin', badge: 'Day 2 필수 · 실타래 빙수', lat: 12.5597, lng: 99.9612,
+            meta: '매일 11:00–21:00 (라스트오더 20:30) · 구글 ★4.8(765+) · 마켓빌리지 2F / 냅케핫 본점',
             desc: '후아힌에서 빙수로 가장 유명한 로컬 디저트 카페! 타이티·핑크밀크 실타래 빙수, 홋카이도 딸기·말차 빙수, 망고 토스트가 시그니처.',
-            reason: 'Day 2 프라야 나콘 동굴 등산 후 더위 식히기 딱 좋아요! 본점(냅케핫 길)은 도로변 주차, 렌터카 편한 주차는 마켓 빌리지 2층 지점 추천(더 카셋 차 8분).' },
+            reason: 'Day 2 프라야 나콘 동굴 등산 후 더위 식히기 딱 좋아요! 마켓 빌리지 2층 지점은 대형 무료 주차장 + 바로 옆 카니타 네일 동선까지 완벽(본점은 49/7 Naebkehad Rd).' },
           { id: 's17', name: '💅 카니타 네일 라운지 (Kanita Nail)', query: 'Kanita Nail Facial Lounge Hua Hin', badge: 'Day 2 필수 · 가성비 네일', lat: 12.5548, lng: 99.9615,
             meta: '월~토 09:00–19:00 (일 휴무!) · 구글 ★4.9(206+) · 마켓빌리지 차 2분(550m)',
             desc: '위생·실력·가성비 모두 호평인 후아힌 대표 네일샵! TPO-free 고급 젤(Gelish/GellyFit) 손 젤네일 400 THB(약 1.6만 원), 큐티클+젤 600 THB, 타샵 제거 100 THB.',
@@ -1121,9 +1136,62 @@
       reject:  { color: '#ef4444', badge: 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/30', label: '탈락' }
     };
 
+    const DAY_ROUTES = {
+      day1: {
+        key: 'day1', label: 'Day 1 (1/29 금)', region: 'huahin', color: '#0284c7',
+        stops: [
+          { label: '방콕 남하 진입', lat: 12.6950, lng: 99.9480 },
+          { label: '더그린비치 체크인', type: 'hotel', id: 18 }
+        ]
+      },
+      day2: {
+        key: 'day2', label: 'Day 2 (1/30 토)', region: 'huahin', color: '#059669',
+        stops: [
+          { label: '더그린비치 출발', type: 'hotel', id: 18 },
+          { label: '프라야 나콘 동굴', type: 'spot', id: 's12' },
+          { label: '아오타끼압 점심', type: 'spot', id: 's7' },
+          { label: '옌짜이 빙수', type: 'spot', id: 's18' },
+          { label: '카니타 네일', type: 'spot', id: 's17' },
+          { label: '더 카셋 체크인', type: 'hotel', id: 15 },
+          { label: '시카다·저녁', type: 'spot', id: 's6' }
+        ]
+      },
+      day3: {
+        key: 'day3', label: 'Day 3 (1/31 일)', region: 'huahin', color: '#7c3aed',
+        stops: [
+          { label: '더 카셋 풀억세스', type: 'hotel', id: 15 },
+          { label: '남부 드라이브', type: 'spot', id: 's10' },
+          { label: '꼬막 저녁', type: 'spot', id: 's2' },
+          { label: '블루포트 쇼핑', type: 'spot', id: 's5' },
+          { label: '더 카셋 복귀', type: 'hotel', id: 15 }
+        ]
+      },
+      day4: {
+        key: 'day4', label: 'Day 4 (2/1 월)', region: 'bangkok', color: '#d97706',
+        stops: [
+          { label: '랭커스터 체크인', type: 'hotel', id: 14 },
+          { label: '% Arabica (55F)', type: 'spot', id: 'b12' },
+          { label: '반탓텅 저녁', type: 'spot', id: 'b4' },
+          { label: '랭커스터 복귀', type: 'hotel', id: 14 }
+        ]
+      },
+      day5: {
+        key: 'day5', label: 'Day 5 (2/2 화)', region: 'bangkok', color: '#e11d48',
+        stops: [
+          { label: '랭커스터 체크아웃', type: 'hotel', id: 14 },
+          { label: 'EmSphere·통스미스', type: 'spot', id: 'b2' },
+          { label: '터미널21 마사지', type: 'spot', id: 'b3' },
+          { label: '랭커스터 짐 픽업', type: 'hotel', id: 14 },
+          { label: '수완나품 공항', type: 'spot', id: 'b1' }
+        ]
+      }
+    };
+
     let state = {
       region: 'huahin',
       filter: 'all',
+      hideUnbooked: false,
+      activeRoute: null,
       showSpots: true,
       showMrt: true,
       activePreset: 'overview',
@@ -1218,8 +1286,25 @@
       };
     }
 
+    function resolveRouteStops(route) {
+      if (!route) return [];
+      const reg = DATA[route.region];
+      return route.stops.map((st, idx) => {
+        let lat = st.lat, lng = st.lng;
+        if (st.type === 'hotel') {
+          const h = reg.hotels.find(x => x.id === st.id);
+          if (h) { lat = h.lat; lng = h.lng; }
+        } else if (st.type === 'spot') {
+          const s = reg.landmarks.find(x => x.id === st.id);
+          if (s) { lat = s.lat; lng = s.lng; }
+        }
+        return { ...st, step: idx + 1, lat, lng };
+      }).filter(x => typeof x.lat === 'number' && typeof x.lng === 'number');
+    }
+
     function visibleHotels() {
       return DATA[state.region].hotels.filter(h => {
+        if (state.hideUnbooked && !h.booked) return false;
         if (state.filter === 'all') return true;
         if (state.filter === 'booked') return !!h.booked;
         if (state.filter === 'budget10') return !!h.budget10;
@@ -1231,6 +1316,9 @@
       resetGestures();
       state.region = region;
       state.filter = 'all';
+      if (state.activeRoute && DAY_ROUTES[state.activeRoute] && DAY_ROUTES[state.activeRoute].region !== region) {
+        state.activeRoute = null;
+      }
       if (state.listTab === 'mrt' && region !== 'bangkok') state.listTab = 'hotel';
       const defaultPreset = region === 'bangkok' ? 'city' : 'overview';
       state.activePreset = defaultPreset;
@@ -1243,6 +1331,9 @@
 
     function setFilter(f) {
       state.filter = f;
+      if (f !== 'all' && f !== 'booked') {
+        state.hideUnbooked = false;
+      }
       const vis = visibleHotels();
       if (state.selected.type === 'hotel' && vis.length && !vis.some(h => h.id === state.selected.id)) {
         state.selected = { type: 'hotel', id: vis[0].id };
@@ -1254,6 +1345,61 @@
           state.activePreset = targetPreset;
           state.bounds = sanitizeBounds({ ...p.bounds }, state.region);
         }
+      }
+      renderAll();
+    }
+
+    function toggleHideUnbooked() {
+      state.hideUnbooked = !state.hideUnbooked;
+      if (state.hideUnbooked && state.filter !== 'all' && state.filter !== 'booked') {
+        state.filter = 'all';
+      }
+      const vis = visibleHotels();
+      if (state.selected.type === 'hotel' && vis.length && !vis.some(h => h.id === state.selected.id)) {
+        state.selected = { type: 'hotel', id: vis[0].id };
+      }
+      renderAll();
+    }
+
+    function setActiveRoute(routeKey) {
+      resetGestures();
+      if (!routeKey || state.activeRoute === routeKey) {
+        state.activeRoute = null;
+        renderControls();
+        renderMap();
+        return;
+      }
+      const route = DAY_ROUTES[routeKey];
+      if (!route) return;
+      if (state.region !== route.region) {
+        state.region = route.region;
+        state.filter = 'all';
+        if (state.listTab === 'mrt' && route.region !== 'bangkok') state.listTab = 'hotel';
+      }
+      state.activeRoute = routeKey;
+      state.showSpots = true;
+      state.activePreset = 'custom';
+      const stops = resolveRouteStops(route);
+      if (stops.length >= 2) {
+        let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
+        stops.forEach(s => {
+          if (s.lat < minLat) minLat = s.lat;
+          if (s.lat > maxLat) maxLat = s.lat;
+          if (s.lng < minLng) minLng = s.lng;
+          if (s.lng > maxLng) maxLng = s.lng;
+        });
+        const padLat = Math.max((maxLat - minLat) * 0.22, 0.015);
+        const padLng = Math.max((maxLng - minLng) * 0.22, 0.018);
+        state.bounds = sanitizeBounds({
+          minLat: minLat - padLat,
+          maxLat: maxLat + padLat,
+          minLng: minLng - padLng,
+          maxLng: maxLng + padLng
+        }, state.region);
+      }
+      const firstClickable = stops.find(s => s.type);
+      if (firstClickable) {
+        state.selected = { type: firstClickable.type, id: firstClickable.id };
       }
       renderAll();
     }
@@ -1447,6 +1593,55 @@
         }`;
       });
       syncRoomButtons();
+
+      const hideBtn = document.getElementById('btn-hide-unbooked');
+      if (hideBtn) {
+        hideBtn.textContent = state.hideUnbooked ? '📌 예약 숙소만 표시중' : '🙈 미예약 숙소 숨기기';
+        hideBtn.className = `px-2.5 py-1.5 rounded-full text-xs font-semibold border whitespace-nowrap shrink-0 transition-colors ${
+          state.hideUnbooked
+            ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+            : 'bg-[var(--card)] text-blue-700 dark:text-blue-300 border-blue-300 dark:border-blue-700 hover:bg-blue-50'
+        }`;
+      }
+
+      document.querySelectorAll('.route-btn').forEach(btn => {
+        const key = btn.dataset.route || null;
+        const active = state.activeRoute === key;
+        const route = key ? DAY_ROUTES[key] : null;
+        if (active && route) {
+          btn.style.background = route.color;
+          btn.style.borderColor = route.color;
+          btn.style.color = '#ffffff';
+          btn.className = 'route-btn px-2 py-1 rounded-md text-[11px] font-bold border whitespace-nowrap shrink-0 shadow-sm';
+        } else {
+          btn.style.background = '';
+          btn.style.borderColor = '';
+          btn.style.color = '';
+          btn.className = active
+            ? 'route-btn px-2 py-1 rounded-md text-[11px] font-bold border whitespace-nowrap shrink-0 bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'route-btn px-2 py-1 rounded-md text-[11px] font-semibold border whitespace-nowrap shrink-0 bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]';
+        }
+      });
+
+      const routeSum = document.getElementById('route-summary');
+      if (routeSum) {
+        if (state.activeRoute && DAY_ROUTES[state.activeRoute]) {
+          const rt = DAY_ROUTES[state.activeRoute];
+          const stops = resolveRouteStops(rt);
+          routeSum.classList.remove('hidden');
+          routeSum.innerHTML = `<span class="font-bold shrink-0 mr-1" style="color:${rt.color}">${rt.label}:</span>` +
+            stops.map((st, idx) => {
+              const idArg = typeof st.id === 'string' ? `'${st.id}'` : st.id;
+              const chip = st.type
+                ? `<button type="button" onclick="selectItem('${st.type}',${idArg},true)" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-[var(--border)] font-semibold hover:border-sky-400 whitespace-nowrap shrink-0"><span class="inline-block w-4 h-4 rounded-full text-[10px] font-bold text-white text-center leading-4 mr-1" style="background:${rt.color}">${st.step}</span>${st.label}</button>`
+                : `<span class="px-1.5 py-0.5 rounded bg-white/70 dark:bg-slate-800/70 border border-[var(--border)] text-[var(--muted-foreground)] whitespace-nowrap shrink-0"><span class="inline-block w-4 h-4 rounded-full text-[10px] font-bold text-white text-center leading-4 mr-1" style="background:${rt.color}">${st.step}</span>${st.label}</span>`;
+              return idx < stops.length - 1 ? chip + `<span class="font-bold mx-0.5 shrink-0" style="color:${rt.color}">→</span>` : chip;
+            }).join('');
+        } else {
+          routeSum.classList.add('hidden');
+          routeSum.innerHTML = '';
+        }
+      }
 
       const spotBtn = document.getElementById('btn-spots');
       spotBtn.textContent = state.showSpots ? '⭐ 관광지·맛집 ON' : '⭐ 관광지·맛집 OFF';
@@ -1755,7 +1950,65 @@
         }
       });
 
-      svgEl.innerHTML = parts.join('') + mrtLayer.join('') + spotLayer.join('') + pinLayer.join('') + labelLayer.join('');
+      // Day Route Arrows + Numbered Step Badges
+      const routeLayer = [];
+      const routeBadgeLayer = [];
+      if (state.activeRoute && DAY_ROUTES[state.activeRoute] && DAY_ROUTES[state.activeRoute].region === state.region) {
+        const rt = DAY_ROUTES[state.activeRoute];
+        const stops = resolveRouteStops(rt);
+        const pts = stops.map(s => ({ ...s, ...proj.toXY(s.lat, s.lng) }));
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = pts[i], b = pts[i + 1];
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 4) continue;
+          const mx = (a.x + b.x) / 2;
+          const my = (a.y + b.y) / 2;
+          // Gentle curve offset so round-trip legs don't overlap
+          const curveSign = (i % 2 === 0) ? 1 : -1;
+          const offset = Math.min(28, dist * 0.16) * curveSign;
+          const nx = -dy / dist, ny = dx / dist;
+          const cx = mx + nx * offset;
+          const cy = my + ny * offset;
+          const dPath = `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+          routeLayer.push(`<path d="${dPath}" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" opacity="0.88" />`);
+          routeLayer.push(`<path d="${dPath}" fill="none" stroke="${rt.color}" stroke-width="3" stroke-dasharray="7 4" stroke-linecap="round" />`);
+          // Midpoint directional arrow (t = 0.52 along quadratic Bezier)
+          const t = 0.52;
+          const mt = 1 - t;
+          const ax = mt * mt * a.x + 2 * mt * t * cx + t * t * b.x;
+          const ay = mt * mt * a.y + 2 * mt * t * cy + t * t * b.y;
+          const tx = 2 * mt * (cx - a.x) + 2 * t * (b.x - cx);
+          const ty = 2 * mt * (cy - a.y) + 2 * t * (b.y - cy);
+          const ang = Math.atan2(ty, tx) * 180 / Math.PI;
+          routeLayer.push(`
+            <g transform="translate(${ax.toFixed(1)},${ay.toFixed(1)}) rotate(${ang.toFixed(1)})">
+              <polygon points="8,0 -6,-5.5 -3.5,0 -6,5.5" fill="${rt.color}" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round" />
+            </g>
+          `);
+        }
+        // Step badges (combine numbers if same location visited twice, e.g., "1·4")
+        const badgeGroups = new Map();
+        pts.forEach(p => {
+          const key = `${p.lat.toFixed(4)},${p.lng.toFixed(4)}`;
+          if (!badgeGroups.has(key)) badgeGroups.set(key, { x: p.x, y: p.y, steps: [p.step], label: p.label, type: p.type, id: p.id });
+          else badgeGroups.get(key).steps.push(p.step);
+        });
+        badgeGroups.forEach(g => {
+          if (g.x < -20 || g.x > W + 20 || g.y < -20 || g.y > H + 20) return;
+          const txt = g.steps.join('·');
+          const bw = txt.length > 1 ? 26 : 18;
+          const bx = g.x + 12, by = g.y - 12;
+          routeBadgeLayer.push(`
+            <g class="${g.type ? 'pin-group' : ''}" ${g.type ? `data-pin-type="${g.type}" data-pin-id="${g.id}"` : ''}>
+              <rect x="${(bx - bw/2).toFixed(1)}" y="${(by - 9).toFixed(1)}" width="${bw}" height="18" rx="9" fill="${rt.color}" stroke="#ffffff" stroke-width="2" />
+              <text x="${bx.toFixed(1)}" y="${(by + 3.5).toFixed(1)}" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">${txt}</text>
+            </g>
+          `);
+        });
+      }
+
+      svgEl.innerHTML = parts.join('') + mrtLayer.join('') + routeLayer.join('') + spotLayer.join('') + pinLayer.join('') + labelLayer.join('') + routeBadgeLayer.join('');
     }
 
     function otaButtonsHtml(query, regionKey, sectionLabel) {
@@ -2091,7 +2344,7 @@
         { src: './images/spot_phraya_nakhon.jpg', caption: '✨ 프라야 나콘 동굴 (10:30 빛 기둥)' },
         { src: './images/spot_samroiyot.jpg',     caption: '⛰️ 삼로이욧 국립공원 해안' }
       ],
-      'huahin:spot:s12': [{ src: './images/food_yenjai_cafe.jpg', caption: '🍧 옌짜이 카페 · 시그니처 실타래 빙수 (Day 2 필수)' }],
+      'huahin:spot:s18': [{ src: './images/food_yenjai_cafe.jpg', caption: '🍧 옌짜이 카페 · 시그니처 실타래 빙수 (Day 2 필수)' }],
       'huahin:spot:s13': [{ src: './images/spot_samroiyot.jpg', caption: '💎 브엉 부아 연꽃 습지 (삼로이욧)' }],
       'huahin:spot:s17': [{ src: './images/spot_kanita_nail.jpg', caption: '💅 카니타 네일 라운지 · 젤네일 400~600 THB (Day 2 필수)' }],
       'bangkok:spot:b2': [
@@ -2981,7 +3234,7 @@
         meta: '매일 11:00–21:00 (구글 ★4.8, 리뷰 765+) · 본점 냅케핫 길 / 2호점 마켓빌리지 2F',
         desc: '후아힌 대표 빙수 맛집! 타이티·핑크밀크 실타래 빙수, 홋카이도 딸기·말차 빙수, 망고 토스트가 인기입니다. 동굴 등산 후 시원하게 당 충전하기 최고예요.',
         tip: '🚗 렌터카 편한 주차는 마켓 빌리지 2층 지점(더 카셋 차 8분) / 아기자기한 감성은 본점(49/7 Naebkehad Rd)',
-        mapJump: { region: 'huahin', type: 'spot', id: 's12' },
+        mapJump: { region: 'huahin', type: 'spot', id: 's18' },
         gmap: 'https://www.google.com/maps/search/?api=1&query=Yenjai+Cafe+Hua+Hin'
       },
       {
@@ -3152,7 +3405,7 @@
 
     const MEAL_PLAN_BASE = [
       { day: 'Day 2 점심 (1/30 토)', name: 'Aowtakiab Seafood (아오타끼압 시푸드)', menu: '왕새우 숯불구이 · 순살 푸팟퐁커리 · 게살 오믈렛', note: '동굴→더 카셋 북상 길목(더 카셋 차 5분) · 전용 주차 35~40대', img: './images/food_aowtakiab.jpg', jump: { region: 'huahin', type: 'spot', id: 's7' } },
-      { day: 'Day 2 디저트 ★필수 (1/30 토)', name: '🍧 옌짜이 카페 (Yenjai Cafe)', menu: '타이티·핑크밀크 실타래 빙수 · 딸기·말차 빙수 · 망고 토스트', note: '체크인 전 시원하게 당 충전! 마켓빌리지 2F 주차 편함 / 냅케핫 본점', img: './images/food_yenjai_cafe.jpg', jump: { region: 'huahin', type: 'spot', id: 's12' } },
+      { day: 'Day 2 디저트 ★필수 (1/30 토)', name: '🍧 옌짜이 카페 (Yenjai Cafe)', menu: '타이티·핑크밀크 실타래 빙수 · 딸기·말차 빙수 · 망고 토스트', note: '체크인 전 시원하게 당 충전! 마켓빌리지 2F 주차 편함 / 냅케핫 본점', img: './images/food_yenjai_cafe.jpg', jump: { region: 'huahin', type: 'spot', id: 's18' } },
       { day: 'Day 2 저녁 (1/30 토)', name: 'Trattoria by Andreas + 타마린드/시카다', menu: '장작 화덕피자 · 수제 파스타 → 야시장 꼬치·맥주', note: '더 카셋에서 차 5~7분 · 시카다 도보 1분 · 전화 +66-99-910-1018', img: './images/food_andreas.jpg', jump: { region: 'huahin', type: 'spot', id: 's6' } },
       { day: 'Day 3 낮 (1/31 일)', name: 'McFarland House 선데이 브런치 (또는 1d+ Day Artist)', menu: '일요일 한정 해변 파빌리온 뷔페·라이브 뮤직', note: '하얏트 무료 주차 · 필수 예약 +66-32-511-234', img: './images/food_mcfarland.jpg', gmap: 'https://www.google.com/maps/search/?api=1&query=McFarland+House+Hua+Hin' },
       { day: 'Day 3 저녁 (1/31 일)', name: 'Ko Mark (꼬막) / 반꼬 (또는 Oceanside 선셋)', menu: '농어튀김 · 새우 당면찜 · 맑은 똠얌', note: '본점 2~4주 전 예약 +66-98-241-6996 (반쿤포 소음 패스)', img: './images/food_ko_mark.jpg', jump: { region: 'huahin', type: 'spot', id: 's2' } },
