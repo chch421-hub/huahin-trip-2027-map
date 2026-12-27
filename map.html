@@ -132,6 +132,19 @@
     </div>
   </div>
 
+  <!-- Full-Screen Photo Lightbox -->
+  <div id="photo-lightbox" class="hidden fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-sm flex flex-col items-center justify-center p-4" onclick="if(event.target===this) closePhotoLightbox()">
+    <div class="w-full max-w-3xl space-y-2.5">
+      <div class="flex items-center justify-between gap-2 text-white">
+        <span id="lightbox-caption" class="text-xs sm:text-sm font-bold truncate"></span>
+        <button type="button" onclick="closePhotoLightbox()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white/15 hover:bg-white/25 text-white shrink-0">✕ 닫기</button>
+      </div>
+      <div class="rounded-xl overflow-hidden bg-black/50 border border-white/15 flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto max-w-full object-contain" />
+      </div>
+    </div>
+  </div>
+
   <script>
     const DATA = {
       huahin: {
@@ -1599,6 +1612,109 @@
       `;
     }
 
+    // ===================== MULTI-PHOTO GALLERY & LIGHTBOX (Map + Guide + Itinerary) =====================
+    const ITEM_PHOTOS = {
+      'huahin:hotel:18': [
+        { src: './images/hotel_green_beach_villa1.jpg', caption: '🛏️ 예약 객실: 디럭스 빌라 침실 2개 ①' },
+        { src: './images/hotel_green_beach_villa2.jpg', caption: '🛏️ 예약 객실: 디럭스 빌라 침실 2개 ②' },
+        { src: './images/hotel_green_beach.jpg',        caption: '🏖️ 삼로이욧 해변 리조트 전경' }
+      ],
+      'huahin:hotel:15': [
+        { src: './images/hotel_kaset_poolaccess1.jpg', caption: '🛏️ 예약 객실: 풀억세스룸 침실' },
+        { src: './images/hotel_kaset_poolaccess2.jpg', caption: '🏊 풀억세스 전용 수영장' },
+        { src: './images/hotel_kaset.jpg',             caption: '🌿 더 카셋 리조트 전경' }
+      ],
+      'bangkok:hotel:14': [
+        { src: './images/hotel_lancaster.jpg',         caption: '🛏️ 예약 객실: 패밀리룸 침실 2개 ①' },
+        { src: './images/hotel_lancaster_family2.jpg', caption: '🛏️ 예약 객실: 패밀리룸 침실 2개 ②' },
+        { src: './images/hotel_lancaster_pool.jpg',    caption: '🏊 랭커스터 루프탑 수영장' }
+      ],
+      'huahin:hotel:1': [{ src: './images/hotel_nh_huahin.jpg', caption: '🏨 NH Hua Hin 대안' }],
+      'huahin:hotel:2': [{ src: './images/hotel_loligo.jpg', caption: '🏨 Loligo Resort 대안' }],
+      'huahin:hotel:3': [{ src: './images/hotel_vala.jpg', caption: '🏨 VALA Hua Hin 대안' }],
+      'bangkok:hotel:1': [{ src: './images/hotel_chatrium_sathon.jpg', caption: '🏨 차트리움 사톤 대안' }],
+      'bangkok:hotel:2': [{ src: './images/hotel_somerset_rama9.jpg', caption: '🏨 서머셋 라마9 대안' }],
+      'huahin:spot:s1':  [{ src: './images/food_khrua_huai_sai.jpg', caption: '🍽️ 크루아 후아이 사이' }],
+      'huahin:spot:s2':  [{ src: './images/food_ko_mark.jpg', caption: '🍽️ 꼬막 (Ko Mark)' }],
+      'huahin:spot:s4':  [{ src: './images/spot_huahin_station.jpg', caption: '🚉 후아힌 기차역' }],
+      'huahin:spot:s6':  [
+        { src: './images/spot_cicada_market.jpg', caption: '🌙 시카다 · 타마린드 마켓' },
+        { src: './images/food_andreas.jpg',       caption: '🍕 바로 옆 트라토리아 안드레아스' }
+      ],
+      'huahin:spot:s7':  [{ src: './images/food_aowtakiab.jpg', caption: '🦐 아오타끼압 시푸드' }],
+      'huahin:spot:s12': [
+        { src: './images/spot_phraya_nakhon.jpg', caption: '✨ 프라야 나콘 동굴 (10:30 빛 기둥)' },
+        { src: './images/spot_samroiyot.jpg',     caption: '⛰️ 삼로이욧 국립공원 해안' }
+      ],
+      'huahin:spot:s13': [{ src: './images/spot_samroiyot.jpg', caption: '💎 브엉 부아 연꽃 습지 (삼로이욧)' }],
+      'bangkok:spot:b2': [
+        { src: './images/spot_emsphere.jpg',    caption: '🛍️ 엠스피어 · 프롬퐁' },
+        { src: './images/food_thong_smith.jpg', caption: '🍜 엠쿼티어 7F 통스미스 보트누들' }
+      ],
+      'bangkok:spot:b3': [{ src: './images/spot_terminal21.jpg', caption: '💆 터미널 21 아속' }],
+      'bangkok:spot:b4': [{ src: './images/spot_banthat_thong.jpg', caption: '🍜 반탓텅 먹자골목 야경' }],
+      'bangkok:spot:b8': [{ src: './images/spot_songwat.jpg', caption: '💎 송왓 로드 감성 골목' }],
+      'bangkok:spot:b10': [{ src: './images/spot_benjakitti.jpg', caption: '💎 벤자키티 호수·숲공원' }]
+    };
+
+    function openPhotoLightbox(src, caption) {
+      const lb = document.getElementById('photo-lightbox');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-caption');
+      if (!lb || !img) return;
+      img.src = src;
+      img.alt = caption || '';
+      if (cap) cap.textContent = caption || '';
+      lb.classList.remove('hidden');
+    }
+
+    function closePhotoLightbox() {
+      const lb = document.getElementById('photo-lightbox');
+      if (lb) lb.classList.add('hidden');
+    }
+
+    function photoStripHtml(photos, compact) {
+      if (!photos || !photos.length) return '';
+      if (photos.length === 1) {
+        const p = photos[0];
+        const safeCap = escHtml(p.caption || '');
+        const clickArg = safeCap.replace(/'/g, "\\'");
+        return `
+          <div onclick="openPhotoLightbox('${p.src}','${clickArg}')" class="relative rounded-lg overflow-hidden border border-[var(--border)] bg-slate-100 aspect-[16/9] cursor-zoom-in group">
+            <img src="${p.src}" alt="${safeCap}" loading="lazy" onerror="this.closest('div').style.display='none'" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform" />
+            ${safeCap ? `<span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded bg-slate-900/70 text-white text-[10px] font-semibold backdrop-blur-sm">${safeCap}</span>` : ''}
+            <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-900/60 text-white text-[10px] font-semibold">🔍 크게</span>
+          </div>
+        `;
+      }
+      const wCls = compact ? 'w-[74%] sm:w-[46%]' : 'w-[84%]';
+      return `
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-[10px] text-[var(--muted-foreground)] font-semibold">
+            <span>📸 사진 ${photos.length}장 (옆으로 넘기기 · 터치해 크게 보기)</span>
+          </div>
+          <div class="flex gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-0.5">
+            ${photos.map((p, i) => {
+              const safeCap = escHtml(p.caption || '');
+              const clickArg = safeCap.replace(/'/g, "\\'");
+              return `
+                <div onclick="openPhotoLightbox('${p.src}','${clickArg}')" class="relative ${wCls} shrink-0 snap-start rounded-lg overflow-hidden border border-[var(--border)] bg-slate-100 aspect-[16/10] cursor-zoom-in group">
+                  <img src="${p.src}" alt="${safeCap}" loading="lazy" onerror="this.closest('div').style.display='none'" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform" />
+                  <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-900/65 text-white text-[10px] font-bold">${i + 1}/${photos.length}</span>
+                  ${safeCap ? `<span class="absolute bottom-1.5 left-1.5 right-1.5 px-2 py-0.5 rounded bg-slate-900/70 text-white text-[10px] font-semibold truncate backdrop-blur-sm">${safeCap}</span>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function itemPhotoGalleryHtml(regionKey, type, id) {
+      const photos = ITEM_PHOTOS[`${regionKey}:${type}:${id}`];
+      return photoStripHtml(photos, false);
+    }
+
     function renderDetail() {
       const card = document.getElementById('detail-card');
       const r = DATA[state.region];
@@ -1645,6 +1761,8 @@
               <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold text-white shrink-0 ${isBooked ? 'ring-2 ring-amber-400' : ''}" style="background:${pinColor}">${item.id}</span>
               <h2 class="text-sm font-bold text-[var(--foreground)] leading-snug">${item.name}</h2>
             </div>
+
+            ${itemPhotoGalleryHtml(state.region, 'hotel', item.id)}
 
             <div class="space-y-1.5 text-xs">
               <div class="bg-[var(--background)] rounded-lg p-2.5 border border-[var(--border)] space-y-1.5 leading-relaxed">
@@ -1713,6 +1831,8 @@
             ${iconHtml}
             <h2 class="text-sm font-bold text-[var(--foreground)] leading-snug">${item.name}</h2>
           </div>
+
+          ${!isMrt ? itemPhotoGalleryHtml(state.region, 'spot', item.id) : ''}
 
           ${item.meta ? `<div class="text-xs font-medium ${isGem ? 'text-purple-700 dark:text-purple-300' : 'text-sky-700 dark:text-sky-300'}">🕒 ${item.meta}</div>` : ''}
 

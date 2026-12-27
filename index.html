@@ -178,6 +178,19 @@
       <div id="pin-modal-body"></div>
     </div>
   </div>
+
+  <!-- Full-Screen Photo Lightbox -->
+  <div id="photo-lightbox" class="hidden fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-sm flex flex-col items-center justify-center p-4" onclick="if(event.target===this) closePhotoLightbox()">
+    <div class="w-full max-w-3xl space-y-2.5">
+      <div class="flex items-center justify-between gap-2 text-white">
+        <span id="lightbox-caption" class="text-xs sm:text-sm font-bold truncate"></span>
+        <button type="button" onclick="closePhotoLightbox()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white/15 hover:bg-white/25 text-white shrink-0">✕ 닫기</button>
+      </div>
+      <div class="rounded-xl overflow-hidden bg-black/50 border border-white/15 flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto max-w-full object-contain" />
+      </div>
+    </div>
+  </div>
     </section>
 
     
@@ -185,17 +198,17 @@
     <section id="panel-visual" class="hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-base sm:text-lg font-bold">📸 사진으로 보는 여행 가이드 (23곳)</h2>
+          <h2 class="text-base sm:text-lg font-bold">📸 사진으로 보는 여행 가이드 (27곳)</h2>
           <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
-            <b>예약 숙소 3곳</b> + 대안 숙소 5곳 · 주요 관광지 7곳 · 맛집·카페 8곳 — 카드에서 <b>지도 위치</b>와 <b>구글맵</b>을 바로 열 수 있어요
+            <b>예약 숙소 3곳(예약 객실 사진 포함)</b> + 대안 숙소 5곳 · 관광지 10곳 · 맛집·카페 9곳 — 사진을 누르면 크게 볼 수 있어요
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-          <button onclick="setVisualFilter('all')" data-vfilter="all" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">전체(23)</button>
+          <button onclick="setVisualFilter('all')" data-vfilter="all" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">전체(27)</button>
           <button onclick="setVisualFilter('booked')" data-vfilter="booked" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">📌 예약 숙소(3)</button>
           <button onclick="setVisualFilter('hotel')" data-vfilter="hotel" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">🏨 호텔(8)</button>
-          <button onclick="setVisualFilter('spot')" data-vfilter="spot" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">⭐ 관광지(7)</button>
-          <button onclick="setVisualFilter('food')" data-vfilter="food" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">🍽️ 맛집(8)</button>
+          <button onclick="setVisualFilter('spot')" data-vfilter="spot" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">⭐ 관광지(10)</button>
+          <button onclick="setVisualFilter('food')" data-vfilter="food" class="vfilter-btn px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap">🍽️ 맛집(9)</button>
         </div>
       </div>
       <div id="visual-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -2026,31 +2039,107 @@
       `;
     }
 
-    
+    // ===================== MULTI-PHOTO GALLERY & LIGHTBOX (Map + Guide + Itinerary) =====================
     const ITEM_PHOTOS = {
-      'huahin:hotel:18': './images/hotel_green_beach.jpg',
-      'huahin:hotel:15': './images/hotel_kaset.jpg',
-      'huahin:hotel:1': './images/hotel_nh_huahin.jpg',
-      'huahin:hotel:2': './images/hotel_loligo.jpg',
-      'huahin:hotel:3': './images/hotel_vala.jpg',
-      'huahin:spot:s12': './images/spot_phraya_nakhon.jpg',
-      'huahin:spot:s1': './images/food_khrua_huai_sai.jpg',
-      'huahin:spot:s2': './images/food_ko_mark.jpg',
-      'huahin:spot:s4': './images/spot_huahin_station.jpg',
-      'huahin:spot:s6': './images/spot_cicada_market.jpg',
-      'huahin:spot:s7': './images/food_aowtakiab.jpg',
-      'bangkok:hotel:14': './images/hotel_lancaster.jpg',
-      'bangkok:hotel:1': './images/hotel_chatrium_sathon.jpg',
-      'bangkok:hotel:2': './images/hotel_somerset_rama9.jpg',
-      'bangkok:spot:b2': './images/spot_emsphere.jpg'
+      'huahin:hotel:18': [
+        { src: './images/hotel_green_beach_villa1.jpg', caption: '🛏️ 예약 객실: 디럭스 빌라 침실 2개 ①' },
+        { src: './images/hotel_green_beach_villa2.jpg', caption: '🛏️ 예약 객실: 디럭스 빌라 침실 2개 ②' },
+        { src: './images/hotel_green_beach.jpg',        caption: '🏖️ 삼로이욧 해변 리조트 전경' }
+      ],
+      'huahin:hotel:15': [
+        { src: './images/hotel_kaset_poolaccess1.jpg', caption: '🛏️ 예약 객실: 풀억세스룸 침실' },
+        { src: './images/hotel_kaset_poolaccess2.jpg', caption: '🏊 풀억세스 전용 수영장' },
+        { src: './images/hotel_kaset.jpg',             caption: '🌿 더 카셋 리조트 전경' }
+      ],
+      'bangkok:hotel:14': [
+        { src: './images/hotel_lancaster.jpg',         caption: '🛏️ 예약 객실: 패밀리룸 침실 2개 ①' },
+        { src: './images/hotel_lancaster_family2.jpg', caption: '🛏️ 예약 객실: 패밀리룸 침실 2개 ②' },
+        { src: './images/hotel_lancaster_pool.jpg',    caption: '🏊 랭커스터 루프탑 수영장' }
+      ],
+      'huahin:hotel:1': [{ src: './images/hotel_nh_huahin.jpg', caption: '🏨 NH Hua Hin 대안' }],
+      'huahin:hotel:2': [{ src: './images/hotel_loligo.jpg', caption: '🏨 Loligo Resort 대안' }],
+      'huahin:hotel:3': [{ src: './images/hotel_vala.jpg', caption: '🏨 VALA Hua Hin 대안' }],
+      'bangkok:hotel:1': [{ src: './images/hotel_chatrium_sathon.jpg', caption: '🏨 차트리움 사톤 대안' }],
+      'bangkok:hotel:2': [{ src: './images/hotel_somerset_rama9.jpg', caption: '🏨 서머셋 라마9 대안' }],
+      'huahin:spot:s1':  [{ src: './images/food_khrua_huai_sai.jpg', caption: '🍽️ 크루아 후아이 사이' }],
+      'huahin:spot:s2':  [{ src: './images/food_ko_mark.jpg', caption: '🍽️ 꼬막 (Ko Mark)' }],
+      'huahin:spot:s4':  [{ src: './images/spot_huahin_station.jpg', caption: '🚉 후아힌 기차역' }],
+      'huahin:spot:s6':  [
+        { src: './images/spot_cicada_market.jpg', caption: '🌙 시카다 · 타마린드 마켓' },
+        { src: './images/food_andreas.jpg',       caption: '🍕 바로 옆 트라토리아 안드레아스' }
+      ],
+      'huahin:spot:s7':  [{ src: './images/food_aowtakiab.jpg', caption: '🦐 아오타끼압 시푸드' }],
+      'huahin:spot:s12': [
+        { src: './images/spot_phraya_nakhon.jpg', caption: '✨ 프라야 나콘 동굴 (10:30 빛 기둥)' },
+        { src: './images/spot_samroiyot.jpg',     caption: '⛰️ 삼로이욧 국립공원 해안' }
+      ],
+      'huahin:spot:s13': [{ src: './images/spot_samroiyot.jpg', caption: '💎 브엉 부아 연꽃 습지 (삼로이욧)' }],
+      'bangkok:spot:b2': [
+        { src: './images/spot_emsphere.jpg',    caption: '🛍️ 엠스피어 · 프롬퐁' },
+        { src: './images/food_thong_smith.jpg', caption: '🍜 엠쿼티어 7F 통스미스 보트누들' }
+      ],
+      'bangkok:spot:b3': [{ src: './images/spot_terminal21.jpg', caption: '💆 터미널 21 아속' }],
+      'bangkok:spot:b4': [{ src: './images/spot_banthat_thong.jpg', caption: '🍜 반탓텅 먹자골목 야경' }],
+      'bangkok:spot:b8': [{ src: './images/spot_songwat.jpg', caption: '💎 송왓 로드 감성 골목' }],
+      'bangkok:spot:b10': [{ src: './images/spot_benjakitti.jpg', caption: '💎 벤자키티 호수·숲공원' }]
     };
 
-    function itemPhotoBannerHtml(regionKey, type, id, altText) {
-      const src = ITEM_PHOTOS[`${regionKey}:${type}:${id}`];
-      if (!src) return '';
-      return `<div class="rounded-lg overflow-hidden border border-[var(--border)] bg-slate-100 aspect-[16/9]">
-        <img src="${src}" alt="${altText}" loading="lazy" class="w-full h-full object-cover" />
-      </div>`;
+    function openPhotoLightbox(src, caption) {
+      const lb = document.getElementById('photo-lightbox');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-caption');
+      if (!lb || !img) return;
+      img.src = src;
+      img.alt = caption || '';
+      if (cap) cap.textContent = caption || '';
+      lb.classList.remove('hidden');
+    }
+
+    function closePhotoLightbox() {
+      const lb = document.getElementById('photo-lightbox');
+      if (lb) lb.classList.add('hidden');
+    }
+
+    function photoStripHtml(photos, compact) {
+      if (!photos || !photos.length) return '';
+      if (photos.length === 1) {
+        const p = photos[0];
+        const safeCap = escHtml(p.caption || '');
+        const clickArg = safeCap.replace(/'/g, "\\'");
+        return `
+          <div onclick="openPhotoLightbox('${p.src}','${clickArg}')" class="relative rounded-lg overflow-hidden border border-[var(--border)] bg-slate-100 aspect-[16/9] cursor-zoom-in group">
+            <img src="${p.src}" alt="${safeCap}" loading="lazy" onerror="this.closest('div').style.display='none'" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform" />
+            ${safeCap ? `<span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded bg-slate-900/70 text-white text-[10px] font-semibold backdrop-blur-sm">${safeCap}</span>` : ''}
+            <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-900/60 text-white text-[10px] font-semibold">🔍 크게</span>
+          </div>
+        `;
+      }
+      const wCls = compact ? 'w-[74%] sm:w-[46%]' : 'w-[84%]';
+      return `
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-[10px] text-[var(--muted-foreground)] font-semibold">
+            <span>📸 사진 ${photos.length}장 (옆으로 넘기기 · 터치해 크게 보기)</span>
+          </div>
+          <div class="flex gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-0.5">
+            ${photos.map((p, i) => {
+              const safeCap = escHtml(p.caption || '');
+              const clickArg = safeCap.replace(/'/g, "\\'");
+              return `
+                <div onclick="openPhotoLightbox('${p.src}','${clickArg}')" class="relative ${wCls} shrink-0 snap-start rounded-lg overflow-hidden border border-[var(--border)] bg-slate-100 aspect-[16/10] cursor-zoom-in group">
+                  <img src="${p.src}" alt="${safeCap}" loading="lazy" onerror="this.closest('div').style.display='none'" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform" />
+                  <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-900/65 text-white text-[10px] font-bold">${i + 1}/${photos.length}</span>
+                  ${safeCap ? `<span class="absolute bottom-1.5 left-1.5 right-1.5 px-2 py-0.5 rounded bg-slate-900/70 text-white text-[10px] font-semibold truncate backdrop-blur-sm">${safeCap}</span>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function itemPhotoGalleryHtml(regionKey, type, id) {
+      const photos = ITEM_PHOTOS[`${regionKey}:${type}:${id}`];
+      return photoStripHtml(photos, false);
     }
 
     function renderDetail() {
@@ -2099,7 +2188,8 @@
               <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold text-white shrink-0 ${isBooked ? 'ring-2 ring-amber-400' : ''}" style="background:${pinColor}">${item.id}</span>
               <h2 class="text-sm font-bold text-[var(--foreground)] leading-snug">${item.name}</h2>
             </div>
-            ${itemPhotoBannerHtml(state.region, state.selected.type, item.id, item.name)}
+
+            ${itemPhotoGalleryHtml(state.region, 'hotel', item.id)}
 
             <div class="space-y-1.5 text-xs">
               <div class="bg-[var(--background)] rounded-lg p-2.5 border border-[var(--border)] space-y-1.5 leading-relaxed">
@@ -2168,7 +2258,8 @@
             ${iconHtml}
             <h2 class="text-sm font-bold text-[var(--foreground)] leading-snug">${item.name}</h2>
           </div>
-            ${itemPhotoBannerHtml(state.region, state.selected.type, item.id, item.name)}
+
+          ${!isMrt ? itemPhotoGalleryHtml(state.region, 'spot', item.id) : ''}
 
           ${item.meta ? `<div class="text-xs font-medium ${isGem ? 'text-purple-700 dark:text-purple-300' : 'text-sky-700 dark:text-sky-300'}">🕒 ${item.meta}</div>` : ''}
 
@@ -2536,8 +2627,8 @@
     const VISUAL_ITEMS = [
       // BOOKED HOTELS (3)
       {
-        cat: 'hotel', booked: true, badge: '📌 현재 예약 · Day 1 (1박 · Hotels.com)', badgeCls: 'bg-blue-600 text-white border-blue-600',
-        name: '더그린비치 리조트 (The Green Beach Resort)', img: './images/hotel_green_beach.jpg',
+        cat: 'hotel', booked: true, photoKey: 'huahin:hotel:18', badge: '📌 현재 예약 · Day 1 (1박 · Hotels.com)', badgeCls: 'bg-blue-600 text-white border-blue-600',
+        name: '더그린비치 리조트 (The Green Beach Resort)', img: './images/hotel_green_beach_villa1.jpg',
         meta: '1/29~1/30 (1박) · 디럭스 빌라 침실 2개 · 무료 전용 주차',
         desc: '삼로이욧 해변 바로 앞의 조용한 비치프런트 리조트(구글 ★4.6 · 리뷰 530+). 다음 날 오전 프라야 나콘 동굴(방푸 선착장)까지 차로 15분이라 아침 동선이 가장 여유롭습니다. 무료 자전거 대여·수영장·Long Lay 카페 구비.',
         tip: '⚠️ 프런트 07:00~22:00 운영! 1일 차 공항 출발 후 20시 전 도착 목표, 도로 정체 시 미리 도착 예정 시간을 연락하세요.',
@@ -2545,8 +2636,8 @@
         ota: { query: 'The Green Beach Resort Sam Roi Yot', region: 'huahin' }
       },
       {
-        cat: 'hotel', booked: true, badge: '📌 현재 예약 · Day 2~3 (2박 · 아고다)', badgeCls: 'bg-blue-600 text-white border-blue-600',
-        name: '더 카셋 후아힌 (THE KASET, HUA HIN)', img: './images/hotel_kaset.jpg',
+        cat: 'hotel', booked: true, photoKey: 'huahin:hotel:15', badge: '📌 현재 예약 · Day 2~3 (2박 · 아고다)', badgeCls: 'bg-blue-600 text-white border-blue-600',
+        name: '더 카셋 후아힌 (THE KASET, HUA HIN)', img: './images/hotel_kaset_poolaccess1.jpg',
         meta: '1/30~2/1 (2박) · 풀억세스룸 침실 1개 · 무료 대형 셀프 주차',
         desc: '2024년 전면 리모델링한 수안손 주택가 신축급 리조트(구글 ★4.8 · 청결 9.6). 객실 발코니에서 바로 수영장으로 이어지는 풀억세스룸(42㎡)과 넓은 정원·조식 호평. 아오타끼압 시푸드·시카다 마켓 모두 차 5~7분!',
         tip: '✨ 풀억세스룸 전용 저녁 음료 타임(Sit & Sip 17:30~18:30) 확인 · 반려동물 동반 가능 리조트이므로 반려동물 없는 조용한 구역 요청 권장',
@@ -2554,7 +2645,7 @@
         ota: { query: 'THE KASET HUA HIN', region: 'huahin' }
       },
       {
-        cat: 'hotel', booked: true, badge: '📌 현재 예약 · Day 4 (1박 · Hotels.com)', badgeCls: 'bg-blue-600 text-white border-blue-600',
+        cat: 'hotel', booked: true, photoKey: 'bangkok:hotel:14', badge: '📌 현재 예약 · Day 4 (1박 · Hotels.com)', badgeCls: 'bg-blue-600 text-white border-blue-600',
         name: '랭커스터 방콕 (Lancaster Bangkok)', img: './images/hotel_lancaster.jpg',
         meta: '2/1~2/2 (1박) · 패밀리룸 침실 2개 (56㎡) · 무료 셀프 주차',
         desc: '익스피디아 청결 9.6·직원 9.6·구글 ★4.6의 고평점 5성급 호텔(반려동물 출입 금지). 침실 2개+라운지 패밀리룸, MRT 펫차부리 도보 5~7분(아속·터미널21 1정거장), Budget RCA 렌터카 반납처와 공항 고속도로 램프 초근접!',
@@ -2754,6 +2845,42 @@
         tip: '⚠️ EmSphere는 샤브샤브 매장! 보트누들은 건너편 EmQuartier 7F',
         mapJump: { region: 'bangkok', type: 'spot', id: 'b2' },
         gmap: 'https://www.google.com/maps/search/?api=1&query=Thong+Smith+EmQuartier+Bangkok'
+      },
+      {
+        cat: 'food', badge: 'Day 4 저녁 ★1안 · 방콕 먹자골목', badgeCls: 'bg-orange-500/15 text-orange-800 border-orange-500/30',
+        name: '반탓텅 먹자골목 (Banthat Thong Road)', img: './images/spot_banthat_thong.jpg',
+        meta: '매일 16:00–24:00+ · 랭커스터에서 Grab 15분',
+        desc: '방콕 최고 인기 먹자골목! Elvis Suki(미쉐린 수키), Here Duan(오믈렛), 디저트 June Pang·능놈누아까지 한 거리에서 즐길 수 있어요.',
+        tip: '💡 능놈누아는 QueQ 앱으로 이동 중 미리 원격 대기 걸어두면 편합니다',
+        mapJump: { region: 'bangkok', type: 'spot', id: 'b4' },
+        gmap: 'https://www.google.com/maps/search/?api=1&query=Banthat+Thong+Road+Bangkok'
+      },
+      {
+        cat: 'spot', badge: 'Day 5 마사지·쇼핑 · 랭커스터 MRT 1정거장', badgeCls: 'bg-sky-500/15 text-sky-700 border-sky-500/30',
+        name: '터미널 21 아속 (Terminal 21 Asok)', img: './images/spot_terminal21.jpg',
+        meta: '매일 10:00–22:00 · MRT 수쿰빗·BTS 아속 직결',
+        desc: '랭커스터 방콕에서 MRT 딱 1정거장! 6층 Let\'s Relax 스파와 도보 5분 Health Land Asoke가 있어 출국 전 2시간 마사지 거점으로 완벽합니다.',
+        tip: '💆 2/2 14:30~16:30 4인 동시 마사지 사전 예약 필수',
+        mapJump: { region: 'bangkok', type: 'spot', id: 'b3' },
+        gmap: 'https://www.google.com/maps/search/?api=1&query=Terminal+21+Asok+Bangkok'
+      },
+      {
+        cat: 'spot', badge: '💎 숨겨진 보석 · 감성 골목', badgeCls: 'bg-purple-500/15 text-purple-700 border-purple-500/30',
+        name: '💎 송왓 로드 (Song Wat Road)', img: './images/spot_songwat.jpg',
+        meta: '카페·상점 09:00–19:00 · MRT 왓 망콘 도보 7분',
+        desc: '100년 넘은 옛 무역 창고를 감각적으로 살린 방콕 최고 인기 감성 골목. 차이나타운 옆인데도 한적하고 세련된 분위기라 낮 산책에 딱 좋아요.',
+        tip: '💡 바로 옆 강변 고택 카페 홍 시엥 콩(화~일 영업)과 한 코스로 묶기 좋아요',
+        mapJump: { region: 'bangkok', type: 'spot', id: 'b8' },
+        gmap: 'https://www.google.com/maps/search/?api=1&query=Song+Wat+Road+Bangkok'
+      },
+      {
+        cat: 'spot', badge: '💎 숨겨진 보석 · 도심 숲공원', badgeCls: 'bg-purple-500/15 text-purple-700 border-purple-500/30',
+        name: '💎 벤자키티 숲공원 (Benjakitti Park)', img: './images/spot_benjakitti.jpg',
+        meta: '매일 04:30–22:00 (무료) · 아속·프롬퐁 인근',
+        desc: '넓은 호수와 공중 나무 데크(스카이워크)가 어우러진 도심 힐링 공원. 해 질 녘 고층 빌딩 야경과 노을을 보며 조용히 걷기 최고입니다.',
+        tip: '🌅 17:30~18:30 선셋 산책 추천 · 아속에서 도보 10분',
+        mapJump: { region: 'bangkok', type: 'spot', id: 'b10' },
+        gmap: 'https://www.google.com/maps/search/?api=1&query=Benjakitti+Forest+Park+Bangkok'
       }
     ];
 
@@ -2772,6 +2899,7 @@
           name: '삼로이욧 해변 로컬 저녁 (더그린비치 인근)',
           menu: '삼로이욧 해변 해산물 · 볶음밥 · 리조트 다이닝',
           note: '4h+ 남하 후 더그린비치 체크인(21~22시 마감 주의) 뒤 바로 저녁 휴식',
+          img: './images/hotel_green_beach.jpg',
           jump: { region: 'huahin', type: 'hotel', id: 18 }
         }
       },
@@ -2788,6 +2916,7 @@
           name: 'Khrua Huai Sai (크루아 후아이 사이)',
           menu: '갈릭버터 가리비 · 순살 푸팟퐁커리 · 공깃밥 무료 무한리필',
           note: '후아힌 진입 길목 초대형 주차장 → 식사 후 NH Hua Hin 3박 체크인',
+          img: './images/food_khrua_huai_sai.jpg',
           jump: { region: 'huahin', type: 'spot', id: 's1' }
         }
       }
@@ -2897,14 +3026,67 @@
     ];
 
     const MEAL_PLAN_BASE = [
-      { day: 'Day 2 점심 (1/30 토)', name: 'Aowtakiab Seafood (아오타끼압 시푸드)', menu: '왕새우 숯불구이 · 순살 푸팟퐁커리 · 게살 오믈렛', note: '동굴→더 카셋 북상 길목(더 카셋 차 5분) · 전용 주차 35~40대', jump: { region: 'huahin', type: 'spot', id: 's7' } },
-      { day: 'Day 2 저녁 (1/30 토)', name: 'Trattoria by Andreas + 타마린드/시카다', menu: '장작 화덕피자 · 수제 파스타 → 야시장 꼬치·맥주', note: '더 카셋에서 차 5~7분 · 시카다 도보 1분 · 전화 +66-99-910-1018', jump: { region: 'huahin', type: 'spot', id: 's6' } },
-      { day: 'Day 3 낮 (1/31 일)', name: 'McFarland House 선데이 브런치 (또는 1d+ Day Artist)', menu: '일요일 한정 해변 파빌리온 뷔페·라이브 뮤직', note: '하얏트 무료 주차 · 필수 예약 +66-32-511-234', gmap: 'https://www.google.com/maps/search/?api=1&query=McFarland+House+Hua+Hin' },
-      { day: 'Day 3 저녁 (1/31 일)', name: 'Ko Mark (꼬막) / 반꼬 (또는 Oceanside 선셋)', menu: '농어튀김 · 새우 당면찜 · 맑은 똠얌', note: '본점 2~4주 전 예약 +66-98-241-6996 (반쿤포 소음 패스)', jump: { region: 'huahin', type: 'spot', id: 's2' } },
-      { day: 'Day 4 점심 (2/1 월)', name: 'Pae Yuan (펫차부리 패 유안)', menu: '강새우 구이 · 볶음밥 · 태국 가정식', note: '월요일 정상 영업 · 넓은 주차 (⚠️ Rabieng Rimnam 월 휴무)', gmap: 'https://www.google.com/maps/search/?api=1&query=Pae+Yuan+Phetchaburi' },
-      { day: 'Day 4 저녁 (2/1 월)', name: '반탓텅 거리 (Elvis Suki · June Pang · 능놈누아)', menu: '수키 · 숯불 토스트 · 우유 디저트', note: 'QueQ 원격 대기 필수 (또는 랭커스터 MRT 1정거장 라마9·조드페어)', jump: { region: 'bangkok', type: 'spot', id: 'b4' } },
-      { day: 'Day 5 점심 (2/2 화)', name: 'Thong Smith (EmQuartier 7F)', menu: '와규 보트누들(맵기 1단계) · 돼지껍질 튀김', note: '⚠️ EmSphere는 샤브샤브! 보트누들은 EmQuartier 7F', jump: { region: 'bangkok', type: 'spot', id: 'b2' } }
+      { day: 'Day 2 점심 (1/30 토)', name: 'Aowtakiab Seafood (아오타끼압 시푸드)', menu: '왕새우 숯불구이 · 순살 푸팟퐁커리 · 게살 오믈렛', note: '동굴→더 카셋 북상 길목(더 카셋 차 5분) · 전용 주차 35~40대', img: './images/food_aowtakiab.jpg', jump: { region: 'huahin', type: 'spot', id: 's7' } },
+      { day: 'Day 2 저녁 (1/30 토)', name: 'Trattoria by Andreas + 타마린드/시카다', menu: '장작 화덕피자 · 수제 파스타 → 야시장 꼬치·맥주', note: '더 카셋에서 차 5~7분 · 시카다 도보 1분 · 전화 +66-99-910-1018', img: './images/food_andreas.jpg', jump: { region: 'huahin', type: 'spot', id: 's6' } },
+      { day: 'Day 3 낮 (1/31 일)', name: 'McFarland House 선데이 브런치 (또는 1d+ Day Artist)', menu: '일요일 한정 해변 파빌리온 뷔페·라이브 뮤직', note: '하얏트 무료 주차 · 필수 예약 +66-32-511-234', img: './images/food_mcfarland.jpg', gmap: 'https://www.google.com/maps/search/?api=1&query=McFarland+House+Hua+Hin' },
+      { day: 'Day 3 저녁 (1/31 일)', name: 'Ko Mark (꼬막) / 반꼬 (또는 Oceanside 선셋)', menu: '농어튀김 · 새우 당면찜 · 맑은 똠얌', note: '본점 2~4주 전 예약 +66-98-241-6996 (반쿤포 소음 패스)', img: './images/food_ko_mark.jpg', jump: { region: 'huahin', type: 'spot', id: 's2' } },
+      { day: 'Day 4 점심 (2/1 월)', name: 'Pae Yuan (펫차부리 패 유안)', menu: '강새우 구이 · 볶음밥 · 태국 가정식', note: '월요일 정상 영업 · 넓은 주차 (⚠️ Rabieng Rimnam 월 휴무)', img: './images/spot_tham_khao_luang.jpg', gmap: 'https://www.google.com/maps/search/?api=1&query=Pae+Yuan+Phetchaburi' },
+      { day: 'Day 4 저녁 (2/1 월)', name: '반탓텅 거리 (Elvis Suki · June Pang · 능놈누아)', menu: '수키 · 숯불 토스트 · 우유 디저트', note: 'QueQ 원격 대기 필수 (또는 랭커스터 MRT 1정거장 라마9·조드페어)', img: './images/spot_banthat_thong.jpg', jump: { region: 'bangkok', type: 'spot', id: 'b4' } },
+      { day: 'Day 5 점심 (2/2 화)', name: 'Thong Smith (EmQuartier 7F)', menu: '와규 보트누들(맵기 1단계) · 돼지껍질 튀김', note: '⚠️ EmSphere는 샤브샤브! 보트누들은 EmQuartier 7F', img: './images/food_thong_smith.jpg', jump: { region: 'bangkok', type: 'spot', id: 'b2' } }
     ];
+
+    const DAY_PHOTOS = {
+      B: {
+        'day-1': [
+          { src: './images/hotel_green_beach_villa1.jpg', caption: '📌 예약 룸 · 더그린비치 디럭스 빌라 침실 2개 (메인)' },
+          { src: './images/hotel_green_beach_villa2.jpg', caption: '📌 예약 룸 · 디럭스 빌라 세컨드 침실' },
+          { src: './images/hotel_green_beach.jpg', caption: '더그린비치 리조트 삼로이욧 해변 전경' }
+        ],
+        'day-2': [
+          { src: './images/spot_phraya_nakhon.jpg', caption: '프라야 나콘 동굴 (10:30~11:30 빛 기둥)' },
+          { src: './images/food_aowtakiab.jpg', caption: '아오타끼압 시푸드 해변 점심' },
+          { src: './images/hotel_kaset_poolaccess1.jpg', caption: '📌 예약 룸 · 더 카셋 풀억세스룸 침실' },
+          { src: './images/hotel_kaset_poolaccess2.jpg', caption: '📌 예약 룸 · 더 카셋 풀억세스 수영장' },
+          { src: './images/food_andreas.jpg', caption: '안드레아스 화덕피자 저녁' },
+          { src: './images/spot_cicada_market.jpg', caption: '시카다 야시장 도보 산책' }
+        ]
+      },
+      A: {
+        'day-1': [
+          { src: './images/food_khrua_huai_sai.jpg', caption: '크루아 후아이 사이 저녁' },
+          { src: './images/hotel_nh_huahin.jpg', caption: '대안 A안 · NH 후아힌 3박 연박' }
+        ],
+        'day-2': [
+          { src: './images/spot_phraya_nakhon.jpg', caption: '프라야 나콘 동굴 빛 기둥' },
+          { src: './images/food_aowtakiab.jpg', caption: '아오타끼압 시푸드 점심' },
+          { src: './images/hotel_nh_huahin.jpg', caption: 'NH 후아힌 풀장 휴식' },
+          { src: './images/food_andreas.jpg', caption: '안드레아스 저녁' },
+          { src: './images/spot_cicada_market.jpg', caption: '시카다 야시장' }
+        ]
+      },
+      common: {
+        'day-3': [
+          { src: './images/hotel_kaset_poolaccess2.jpg', caption: '더 카셋 풀억세스룸 수영장 여유' },
+          { src: './images/food_mcfarland.jpg', caption: '맥팔랜드 하우스 선데이 브런치' },
+          { src: './images/spot_pranburi_mangrove.jpg', caption: '프란부리 맹그로브 숲 산책' },
+          { src: './images/food_cafe_day_artist.jpg', caption: '1d+ Day Artist 해변 카페' },
+          { src: './images/food_ko_mark.jpg', caption: '꼬막(Ko Mark) 해산물 저녁' },
+          { src: './images/food_oceanside.jpg', caption: '오션사이드 선셋 디너' }
+        ],
+        'day-4': [
+          { src: './images/spot_tham_khao_luang.jpg', caption: '탐 카오 루앙 동굴 (09:30~11:00 빛 기둥)' },
+          { src: './images/hotel_lancaster.jpg', caption: '📌 예약 룸 · 랭커스터 패밀리룸 침실 2개' },
+          { src: './images/hotel_lancaster_family2.jpg', caption: '📌 예약 룸 · 랭커스터 패밀리룸 거실·트윈' },
+          { src: './images/hotel_lancaster_pool.jpg', caption: '랭커스터 방콕 5성급 루프탑 수영장' },
+          { src: './images/spot_banthat_thong.jpg', caption: '반탓텅 먹자골목 저녁' }
+        ],
+        'day-5': [
+          { src: './images/food_thong_smith.jpg', caption: '통스미스(EmQuartier 7F) 와규 보트누들' },
+          { src: './images/spot_emsphere.jpg', caption: '엠스피어 버터베어·고메마켓 쇼핑' },
+          { src: './images/spot_terminal21.jpg', caption: '터미널 21 아속 출국 전 마사지' }
+        ]
+      }
+    };
 
     let tripPlan = 'B';
     try {
@@ -2998,12 +3180,27 @@
         }
 
         const cardBorder = item.booked ? 'border-blue-300 ring-2 ring-blue-500/20' : 'border-[var(--border)]';
+        const safeName = escHtml(item.name).replace(/'/g, "\\'");
+        const extraPhotos = (item.photoKey && typeof ITEM_PHOTOS !== 'undefined' && ITEM_PHOTOS[item.photoKey]) ? ITEM_PHOTOS[item.photoKey] : null;
+        const thumbsHtml = (extraPhotos && extraPhotos.length > 1)
+          ? `<div class="px-2.5 pt-2 flex gap-1.5 overflow-x-auto bg-[var(--background)]/50">
+              ${extraPhotos.map(p => {
+                const cap = escHtml(p.caption || item.name);
+                const capArg = cap.replace(/'/g, "\\'");
+                return `<button type="button" onclick="openPhotoLightbox('${p.src}','${capArg}')" class="relative w-20 h-14 shrink-0 rounded-md overflow-hidden border border-[var(--border)] hover:ring-2 hover:ring-sky-400 cursor-zoom-in">
+                  <img src="${p.src}" alt="${cap}" loading="lazy" class="w-full h-full object-cover" />
+                </button>`;
+              }).join('')}
+            </div>`
+          : '';
         return `
           <article class="bg-[var(--card)] border ${cardBorder} rounded-xl overflow-hidden shadow-sm flex flex-col">
-            <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden">
-              <img src="${item.img}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover" />
+            <div onclick="openPhotoLightbox('${item.img}','${safeName}')" class="relative aspect-[16/10] bg-slate-100 overflow-hidden cursor-zoom-in group">
+              <img src="${item.img}" alt="${escHtml(item.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform" />
               <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[11px] font-bold border backdrop-blur-sm ${item.booked ? '' : 'bg-white/90'} ${item.badgeCls}">${item.badge}</span>
+              <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-slate-900/65 text-white text-[10px] font-semibold backdrop-blur-sm">${extraPhotos && extraPhotos.length > 1 ? `📷 ${extraPhotos.length}장 · 크게` : '🔍 크게'}</span>
             </div>
+            ${thumbsHtml}
             <div class="p-3.5 flex-1 flex flex-col justify-between space-y-2.5">
               <div class="space-y-1.5">
                 <h3 class="font-bold text-sm text-[var(--foreground)] leading-snug">${item.name}</h3>
@@ -3063,6 +3260,10 @@
         const dayKey = `day:${d.id}`;
         const dayRev = typeof getReview === 'function' ? getReview(dayKey) : null;
         const safeLabel = `${d.day} (${d.date})`.replace(/'/g, "\\'");
+        const dayPhotos = (DAY_PHOTOS[tripPlan] && DAY_PHOTOS[tripPlan][d.id]) || DAY_PHOTOS.common[d.id] || [];
+        const dayGalleryHtml = (dayPhotos.length && typeof photoStripHtml === 'function')
+          ? `<div class="px-3.5 py-2.5 border-b border-[var(--border)] bg-[var(--background)]/40">${photoStripHtml(dayPhotos, true)}</div>`
+          : '';
         const dayRevBanner = dayRev
           ? `<div class="px-4 py-2.5 bg-amber-50/80 border-b border-amber-200 text-xs flex flex-wrap items-start justify-between gap-2">
                <div class="space-y-0.5">
@@ -3084,6 +3285,7 @@
             </button>
           </div>
           ${dayRevBanner}
+          ${dayGalleryHtml}
           <div class="divide-y divide-[var(--border)]">
             ${d.rows.map(r => `
               <div class="p-3.5 flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-4">
@@ -3139,8 +3341,16 @@
           const btn = m.jump
             ? `<button onclick="jumpToMap('${m.jump.region}','${m.jump.type}','${m.jump.id}')" class="px-2 py-1 rounded text-[11px] font-semibold bg-sky-50 text-sky-800 border border-sky-200 hover:bg-sky-100 whitespace-nowrap">📍 지도</button>`
             : `<a href="${m.gmap}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded text-[11px] font-semibold bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--accent)] whitespace-nowrap">🗺️ 구글맵 ↗</a>`;
+          const safeTitle = escHtml(m.name).replace(/'/g, "\\'");
+          const imgHtml = m.img
+            ? `<div onclick="openPhotoLightbox('${m.img}','${safeTitle}')" class="relative aspect-[16/9] rounded-md overflow-hidden border border-[var(--border)] bg-slate-100 cursor-zoom-in group">
+                 <img src="${m.img}" alt="${escHtml(m.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform" />
+                 <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-900/60 text-white text-[10px] font-semibold">🔍 크게</span>
+               </div>`
+            : '';
           return `
-            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-1.5">
+            <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] flex flex-col justify-between gap-2">
+              ${imgHtml}
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <div class="text-[11px] font-bold text-sky-700">${m.day}</div>
@@ -3160,13 +3370,19 @@
         const hotels = VISUAL_ITEMS.filter(x => x.cat === 'hotel');
         auditWrap.innerHTML = hotels.map(h => {
           const l = buildOtaLinks(h.ota.query, h.ota.region);
+          const hPhotos = (h.photoKey && typeof ITEM_PHOTOS !== 'undefined' && ITEM_PHOTOS[h.photoKey])
+            ? ITEM_PHOTOS[h.photoKey]
+            : (h.img ? [{ src: h.img, caption: h.name }] : []);
+          const hGallery = (hPhotos.length && typeof photoStripHtml === 'function') ? photoStripHtml(hPhotos, true) : '';
+          const hBorder = h.booked ? 'border-blue-300 ring-1 ring-blue-500/20' : 'border-[var(--border)]';
           return `
-            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border ${hBorder} space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${h.badgeCls}">${h.badge}</span>
                 <button onclick="jumpToMap('${h.mapJump.region}','hotel',${h.mapJump.id})" class="text-xs font-semibold text-sky-700 hover:underline">📍 지도 보기</button>
               </div>
               <div class="font-bold text-sm">${h.name}</div>
+              ${hGallery}
               <div class="text-xs font-medium text-sky-700">${h.meta}</div>
               <div class="text-xs text-[var(--foreground)] leading-relaxed">${h.desc}</div>
               <div class="text-[11px] font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-2.5 py-1.5">${h.tip}</div>
@@ -3256,8 +3472,12 @@
         ];
         gemWrap.innerHTML = gemItems.map(s => {
           const gmap = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.query)}+${s.lat},${s.lng}`;
+          const gemKey = `${s.region}:spot:${s.id}`;
+          const gemPhotos = (typeof ITEM_PHOTOS !== 'undefined' && ITEM_PHOTOS[gemKey]) ? ITEM_PHOTOS[gemKey] : null;
+          const gemGallery = (gemPhotos && typeof photoStripHtml === 'function') ? photoStripHtml(gemPhotos, true) : '';
           return `
             <div class="p-3 rounded-lg bg-[var(--background)] border border-purple-200/80 space-y-1.5">
+              ${gemGallery}
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/15 text-purple-700 border border-purple-500/30">${s.regionLabel} · ${s.badge}</span>
